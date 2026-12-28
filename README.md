@@ -85,7 +85,7 @@ print(api.text())                        // 10/second burst 20, 1000/day
 logins.allow("ana")                      // Bool: may ana pass? If so, it's counted
 logins.allow_many("ana", 3)              // all three, or none
 logins.left("ana")                       // how many are left now
-logins.forget("ana")                     // she starts again
+logins.forget("ana")                     // ana starts again
 ```
 
 `ask` and `ask_many` count too, and give the numbers. `peek` gives the numbers and counts nothing.
@@ -274,7 +274,7 @@ let slow = throttle.by_ip(limit.per_minute(60))
 http.routes().get("/orders", list_orders).around(slow.protect)
 ```
 
-**Behind nginx, a load balancer or Cloudflare**, the address that connects is theirs, and all visitors would share one limit. The visitor's is in `X-Forwarded-For`, which anybody can also write himself. Read [what `throttle` says about it](https://github.com/binx-packages/throttle#behind-a-proxy) before you use that header as a key.
+**Behind nginx, a load balancer or Cloudflare**, the address that connects is theirs, and all visitors would share one limit. The visitor's is in `X-Forwarded-For`, which anybody can also write. Read [what `throttle` says about it](https://github.com/binx-packages/throttle#behind-a-proxy) before you use that header as a key.
 
 ## Now and then
 
