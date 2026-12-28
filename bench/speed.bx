@@ -1,0 +1,54 @@
+// Nanoseconds per question, one line for each case: bench/run.sh compares them
+// with Go's and Rust's.
+
+import limit
+import time
+
+let CALLS = 400_000
+
+fn wide() -> limit.Limiter {
+  limit.per_day(10_000_000)
+}
+
+fn ask(l: limit.Limiter, keys: List[String], calls: Int, done: Channel[Int]) {
+  let n = keys.len()
+  var passed = 0
+  var k = 0
+  for _i in 0..calls {
+    if l.allow(keys[k]) {
+      passed += 1
+    }
+    k += 1
+    if k == n {
+      k = 0
+    }
+  }
+  done.send(passed)
+}
+
+fn measure(what: String, l: limit.Limiter, keys: List[String], processes: Int) {
+  let done: Channel[Int] = channel()
+  let start = time.now().ns
+  for _p in 0..processes {
+    spawn ask(l, keys, CALLS / processes, done)
+  }
+  var passed = 0
+  for _p in 0..processes {
+    passed += done.receive() ?? 0
+  }
+  let ns = (time.now().ns - start).to_float() / CALLS.to_float()
+  print("{what}|limit|{ns.fixed(1)}|{passed}")
+}
+
+fn main() {
+  var keys: List[String] = []
+  for i in 0..10_000 {
+    keys.push("visitor {i}")
+  }
+  measure("one limiter, passes", wide(), ["ana"], 1)
+  measure("one limiter, refused", limit.per_day(1), ["ana"], 1)
+  measure("10,000 keys", wide(), keys, 1)
+  measure("8 at once, one limiter", wide(), ["ana"], 8)
+  measure("8 at once, one limiter, refused", limit.per_day(1), ["ana"], 8)
+  measure("8 at once, 10,000 keys", wide(), keys, 8)
+}

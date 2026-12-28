@@ -56,3 +56,27 @@ fn bench_ask_1000() -> Int {
   }
   n
 }
+
+fn bench_seat_1000() -> Int {
+  let seats = limit.at_once(2)
+  var n = 0
+  for _i in 0..CALLS {
+    match seats.enter("ana") {
+      ok(s) -> {
+        s.leave()
+        n += 1
+      }
+      err(_) -> {}
+    }
+  }
+  seats.close()
+  n
+}
+
+fn bench_new_keys_1000() -> Int {
+  let l = limit.per_minute(60)
+  for i in 0..CALLS {
+    let _ = l.allow("visitor {i}")
+  }
+  l.bytes()
+}

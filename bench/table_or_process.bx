@@ -1,0 +1,91 @@
+/*
+  Where should the keys be: in a shared.Table that everybody reads, or with one
+  process that everybody asks? 100 processes that work, and ask between two
+  pieces of work, as the visitors of a busy server do.
+
+    cd bench && binx run table_or_process.bx
+*/
+
+import shared
+import time
+
+type Ask {
+  key: Int
+  answer: Channel[Bool]
+}
+
+// A process that counts for the others, in a Map of its own.
+fn keeper(asks: Channel[Ask]) {
+  var counts: Map[Int, Int] = {}
+  for a in asks {
+    counts[a.key] = (counts[a.key] ?? 0) + 1
+    a.answer.send(true)
+  }
+}
+
+fn work(n: Int) -> Int {
+  var x = n
+  for i in 0..20_000 {
+    x = (x * 31 + i) % 1_000_003
+  }
+  x
+}
+
+fn asker(asks: Channel[Ask], id: Int, times: Channel[List[Int]]) {
+  let answer: Channel[Bool] = channel()
+  var took: List[Int] = []
+  var sum = 0
+  for i in 0..300 {
+    sum += work(i)
+    let start = time.now().ns
+    asks.send(Ask(id, answer))
+    let _ = answer.receive()
+    took.push(time.now().ns - start)
+  }
+  assert(sum > 0)
+  times.send(took)
+}
+
+fn counter(table: shared.Table[Int, Int], id: Int, times: Channel[List[Int]]) {
+  var took: List[Int] = []
+  var sum = 0
+  for i in 0..300 {
+    sum += work(i)
+    let start = time.now().ns
+    table.update(id, fn(n) => (n ?? 0) + 1)
+    took.push(time.now().ns - start)
+  }
+  assert(sum > 0)
+  times.send(took)
+}
+
+fn show(what: String, times: Channel[List[Int]], processes: Int) {
+  var all: List[Int] = []
+  for _p in 0..processes {
+    for ns in times.receive() ?? [] {
+      all.push(ns)
+    }
+  }
+  all.sort()
+  let half = all[all.len() / 2].to_float() / 1_000.0
+  let most = all[all.len() * 99 / 100].to_float() / 1_000.0
+  print("{processes} processes, {what}: half of the questions within {half.fixed(1)} us, 99 of 100 within {most.fixed(1)} us")
+}
+
+fn main() {
+  for processes in [8, 100] {
+    let asks: Channel[Ask] = channel()
+    spawn keeper(asks)
+    let times: Channel[List[Int]] = channel()
+    for id in 0..processes {
+      spawn asker(asks, id, times)
+    }
+    show("a process", times, processes)
+
+    let table: shared.Table[Int, Int] = shared.table()
+    for id in 0..processes {
+      spawn counter(table, id, times)
+    }
+    show("a table", times, processes)
+  }
+}
