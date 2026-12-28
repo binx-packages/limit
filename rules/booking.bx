@@ -365,18 +365,16 @@ fn standing(all: Rules, state: List[Int], clock: Int) -> Standing {
 /*
   `state` when the `n` that passed at `at` weren't used after all, and others
   came meanwhile. Only what nobody could have used since is given back: a
-  bucket gets what hasn't filled again by itself up to now, or up to the last
-  one who waits.
+  bucket gets what hadn't filled again by itself when the last one passed.
 */
-fn given_back(all: Rules, state: List[Int], clock: Int, n: Int, at: Int) -> List[Int] {
+fn given_back(all: Rules, state: List[Int], n: Int, at: Int) -> List[Int] {
   var out = state
-  let until = later(time_of(state, clock), state[LAST])
   var p = FIRST
   for r in all.list {
     let size = size_at(r, state, p)
     match r.kind {
       TokenBucket -> {
-        let back = n * r.interval() - (until - at)
+        let back = n * r.interval() - (state[LAST] - at)
         if back > 0 {
           out[p + 1] = out[p + 1] - back
         }

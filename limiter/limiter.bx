@@ -94,6 +94,7 @@ type Limiter {
   far: Far? = none
   time_from: (fn() -> Int)? = none
   jitter_ms: Int = 0
+  salt: String
   quick: Bool // one bucket in this program's memory: see turn_quick
   ahead: Int  // fast buckets: the wall clock minus the steady one, in ns
 
@@ -487,8 +488,8 @@ type Limiter {
 
   /*
     What most programs ask, most of the time, in half the time of `turn`: one
-    bucket, a key that's there, nobody waiting, and the same rate as before.
-    `none` when it's anything else.
+    bucket at its first rate, nobody waiting, and room for a new key. `none`
+    when it's anything else, or another process was faster.
   */
   private fn turn_quick(self, key: String, n: Int) -> Bool? {
     if key.len() > LONGEST_KEY or key.starts_with("\0") or self.changes.version_of(0) != 0 {
@@ -496,23 +497,35 @@ type Limiter {
     }
     let r = self.rules.list[0]
     let interval = r.interval()
+    let room = r.room()
+    if n > room {
+      return none
+    }
+
+    var full_at = 0
+    var version = 0
+    var now = 0
     match self.table.look(key) {
       some(f) -> {
-        let now = self.now()
-        let state = f.value
-        let full_at = state[booking.FIRST + 1]
-        if now < state[booking.SEEN] or now < state[booking.LAST] or n > r.room() {
+        now = self.now()
+        if now < f.value[booking.SEEN] or now < f.value[booking.LAST] {
           return none
         }
-        let next = (full_at > now ? full_at : now) + n * interval
-        if next - now > r.room() * interval {
-          return false
-        }
-        let life = shared.Life(ms: up_to_ms(next - now) + 1)
-        self.table.write(key, [1, now, now, interval, next], life, f.version) > 0 ? true : none
+        full_at = f.value[booking.FIRST + 1]
+        version = f.version
       }
-      none -> none
+      none -> {
+        if self.table.bytes() >= self.most_bytes or self.notes.has(CROWDED) {
+          return none
+        }
+        now = self.now()
+      }
     }
+    let next = (full_at > now ? full_at : now) + n * interval
+    if next - now > room * interval {
+      return false
+    }
+    self.table.write(key, [1, now, now, interval, next], shared.Life(ms: up_to_ms(next - now) + 1), version) > 0 ? true : none
   }
 
   private fn turn_here(self, all: Rules, key: String, n: Int, most: Int) -> Turn {
@@ -546,7 +559,7 @@ type Limiter {
             if self.full == "refuse" {
               return Turn(booking.Step(false, now: step.now, at: step.now + CLEAN_EVERY), place, [], all, no_room: true)
             }
-            place = crowd_of(key)
+            place = self.crowd_of(key)
             continue
           }
           if self.table.write(place, step.state, life, 0) > 0 {
@@ -560,10 +573,17 @@ type Limiter {
     }
   }
 
+  // The place that a new key shares when the memory is full. Nobody can choose
+  // a key that shares the place of somebody else: it hangs on `salt`.
+  private fn crowd_of(self, key: String) -> String {
+    let h = crypto.sha256("{self.salt}{key}".to_bytes())
+    "{CROWD}{(h.byte(0) * 256 + h.byte(1)) % SHARED_PLACES}"
+  }
+
   // Does this new key share a place already? It goes on there, or it would
   // start again as soon as there's memory.
   private fn is_crowded(self, key: String) -> Bool {
-    self.notes.has(CROWDED) and self.table.has(crowd_of(key))
+    self.notes.has(CROWDED) and self.table.has(self.crowd_of(key))
   }
 
   private fn crowd_for(self, ms: Int) {
@@ -612,7 +632,7 @@ type Limiter {
   }
 
   private fn look_here(self, all: Rules, key: String, n: Int) -> Turn {
-    let place = self.is_crowded(key) and not self.table.has(short(key)) ? crowd_of(key) : short(key)
+    let place = self.is_crowded(key) and not self.table.has(short(key)) ? self.crowd_of(key) : short(key)
     let now = self.now()
     let state = booking.settled(all, self.table.peek(place) ?? [], now)
     Turn(booking.book(all, state, now, n, 0), place, state, all, takes: false)
@@ -758,7 +778,7 @@ fn make(list: List[Rule]) -> Limiter {
     panic("limit: a limiter has at most {MOST_RULES} limits, not {list.len()}")
   }
   let all = rules(list)
-  Limiter(rules: all, table: shared.table(), changes: shared.table(), notes: shared.table(), quick: all.shape == 1, ahead: ahead)
+  Limiter(rules: all, table: shared.table(), changes: shared.table(), notes: shared.table(), quick: all.shape == 1, ahead: ahead, salt: crypto.random_bytes(16).hex())
 }
 
 // ================================================================ One
@@ -849,7 +869,7 @@ private fn without(all: Rules, written: List[Int], clock: Int, a: Answer) -> Lis
     return a.before
   }
   let state = booking.settled(all, written, clock)
-  state.len() == 0 ? written : booking.given_back(all, state, clock, a.n, a.at)
+  state.len() == 0 ? written : booking.given_back(all, state, a.n, a.at)
 }
 
 // The wall clock is finer, and can be set to another time: then the steady one
@@ -877,12 +897,6 @@ private fn short(key: String) -> String {
 
 private fn place_in(f: Far, key: String) -> String {
   "{f.name}:{short(key)}"
-}
-
-// The place that a new key shares when the memory is full.
-private fn crowd_of(key: String) -> String {
-  let h = crypto.sha256(key.to_bytes())
-  "{CROWD}{(h.byte(0) * 256 + h.byte(1)) % SHARED_PLACES}"
 }
 
 // A key in a message: its start, without the bytes that move a terminal.
