@@ -1,0 +1,6 @@
+{
+  "name": "limit_examples",
+  "dependencies": {
+    "limit": ".."
+  }
+}

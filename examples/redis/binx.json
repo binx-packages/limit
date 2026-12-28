@@ -1,0 +1,12 @@
+{
+  "name": "limit_redis_example",
+  "dependencies": {
+    "limit": "../..",
+    "redis": "github.com/binx-packages/redis@0.1.0"
+  },
+  "permissions": {
+    "redis": [
+      "network"
+    ]
+  }
+}

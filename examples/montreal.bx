@@ -1,0 +1,70 @@
+/*
+  montreal.bx: the limits of a Montreal café that takes orders online.
+
+    cd examples && binx run montreal.bx
+*/
+
+import limit
+import time
+
+// Three wrong passwords a minute for each person.
+fn logins() {
+  let tries = limit.per_minute(3)
+  for word in ["pizza", "bagel", "smoked meat", "poutine"] {
+    if tries.allow("ana") {
+      print("ana tries \"{word}\"")
+    } else {
+      print("ana tries \"{word}\": wait {tries.peek("ana").wait_ms / 1_000} s")
+    }
+  }
+
+  // The right one: she starts again.
+  tries.forget("ana")
+  print("ana has {tries.left("ana")} tries")
+}
+
+// The bakery takes 20 orders a second, and 1,000 a day.
+fn orders() -> ! {
+  let bakery = limit.per_second(20).burst(1).and(limit.per_day(1_000)).by("bakery")
+  let start = time.now_ms()
+  for _i in 0..5 {
+    bakery.wait_within(1_000)
+  }
+  print("5 orders sent in about {(time.now_ms() - start + 25) / 50 * 50} ms, {bakery.left()} at once from here")
+
+  // A croissant that was sold out: that order doesn't count.
+  let a = bakery.reserve(1, 1_000)
+  bakery.give_back(a)
+}
+
+fn roast(ovens: limit.Seats, batch: Int, done: Channel[String]) {
+  let said = ovens.run_within("roaster", 5_000, fn() -> String {
+    time.sleep(20)
+    "batch {batch} is roasted"
+  })
+  done.send(said ?? "batch {batch} waited too long")
+}
+
+// Two ovens, five batches.
+fn ovens() {
+  let ovens = limit.at_once(2)
+  let done: Channel[String] = channel()
+  for batch in 1..6 {
+    spawn roast(ovens, batch, done)
+  }
+  var roasted = 0
+  for _i in 0..5 {
+    roasted += (done.receive() ?? "").ends_with("roasted") ? 1 : 0
+  }
+  print("{roasted} batches roasted, two at a time")
+}
+
+fn main() -> ! {
+  logins()
+  orders()
+  ovens()
+
+  // From a setting.
+  let api = limit.read("10/second burst 20, 1000/day")
+  print("the API takes {api.text()}")
+}

@@ -1,0 +1,45 @@
+/*
+  redis_store: the keys of a limiter in Redis, so that several servers count
+  together. Copy this file into your project:
+
+    let store = redis_store.Redis(redis.pool("redis://localhost:6379", 8)?)
+    let api = limit.per_minute(60).on(store, "api")
+
+  The clock is Redis's: it doesn't matter if those of the servers differ.
+*/
+
+import limit
+import redis
+
+// The text of a key, and the time in microseconds.
+let READ = """
+  local t = redis.call('TIME')
+  return \{redis.call('GET', KEYS[1]) or '', t[1] * 1000000 + t[2]\}
+"""
+
+// Redis runs a script alone: nobody writes between the GET and the SET.
+let WRITE = """
+  if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return 0 end
+  redis.call('SET', KEYS[1], ARGV[2], 'PX', ARGV[3])
+  return 1
+"""
+
+type Redis implements limit.Store {
+  conn: redis.Conn
+
+  fn read(self, key: String) -> limit.Kept! {
+    let got = self.conn.eval(redis.script(READ), [key], []).list()
+    if got.len() != 2 {
+      return Unavailable("redis: an odd answer to the limiter's question")
+    }
+    limit.Kept(got[0].text() ?? "", got[1].int() ?? 0)
+  }
+
+  fn write(self, key: String, was: String, text: String, ms: Int) -> Bool! {
+    (self.conn.eval(redis.script(WRITE), [key], [was, text, "{ms}"]).int() ?? 0) == 1
+  }
+
+  fn forget(self, key: String) -> ! {
+    let _ = self.conn.delete([key])
+  }
+}

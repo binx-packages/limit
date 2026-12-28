@@ -1,0 +1,78 @@
+// The store against a real Redis: ../test.sh starts one.
+
+import env
+import limit
+import redis
+import redis_store
+import time
+
+fn url() -> String {
+  env.get("REDIS_URL") ?? "redis://127.0.0.1:21790"
+}
+
+fn store() -> redis_store.Redis! {
+  redis_store.Redis(redis.pool(url(), 4))
+}
+
+fn ask(l: limit.Limiter, key: String, times: Int, done: Channel[Int]) {
+  var passed = 0
+  for _i in 0..times {
+    passed += l.allow(key) ? 1 : 0
+  }
+  done.send(passed)
+}
+
+// Eight servers, each with its own connections, at the same key at once.
+fn test_never_more_than_allowed_from_many_servers() -> ! {
+  for kind in limit.Kind.all() {
+    store()?.forget("api:{kind}")
+    let done: Channel[Int] = channel()
+    for _s in 0..8 {
+      let l = limit.per_day(100).kind(kind).on(store()?, "api").on_failure(fn(e) => print(e.message))
+      spawn ask(l, "{kind}", 40, done)
+    }
+    var passed = 0
+    for _s in 0..8 {
+      passed += done.receive() ?? 0
+    }
+    assert_eq(passed, 100)
+  }
+}
+
+fn test_time_goes_by_in_redis() -> ! {
+  let l = limit.per_second(10).burst(2).on(store()?, "time")
+  l.forget("ana")
+  assert(l.allow_many("ana", 2))
+  let a = l.ask("ana")
+  assert(not a.allowed)
+  assert(a.wait_ms > 0 and a.wait_ms <= 100, "{a.wait_ms} ms")
+  let start = time.now_ms()
+  l.wait_within("ana", 5_000)
+  assert(time.now_ms() - start >= a.wait_ms - 5)
+}
+
+fn test_giving_back_and_forgetting() -> ! {
+  let l = limit.per_day(5).kind("sliding-window").on(store()?, "back")
+  l.forget("ana")
+  let a = l.ask_many("ana", 3)
+  assert_eq(l.left("ana"), 2)
+  assert(l.allow("ana"))
+  assert(l.give_back(a))
+  assert_eq(l.left("ana"), 4)
+  l.forget("ana")
+  assert_eq(l.left("ana"), 5)
+
+  let b = l.ask("ana")
+  assert(l.give_back(b))
+  assert_eq(l.left("ana"), 5)
+}
+
+// Redis frees a key when all of it is free again.
+fn test_keys_go_away_by_themselves() -> ! {
+  let s = store()
+  let l = limit.per(5, 200).on(s, "short")
+  assert(l.allow("ana"))
+  assert(s.conn.exists("short:ana")?)
+  time.sleep(300)
+  assert(not s.conn.exists("short:ana")?)
+}

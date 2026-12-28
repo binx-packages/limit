@@ -1,0 +1,38 @@
+/*
+  servers.bx: two servers that count together in Redis, 5 a minute for both.
+
+    cd examples/redis && ./test.sh           with a Redis of its own, in Docker
+    REDIS_URL=redis://localhost:6379 binx run servers.bx
+*/
+
+import env
+import limit
+import redis
+import redis_store
+
+// One server: its own connections, and the same limit under the same name.
+fn server(name: String, url: String, asked: Channel[Bool], said: Channel[String]) -> ! {
+  let store = redis_store.Redis(redis.pool(url, 2))
+  let api = limit.per_minute(5).on(store, "cafe").on_failure(fn(e) => print("{name}: {e.message}"))
+  for _ask in asked {
+    let a = api.ask("ana")
+    said.send(a.allowed ? "{name}: welcome, {a.left} left" : "{name}: come back in {(a.wait_ms + 999) / 1_000} s")
+  }
+}
+
+fn main() -> ! {
+  let url = env.get("REDIS_URL") ?? "redis://localhost:6379"
+  redis_store.Redis(redis.connect(url)).forget("cafe:ana")
+
+  let montreal: Channel[Bool] = channel()
+  let quebec: Channel[Bool] = channel()
+  let said: Channel[String] = channel()
+  spawn server("Montreal", url, montreal, said)
+  spawn server("Quebec", url, quebec, said)
+
+  for i in 0..6 {
+    let to = i % 2 == 0 ? montreal : quebec
+    to.send(true)
+    print(said.receive_within(10_000).value() ?? "no answer")
+  }
+}
