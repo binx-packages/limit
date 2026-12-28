@@ -1,0 +1,167 @@
+/*
+  Random questions to random limiters, and a list of who passed when. The list
+  is then checked against what each limit promises, by counting, with none of
+  the package's own arithmetic. No real time passes.
+*/
+
+import limit
+import math
+import shared
+
+// Somebody who passed: when, how many.
+type Passed {
+  at: Int // ns
+  n: Int
+}
+
+type Clock {
+  hands: shared.Table[Int, Int]
+
+  fn now(self) -> Int {
+    self.hands.get(0) ?? 0
+  }
+
+  fn go(self, ms: Int) {
+    self.hands.put(0, self.now() + ms)
+  }
+}
+
+fn new_clock(ms: Int) -> Clock {
+  let hands: shared.Table[Int, Int] = shared.table()
+  hands.put(0, ms)
+  Clock(hands)
+}
+
+// More than a limit allows? Says where, or "".
+fn too_many(r: limit.Rule, all: List[Passed]) -> String {
+  for i in 0..all.len() {
+    var sum = 0
+    for j in i..all.len() {
+      sum += all[j].n
+      let long = all[j].at - all[i].at
+      let most = match r.kind {
+        TokenBucket -> r.room() + long / r.interval()
+        SlidingWindow -> long < r.period ? r.most : 1_000_000_000
+        // Any stretch of one window's length touches two windows at most.
+        FixedWindow -> r.most * (long / r.period + 2)
+      }
+      if sum > most {
+        return "{sum} passed in {long} ns, from {all[i].at}, where {most} may: {r.kind} {r.most} in {r.period}, burst {r.burst}"
+      }
+    }
+  }
+  ""
+}
+
+fn random_limiter() -> limit.Limiter {
+  let period = [100, 1_000, 60_000][math.random_int(0, 2)]
+  let most = math.random_int(1, 12)
+  let l = limit.per(most, period)
+  match math.random_int(0, 4) {
+    0 -> l.kind("fixed-window")
+    1 -> l.kind("sliding-window")
+    2 -> l.kind("sliding-window").slices(math.random_int(1, 5))
+    3 -> l.burst(math.random_int(1, 20))
+    _ -> l
+  }
+}
+
+// In the order of time.
+fn by_time(all: List[Passed]) -> List[Passed] {
+  var out = all
+  out.sort_by(fn(p) => p.at)
+  out
+}
+
+fn try_one(turns: Int) {
+  let clock = new_clock(math.random_int(0, 100_000))
+  var l = random_limiter()
+  for _i in 0..math.random_int(0, 2) {
+    l = l.and(random_limiter())
+  }
+  l = l.clock(clock.now)
+
+  var passed: List[Passed] = []
+  var kept: List[limit.Answer] = []
+  var given = 0
+  for _i in 0..turns {
+    clock.go([0, 0, 1, 7, 90, 2_000][math.random_int(0, 5)])
+    let n = math.random_int(1, 4)
+    let left = l.left("ana")
+    let a = l.reserve("ana", n, math.random_int(0, 2) == 0 ? 3_000 : 0)
+    if a.allowed {
+      passed.push(Passed(a.at, n))
+      kept.push(a)
+      if a.wait_ms == 0 {
+        assert(left >= n, "{l.text()}: {n} passed, and {left} were left")
+        assert_eq(a.left, left - n)
+      }
+    } else {
+      assert(left < n, "{l.text()}: {n} didn't pass, and {left} were left")
+      assert(a.never or a.wait_ms > 0)
+    }
+
+    // Now and then somebody didn't need it.
+    if kept.len() > 0 and math.random_int(0, 5) == 0 {
+      let i = math.random_int(0, kept.len() - 1)
+      let back = kept[i]
+      kept.remove_at(i)
+      if l.give_back(back) {
+        given += 1
+        let at = passed.find(Passed(back.at, back.n)) ?? 0
+        passed.remove_at(at)
+      }
+    }
+  }
+
+  let all = by_time(passed)
+  for r in l.limits() {
+    let wrong = too_many(r, all)
+    assert(wrong == "", "{l.text()}: {wrong}")
+  }
+}
+
+fn test_never_more_than_allowed() {
+  for _i in 0..400 {
+    try_one(60)
+  }
+}
+
+// Who is refused hears when to come back: then it passes, and not before.
+fn test_the_wait_is_right() {
+  for _i in 0..1_500 {
+    let clock = new_clock(math.random_int(0, 1_000_000))
+    let l = random_limiter().and(random_limiter()).clock(clock.now)
+    let n = math.random_int(1, 3)
+    var last = l.ask_many("ana", n)
+    for _j in 0..30 {
+      if not last.allowed {
+        break
+      }
+      clock.go(math.random_int(0, 3))
+      last = l.ask_many("ana", n)
+    }
+    if last.never or last.allowed {
+      continue
+    }
+    clock.go(last.wait_ms - 1)
+    assert(not l.allow_many("ana", n), "{l.text()}: {n} passed 1 ms early")
+    clock.go(1)
+    assert(l.allow_many("ana", n), "{l.text()}: {n} didn't pass after the wait")
+  }
+}
+
+// After reset_ms all of the limit is free again.
+fn test_the_reset_is_right() {
+  for _i in 0..1_000 {
+    let clock = new_clock(math.random_int(0, 1_000_000))
+    let l = random_limiter().clock(clock.now)
+    var a = l.ask("ana")
+    for _j in 0..math.random_int(0, 10) {
+      clock.go(math.random_int(0, 200))
+      a = l.ask("ana")
+    }
+    clock.go(a.reset_ms)
+    assert_eq(l.left("ana"), a.limit)
+  }
+}

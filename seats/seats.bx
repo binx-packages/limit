@@ -1,0 +1,312 @@
+/*
+  seats: at most so many at the same time, for each key.
+
+  One process, the keeper, knows who is inside and who waits, in order. Beside
+  each of them stands a small process that waits for its end: whoever ends,
+  crashes or is stopped gives its seat back, wherever it was.
+
+  Here a process and not a table, as for the other limits: those who wait must
+  be woken in their order, and the work inside takes long anyway.
+*/
+
+import math
+import process
+
+type Seats {
+  inbox: Channel[Ask]
+
+  // A seat, if one is free. `Unavailable` when all are taken.
+  fn enter(self, key: String) -> Seat! {
+    self.sit(key, -1)
+  }
+
+  // Waits for a seat, however long that takes. Who came first gets it first.
+  fn wait(self, key: String) -> Seat! {
+    self.sit(key, 0)
+  }
+
+  // Waits at most `ms`, then fails with `Unavailable`.
+  fn wait_within(self, key: String, ms: Int) -> Seat! {
+    self.sit(key, ms < 1 ? -1 : ms)
+  }
+
+  // Does `work` in a seat, and gives it back, also when `work` fails.
+  fn run[T](self, key: String, work: fn() -> T!) -> T! {
+    let seat = self.enter(key)
+    let out: T! = work()
+    seat.leave()
+    out
+  }
+
+  // `run` that waits at most `ms` for its seat.
+  fn run_within[T](self, key: String, ms: Int, work: fn() -> T!) -> T! {
+    let seat = self.wait_within(key, ms)
+    let out: T! = work()
+    seat.leave()
+    out
+  }
+
+  // How many are inside, and how many wait.
+  fn inside(self, key: String) -> Int {
+    self.count(key).inside
+  }
+
+  fn waiting(self, key: String) -> Int {
+    self.count(key).waiting
+  }
+
+  // Another number of seats from now on. With fewer, those inside stay until
+  // they leave.
+  fn change(self, n: Int) {
+    check(n)
+    self.inbox.send(Change(n))
+  }
+
+  // At most `n` may wait for each key (10,000): the next one is refused.
+  fn most_waiting(self, n: Int) -> Seats {
+    if n < 0 {
+      panic("limit: 0 or more may wait, not {n}")
+    }
+    self.inbox.send(Line(n))
+    self
+  }
+
+  // Ends the keeper, for a program that makes many of these. Those who wait,
+  // or come later, get `Unavailable`; those inside stay.
+  fn close(self) {
+    self.inbox.send(Stop)
+  }
+
+  private fn sit(self, key: String, ms: Int) -> Seat! {
+    // Its own number, so that nobody leaves for somebody else.
+    let id = math.random_int(1, 9_000_000_000_000_000_000)
+    let answer: Channel[Answered] = channel()
+    self.inbox.send(Enter(key, id, process.current(), ms >= 0, answer))
+    let got = ms > 0 ? answer.receive_within(ms).value() ?? Late : answer.receive() ?? Closed
+    match got {
+      Inside -> Seat(self.inbox, id)
+      Taken -> Unavailable("limit: every seat is taken")
+      TooMany -> Unavailable("limit: every seat is taken, and too many wait already")
+      Closed -> Unavailable("limit: these seats are closed")
+      Late -> {
+        self.inbox.send(Leave(id)) // no longer in the line, nor in a seat that came just now
+        Unavailable("limit: no seat came free in {ms} ms")
+      }
+    }
+  }
+
+  private fn count(self, key: String) -> Count {
+    let answer: Channel[Count] = channel()
+    self.inbox.send(Tell(key, answer))
+    answer.receive() ?? Count(0, 0)
+  }
+}
+
+// A place inside. It belongs to the process that got it, whose end gives it back.
+type Seat {
+  inbox: Channel[Ask]
+  id: Int
+
+  // Gives it back. Twice does nothing.
+  fn leave(self) {
+    self.inbox.send(Leave(self.id))
+  }
+}
+
+private enum Answered {
+  Inside
+  Taken
+  TooMany
+  Closed
+  Late
+}
+
+private type Count {
+  inside: Int
+  waiting: Int
+}
+
+private enum Ask {
+  Enter(key: String, id: Int, who: Process, waits: Bool, answer: Channel[Answered])
+  Leave(id: Int)
+  Change(seats: Int)
+  Line(most: Int)
+  Tell(key: String, count: Channel[Count])
+  Stop
+}
+
+// Somebody inside or in the line.
+private type Guest {
+  key: String
+  inside: Bool
+  watcher: Process
+  answer: Channel[Answered]
+}
+
+private type Room {
+  inside: Int = 0
+  waiting: Int = 0
+  line: List[Int] = [] // who waits, by number, from `head` on; some may have gone
+  head: Int = 0
+}
+
+fn make(n: Int) -> Seats {
+  check(n)
+  let inbox: Channel[Ask] = channel()
+  spawn keep(n, inbox)
+  Seats(inbox)
+}
+
+private fn check(n: Int) {
+  if n < 0 {
+    panic("limit: at_once needs 0 seats or more, not {n}")
+  }
+}
+
+private fn keep(seats: Int, inbox: Channel[Ask]) {
+  var k = Keeper(seats, inbox)
+  for ask in inbox {
+    match ask {
+      Enter(key, id, who, waits, answer) -> k.enter(key, id, who, waits, answer)
+      Leave(id) -> k.leave(id)
+      Change(n) -> k.change(n)
+      Line(n) -> k.most_waiting = n
+      Tell(key, count) -> {
+        let room = k.rooms[key] ?? Room()
+        count.send(Count(room.inside, room.waiting))
+      }
+      Stop -> {
+        k.close()
+        break
+      }
+    }
+  }
+
+  // Closed: whoever still has the limiter hears it.
+  for ask in inbox {
+    match ask {
+      Enter(_, _, _, _, answer) -> answer.send(Closed)
+      Tell(_, count) -> count.send(Count(0, 0))
+      _ -> {}
+    }
+  }
+}
+
+private type Keeper {
+  seats: Int
+  inbox: Channel[Ask]
+  most_waiting: Int = 10_000
+  rooms: Map[String, Room] = {}
+  guests: Map[Int, Guest] = {}
+
+  var fn enter(self, key: String, id: Int, who: Process, waits: Bool, answer: Channel[Answered]) {
+    var room = self.rooms[key] ?? Room()
+    let free = room.inside < self.seats
+    if not free and not waits {
+      answer.send(Taken)
+      return
+    }
+    if not free and room.waiting >= self.most_waiting {
+      answer.send(TooMany)
+      return
+    }
+    self.guests[id] = Guest(key, free, spawn tell_end(who, id, self.inbox), answer)
+    if free {
+      room.inside += 1
+      answer.send(Inside)
+    } else {
+      room.waiting += 1
+      room.line.push(id)
+    }
+    self.rooms[key] = room
+  }
+
+  var fn leave(self, id: Int) {
+    match self.guests[id] {
+      some(g) -> {
+        g.watcher.stop()
+        self.guests.remove(id)
+        var room = self.rooms[g.key] ?? Room()
+        if g.inside {
+          room.inside -= 1
+        } else {
+          room.waiting -= 1
+
+          // Those who stopped waiting leave the line now and then.
+          if room.line.len() - room.head > 2 * room.waiting + 64 {
+            var line: List[Int] = []
+            for i in room.head..room.line.len() {
+              if self.guests.has(room.line[i]) {
+                line.push(room.line[i])
+              }
+            }
+            room.line = line
+            room.head = 0
+          }
+        }
+        self.rooms[g.key] = room
+        self.fill(g.key)
+      }
+      none -> {} // it left before
+    }
+  }
+
+  // Gives the free seats of `key` to those who wait.
+  var fn fill(self, key: String) {
+    var room = self.rooms[key] ?? Room()
+    while room.inside < self.seats and room.waiting > 0 {
+      let id = room.line[room.head]
+      room.head += 1
+      match self.guests[id] {
+        some(g) -> {
+          var guest = g
+          guest.inside = true
+          self.guests[id] = guest
+          room.inside += 1
+          room.waiting -= 1
+          guest.answer.send(Inside)
+        }
+        none -> {} // it stopped waiting
+      }
+    }
+    if room.waiting == 0 {
+      room.line = []
+      room.head = 0
+    } else if room.head > 64 and room.head * 2 > room.line.len() {
+      room.line = room.line.slice(room.head, room.line.len())
+      room.head = 0
+    }
+    if room.inside == 0 and room.waiting == 0 {
+      self.rooms.remove(key)
+    } else {
+      self.rooms[key] = room
+    }
+  }
+
+  var fn change(self, n: Int) {
+    self.seats = n
+    for key in self.rooms.keys() {
+      self.fill(key)
+    }
+  }
+
+  var fn close(self) {
+    for id in self.guests.keys() {
+      match self.guests[id] {
+        some(g) -> {
+          g.watcher.stop()
+          if not g.inside {
+            g.answer.send(Closed)
+          }
+        }
+        none -> {}
+      }
+    }
+  }
+}
+
+// Tells the keeper when `who` has ended.
+private fn tell_end(who: Process, id: Int, inbox: Channel[Ask]) {
+  let _ = who.wait()
+  inbox.send(Leave(id))
+}

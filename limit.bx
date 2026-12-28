@@ -1,0 +1,90 @@
+/*
+  limit: at most so many in a time, for BinX.
+
+    import limit
+
+    let logins = limit.per_minute(5)
+    if not logins.allow("ana") { ... }                 // one key: a user, an address
+
+    let mail = limit.per_second(10).by("mail")         // one limit for the whole program
+    mail.wait()?                                       // sleeps until its turn
+
+    let api = limit.per_second(10).and(limit.per_day(1_000))
+    let a = api.ask("ana")                             // a.left, a.reset_ms, a.wait_ms
+
+    let reports = limit.at_once(3)                     // three at the same time
+    reports.run("ana", fn() => write_report())?
+
+  A limiter is a handle: every process it's given to counts in the same place.
+  Make it once, when the program starts.
+
+  This file is the door. The arithmetic is in rules/, the keys and the stores in
+  limiter/, `at_once` in seats/, and `sometimes` in extras/.
+*/
+
+export extras.sometimes.{Sometimes}
+export limiter.limiter.{Answer, Limiter, One, WhenFull}
+export limiter.store.{Kept, Store, WhenDown}
+export rules.rule.{Kind, Rule}
+export seats.seats.{Seat, Seats}
+
+import rules.reading
+
+// ================================================================ so many in a time
+
+fn per_second(n: Int) -> Limiter {
+  per(n, 1_000)
+}
+
+fn per_minute(n: Int) -> Limiter {
+  per(n, 60_000)
+}
+
+fn per_hour(n: Int) -> Limiter {
+  per(n, 3_600_000)
+}
+
+fn per_day(n: Int) -> Limiter {
+  per(n, 86_400_000)
+}
+
+// `n` in `ms` milliseconds: per(100, 15 * 60_000) is 100 in a quarter of an hour.
+fn per(n: Int, ms: Int) -> Limiter {
+  // A longer time than there can be: only so that it fits.
+  let period = ms > rule.LONGEST_MS ? rule.LONGEST_MS + 1 : ms
+  limiter.make([rule.Rule(n, period * rule.MILLISECOND)])
+}
+
+// One each `ms` milliseconds, never two together.
+fn every(ms: Int) -> Limiter {
+  per(1, ms)
+}
+
+// Everybody passes: for a setting that turns a limit off.
+fn unlimited() -> Limiter {
+  limiter.make([])
+}
+
+/*
+  The limits of a text that arrives while the program runs, as in a setting:
+
+    limit.read("60/minute")?
+    limit.read("10/second burst 20, 1000/day sliding-window")?
+*/
+fn read(text: String) -> Limiter! {
+  limiter.make(reading.read(text)?)
+}
+
+// ================================================================ so many at the same time
+
+// At most `n` at the same time, for each key.
+fn at_once(n: Int) -> Seats {
+  seats.make(n)
+}
+
+// ================================================================ now and then
+
+// A piece of code that runs now and then: see `Sometimes`.
+fn sometimes() -> Sometimes {
+  sometimes.make()
+}

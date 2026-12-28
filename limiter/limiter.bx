@@ -1,0 +1,938 @@
+/*
+  limiter: a limit for each key, for all the processes of a program.
+
+  What is known of the keys is in a shared.Table. A process reads it, works out
+  whether it may pass (rules/booking.bx), and writes it back only if nobody
+  wrote in between; else it starts over. So nobody waits for another process,
+  and never do more pass than allowed. Who is refused writes nothing.
+
+  In this file:
+    Answer      what a limiter says, with its numbers
+    Limiter     settings, then what programs call
+    One         a limiter and one key
+*/
+
+import crypto
+import limiter.store.{Far, Store, WhenDown}
+import math
+import rules.booking
+import rules.reading.{LENGTHS}
+import rules.rule.{Change, Kind, MOST_CHANGES, MOST_RULES, Rule, Rules, rules}
+import shared
+import time
+
+// What happens to a new key when the memory is full.
+enum WhenFull {
+  // It shares a place with other new keys, and they are counted together:
+  // never more than allowed, but one can be refused for what another did.
+  Share = "share"
+  Refuse = "refuse"
+}
+
+// Keys that share a place, when memory is full: so many places.
+let SHARED_PLACES = 1024
+
+// A longer key is kept as its SHA-256: a visitor can't fill the memory with it.
+let LONGEST_KEY = 128
+
+// The longest that somebody can wait, in ns (31 years).
+let FOREVER = 1_000_000_000_000_000_000
+
+// A full table is cleaned at most this often, in ns.
+let CLEAN_EVERY = 1_000_000_000
+
+// A bucket that empties faster than this needs a finer clock than one of ms.
+let FAST_BUCKET = 10_000_000
+
+// The notes that a limiter's processes leave for each other.
+let CROWDED = 1 // some new keys share a place
+let CLEANED = 2 // the table was cleaned a moment ago
+let DOWN = 3    // the store failed a moment ago
+
+// What the places of new keys that share start with, and those a program
+// counted alone while its store was down (only in an Answer).
+let CROWD = "\0crowd "
+let ALONE = "\0alone "
+
+// ================================================================ Answer
+
+// What a limiter says about a key.
+type Answer {
+  key: String
+  n: Int
+  allowed: Bool
+
+  // Allowed: how long to wait before starting, 0 for now (only `reserve`
+  // gives more). Refused: how long until it could pass.
+  wait_ms: Int = 0
+
+  // It asked for more than can ever pass at once: waiting is no use.
+  never: Bool = false
+
+  // Of the limit with the least left: how many pass at once, how many are left
+  // now, and how long until all of them are free again.
+  limit: Int = 0
+  left: Int = 0
+  reset_ms: Int = 0
+
+  // For give_back.
+  place: String = ""
+  at: Int = 0
+  before: List[Int] = []
+  after: List[Int] = []
+}
+
+// ================================================================ Limiter
+
+type Limiter {
+  rules: Rules
+  table: shared.Table[String, List[Int]]
+  changes: shared.Table[Int, Rules]
+  notes: shared.Table[Int, Int]
+  most_bytes: Int = 67_108_864
+  full: WhenFull = Share
+  far: Far? = none
+  time_from: (fn() -> Int)? = none
+  jitter_ms: Int = 0
+  quick: Bool // one bucket in this program's memory: see turn_quick
+  ahead: Int  // fast buckets: the wall clock minus the steady one, in ns
+
+  // ------------------------------------------------ settings
+  // Each gives a new limiter, where nobody has passed yet.
+
+  // How many can pass at once when nobody came for a while. The rate stays.
+  fn burst(self, n: Int) -> Limiter {
+    if n < 1 {
+      panic("limit: a burst is 1 or more: with {n}, nobody would ever pass")
+    }
+    self.with_last(fn(r) {
+      var out = r
+      out.burst = n
+      out
+    })
+  }
+
+  // How the ones who passed are counted: "token-bucket" (the default),
+  // "sliding-window" or "fixed-window".
+  fn kind(self, kind: Kind) -> Limiter {
+    self.with_last(fn(r) {
+      var out = r
+      out.kind = kind
+      out
+    })
+  }
+
+  // How many moments a sliding window remembers (60). More is more exact, and
+  // takes more memory.
+  fn slices(self, n: Int) -> Limiter {
+    self.with_last(fn(r) {
+      var out = r
+      out.slices = n
+      out
+    })
+  }
+
+  // Both limits: who passes, passes this one and `other`. The settings of the
+  // keys and the store are those of this one.
+  fn and(self, other: Limiter) -> Limiter {
+    var list = self.rules.list
+    for r in other.rules.list {
+      list.push(r)
+    }
+    self.with_rules(list)
+  }
+
+  // The most memory for the keys: "64 MB" when you don't say.
+  fn memory(self, size: String) -> Limiter {
+    var out = self.with_rules(self.rules.list)
+    out.most_bytes = bytes_of(size)
+    out
+  }
+
+  // What happens to new keys when that is used up: "share" or "refuse".
+  fn when_full(self, what: WhenFull) -> Limiter {
+    var out = self.with_rules(self.rules.list)
+    out.full = what
+    out
+  }
+
+  // Who waits, waits up to `ms` longer, by chance: so that many who wait for
+  // the same moment don't all start in it.
+  fn jitter(self, ms: Int) -> Limiter {
+    if ms < 0 {
+      panic("limit: a jitter is 0 ms or more, not {ms}")
+    }
+    var out = self.with_rules(self.rules.list)
+    out.jitter_ms = ms
+    out
+  }
+
+  // Another clock, in milliseconds, for tests. Keys then stay until they are
+  // forgotten: only the real clock says when the table may drop them.
+  fn clock(self, now_ms: fn() -> Int) -> Limiter {
+    var out = self.with_rules(self.rules.list)
+    out.time_from = now_ms
+    out.quick = false
+    out
+  }
+
+  // Counts in `store`, together with every program that uses it. `name` goes
+  // before each key, so that two limiters don't count each other's.
+  fn on(self, store: Store, name: String) -> Limiter {
+    var out = self.with_rules(self.rules.list)
+    out.far = Far(store, name)
+    out.quick = false
+    out
+  }
+
+  // What to do while the store can't be asked: "count-alone" (the default),
+  // "let-pass" or "refuse-all". It's asked again after `retry_ms`.
+  fn when_down(self, what: WhenDown, retry_ms: Int) -> Limiter {
+    if retry_ms < 1 {
+      panic("limit: the store is asked again after 1 ms or more, not {retry_ms}")
+    }
+    var far = self.need_store("when_down")
+    far.when_down = what
+    far.retry_ms = retry_ms
+    var out = self.with_rules(self.rules.list)
+    out.far = far
+    out
+  }
+
+  // Calls `tell` with each failure of the store.
+  fn on_failure(self, tell: fn(Error)) -> Limiter {
+    var far = self.need_store("on_failure")
+    far.told = fn(e: Error) -> Bool {
+      tell(e)
+      true
+    }
+    var out = self.with_rules(self.rules.list)
+    out.far = far
+    out
+  }
+
+  private fn need_store(self, what: String) -> Far {
+    match self.far {
+      some(f) -> f
+      none -> panic("limit: {what} is for a limiter with a store: call .on(store, name) first")
+    }
+  }
+
+  private fn with_last(self, change: fn(Rule) -> Rule) -> Limiter {
+    var list = self.rules.list
+    if list.len() == 0 {
+      panic("limit: this limiter has no limit to set: start with limit.per_minute(60), for example")
+    }
+    list[list.len() - 1] = change(list[list.len() - 1])
+    self.with_rules(list)
+  }
+
+  private fn with_rules(self, list: List[Rule]) -> Limiter {
+    var out = make(list)
+    out.most_bytes = self.most_bytes
+    out.full = self.full
+    out.far = self.far
+    out.time_from = self.time_from
+    out.jitter_ms = self.jitter_ms
+    match self.far {
+      some(_) -> out.quick = false
+      none -> {}
+    }
+    match self.time_from {
+      some(_) -> out.quick = false
+      none -> {}
+    }
+    out
+  }
+
+  // ------------------------------------------------ asking
+
+  // May `key` pass? If so, it's counted.
+  fn allow(self, key: String) -> Bool {
+    self.allow_many(key, 1)
+  }
+
+  // May `n` pass, all of them or none? 0 always may; less than 0 never.
+  fn allow_many(self, key: String, n: Int) -> Bool {
+    if self.quick and n > 0 {
+      match self.turn_quick(key, n) {
+        some(passes) -> return passes
+        none -> {}
+      }
+    }
+    self.turn(key, n, 0).step.passes
+  }
+
+  // `allow`, with the numbers: what is left, and when to come back.
+  fn ask(self, key: String) -> Answer {
+    self.ask_many(key, 1)
+  }
+
+  fn ask_many(self, key: String, n: Int) -> Answer {
+    self.reserve(key, n, 0)
+  }
+
+  // The same numbers, and nothing is counted. `allowed`: one could pass now.
+  fn peek(self, key: String) -> Answer {
+    let t = self.look(key, 1)
+    var a = self.answer(key, 1, t)
+    a.after = []
+    a.at = 0
+    a
+  }
+
+  // How many `key` has left now.
+  fn left(self, key: String) -> Int {
+    self.peek(key).left
+  }
+
+  // ------------------------------------------------ waiting
+
+  // Waits for its turn, however long that takes. `Invalid` when it never comes.
+  fn wait(self, key: String) -> ! {
+    self.wait_for(key, 1, FOREVER)
+  }
+
+  // Waits at most `ms`. When the turn comes later, it fails at once with
+  // `Unavailable`, and nothing is counted.
+  fn wait_within(self, key: String, ms: Int) -> ! {
+    self.wait_for(key, 1, in_ns(ms))
+  }
+
+  // The same for `n` at once.
+  fn wait_many(self, key: String, n: Int, ms: Int) -> ! {
+    self.wait_for(key, n, in_ns(ms))
+  }
+
+  private fn wait_for(self, key: String, n: Int, most: Int) -> ! {
+    let t = self.turn(key, n, most)
+    let ms = up_to_ms(t.step.at - t.step.now)
+    if t.step.never {
+      return Invalid("limit: {n} at once never pass here: at most {self.at_once()} do", {"n": "at most {self.at_once()}"})
+    }
+    if t.no_room {
+      return Unavailable("limit: the memory for keys is full, and {shown(key)} is a new one", {"retry_ms": "{ms}"})
+    }
+    if not t.step.passes {
+      return Unavailable("limit: {shown(key)} can pass in {ms} ms, and waits at most {most / 1_000_000}", {"retry_ms": "{ms}"})
+    }
+    if ms > 0 {
+      time.sleep(ms + (self.jitter_ms > 0 ? math.random_int(0, self.jitter_ms) : 0))
+    }
+  }
+
+  // Takes the next free turn, if it comes within `ms`, without waiting for
+  // it: `wait_ms` says when to start. `give_back` it when it isn't needed.
+  fn reserve(self, key: String, n: Int, ms: Int) -> Answer {
+    self.answer(key, n, self.turn(key, n, in_ns(ms)))
+  }
+
+  /*
+    What passed wasn't used: it doesn't count any more. Was anything given
+    back? When others came since, only what nobody could have used meanwhile.
+  */
+  @ignorable
+  fn give_back(self, a: Answer) -> Bool {
+    if not a.allowed or a.after.len() == 0 {
+      return false
+    }
+    let all = self.current()
+    match self.far {
+      some(f) -> if not a.place.starts_with(ALONE) {
+        return self.give_back_far(f, all, a)
+      }
+      none -> {}
+    }
+    let place = a.place.starts_with(ALONE) ? a.place.slice(ALONE.len(), a.place.len()) : a.place
+    while true {
+      match self.table.look(place) {
+        some(f) -> {
+          let next = without(all, f.value, self.now(), a)
+          if next == f.value {
+            return false
+          }
+          let done = if next.len() == 0 {
+            self.table.drop(place, f.version)
+          } else {
+            self.table.write(place, next, self.life(all, next, self.now()), f.version) > 0
+          }
+          if done {
+            return true
+          }
+        }
+        none -> return false
+      }
+    }
+  }
+
+  // ------------------------------------------------ keys
+
+  // `key` starts again, as if it had never passed.
+  fn forget(self, key: String) {
+    match self.far {
+      some(f) -> f.store.forget(place_in(f, key)) catch e {
+        self.failed(f, e)
+      }
+      none -> {}
+    }
+    self.table.forget(short(key))
+  }
+
+  // This limiter for one key: `let mail = limit.per_second(10).by("mail")`,
+  // then `mail.allow()`.
+  fn by(self, key: String) -> One {
+    One(self, key)
+  }
+
+  // The keys in this program's memory. One that hasn't passed for so long that
+  // all is free again isn't there any more.
+  fn len(self) -> Int {
+    self.table.len()
+  }
+
+  // The memory they take, in bytes.
+  fn bytes(self) -> Int {
+    self.table.bytes()
+  }
+
+  // Frees the memory of the keys that are over, and says how many. Each new
+  // key frees a few by itself: this frees the rest now.
+  @ignorable
+  fn clean(self) -> Int {
+    self.table.clean()
+  }
+
+  // ------------------------------------------------ changing
+
+  /*
+    Other limits from now on, for every process that has this limiter: the
+    numbers of `other`, whose kinds must be the same, in the same order. What
+    was used stays used.
+  */
+  fn change(self, other: Limiter) -> ! {
+    if other.rules.shape != self.rules.shape {
+      return Invalid("limit: a change keeps the kinds of the limits: {self.text()} can't become {other.text()}")
+    }
+    let at = self.now()
+    self.changes.update(0, fn(old) {
+      let was = old ?? self.rules
+      var next = Rules(other.current().list, was.shape, was.changes)
+      next.changes.push(Change(at, was.list))
+      if next.changes.len() > MOST_CHANGES {
+        next.changes.remove_at(0)
+      }
+      next
+    })
+  }
+
+  // The limits it has now, as `limit.read` reads them.
+  fn text(self) -> String {
+    var out: List[String] = []
+    for r in self.current().list {
+      out.push(rule_text(r))
+    }
+    out.join(", ")
+  }
+
+  // The limits it has now.
+  fn limits(self) -> List[Rule] {
+    self.current().list
+  }
+
+  // ------------------------------------------------ inside
+
+  private fn current(self) -> Rules {
+    if self.changes.version_of(0) == 0 {
+      return self.rules
+    }
+    self.changes.get(0) ?? self.rules
+  }
+
+  private fn now(self) -> Int {
+    match self.time_from {
+      some(f) -> f() * 1_000_000
+      none -> {
+        let steady = time.now_ms() * 1_000_000
+        if self.ahead == 0 {
+          return steady
+        }
+        fine(steady, time.now().ns - self.ahead)
+      }
+    }
+  }
+
+  // The most that can pass at once.
+  private fn at_once(self) -> Int {
+    var least = 9_223_372_036_854_775_807
+    for r in self.current().list {
+      if r.room() < least {
+        least = r.room()
+      }
+    }
+    least
+  }
+
+  // One turn: reads, works it out, writes. `most` is in ns.
+  private fn turn(self, key: String, n: Int, most: Int) -> Turn {
+    let all = self.current()
+    if n < 0 or all.list.len() == 0 or n == 0 {
+      return Turn(booking.Step(n >= 0), all: all)
+    }
+    match self.far {
+      some(f) -> return self.turn_far(f, all, key, n, most)
+      none -> {}
+    }
+    self.turn_here(all, key, n, most)
+  }
+
+  /*
+    What most programs ask, most of the time, in half the time of `turn`: one
+    bucket, a key that's there, nobody waiting, and the same rate as before.
+    `none` when it's anything else.
+  */
+  private fn turn_quick(self, key: String, n: Int) -> Bool? {
+    if key.len() > LONGEST_KEY or key.starts_with("\0") or self.changes.version_of(0) != 0 {
+      return none
+    }
+    let r = self.rules.list[0]
+    let interval = r.interval()
+    match self.table.look(key) {
+      some(f) -> {
+        let now = self.now()
+        let state = f.value
+        let full_at = state[booking.FIRST + 1]
+        if now < state[booking.SEEN] or now < state[booking.LAST] or n > r.room() {
+          return none
+        }
+        let next = (full_at > now ? full_at : now) + n * interval
+        if next - now > r.room() * interval {
+          return false
+        }
+        let life = shared.Life(ms: up_to_ms(next - now) + 1)
+        self.table.write(key, [1, now, now, interval, next], life, f.version) > 0 ? true : none
+      }
+      none -> none
+    }
+  }
+
+  private fn turn_here(self, all: Rules, key: String, n: Int, most: Int) -> Turn {
+    var place = short(key)
+    while true {
+      match self.table.look(place) {
+        some(f) -> {
+          let now = self.now()
+          let state = booking.settled(all, f.value, now)
+          var step = booking.book(all, state, now, n, most)
+          if step.passes {
+            if step.state.len() > f.value.len() and self.is_full() {
+              step.state = booking.shorter(all, step.state)
+            }
+            if self.table.write(place, step.state, self.life(all, step.state, step.now), f.version) == 0 {
+              continue
+            }
+          } else if booking.is_moved(f.value, state) {
+            let _ = self.table.write(place, state, self.life(all, state, now), f.version)
+          }
+          return Turn(step, place, state, all)
+        }
+        none -> {
+          let step = booking.book(all, [], self.now(), n, most)
+          if not step.passes {
+            return Turn(step, place, [], all)
+          }
+          let life = self.life(all, step.state, step.now)
+          let shares = place.starts_with(CROWD)
+          if not shares and (self.is_crowded(key) or self.is_full()) {
+            if self.full == "refuse" {
+              return Turn(booking.Step(false, now: step.now, at: step.now + CLEAN_EVERY), place, [], all, no_room: true)
+            }
+            place = crowd_of(key)
+            continue
+          }
+          if self.table.write(place, step.state, life, 0) > 0 {
+            if shares {
+              self.crowd_for(life.ms)
+            }
+            return Turn(step, place, [], all)
+          }
+        }
+      }
+    }
+  }
+
+  // Does this new key share a place already? It goes on there, or it would
+  // start again as soon as there's memory.
+  private fn is_crowded(self, key: String) -> Bool {
+    self.notes.has(CROWDED) and self.table.has(crowd_of(key))
+  }
+
+  private fn crowd_for(self, ms: Int) {
+    let left = self.notes.expires_in(CROWDED) ?? 0
+    if ms == 0 or (left >= 0 and ms > left) {
+      self.notes.put_with(CROWDED, 1, shared.Life(ms: ms))
+    }
+  }
+
+  // Is the memory used up? Keys that are over go first, once a second.
+  private fn is_full(self) -> Bool {
+    if self.table.bytes() < self.most_bytes {
+      return false
+    }
+    if self.notes.write(CLEANED, 1, shared.Life(ms: CLEAN_EVERY / 1_000_000), 0) > 0 {
+      self.table.clean()
+    }
+    self.table.bytes() >= self.most_bytes
+  }
+
+  // The table drops a key when all of it is free again.
+  private fn life(self, all: Rules, state: List[Int], now: Int) -> shared.Life {
+    match self.time_from {
+      some(_) -> shared.Life()
+      none -> shared.Life(ms: up_to_ms(booking.ends_in(all, state, now)) + 1)
+    }
+  }
+
+  private fn look(self, key: String, n: Int) -> Turn {
+    let all = self.current()
+    if all.list.len() == 0 {
+      return Turn(booking.Step(true), all: all)
+    }
+    match self.far {
+      some(f) -> if not self.is_down() {
+        let kept = f.store.read(place_in(f, key)) catch e {
+          self.failed(f, e)
+          return self.look_here(all, key, n)
+        }
+        let state = booking.settled(all, booking.from_text(all, kept.text), kept.now * 1_000)
+        return Turn(booking.book(all, state, kept.now * 1_000, n, 0), place_in(f, key), state, all, takes: false)
+      }
+      none -> {}
+    }
+    self.look_here(all, key, n)
+  }
+
+  private fn look_here(self, all: Rules, key: String, n: Int) -> Turn {
+    let place = self.is_crowded(key) and not self.table.has(short(key)) ? crowd_of(key) : short(key)
+    let now = self.now()
+    let state = booking.settled(all, self.table.peek(place) ?? [], now)
+    Turn(booking.book(all, state, now, n, 0), place, state, all, takes: false)
+  }
+
+  private fn answer(self, key: String, n: Int, t: Turn) -> Answer {
+    if t.all.list.len() == 0 or n < 1 {
+      return Answer(key, n, t.step.passes, 0, n < 0, MOST, MOST)
+    }
+    let s = booking.standing(t.all, t.takes and t.step.passes ? t.step.state : t.before, t.step.now)
+    Answer(
+      key: key,
+      n: n,
+      allowed: t.step.passes,
+      wait_ms: up_to_ms(t.step.at - t.step.now),
+      never: t.step.never,
+      limit: s.limit,
+      left: s.left,
+      reset_ms: up_to_ms(s.reset),
+      place: t.place,
+      at: t.step.at,
+      before: t.before,
+      after: t.step.passes ? t.step.state : []
+    )
+  }
+
+  // ------------------------------------------------ with a store
+
+  // The same turn, in the store. What is written there only counts if nobody
+  // wrote in between.
+  private fn turn_far(self, f: Far, all: Rules, key: String, n: Int, most: Int) -> Turn {
+    if self.is_down() {
+      return self.turn_alone(f, all, key, n, most)
+    }
+    let place = place_in(f, key)
+    for _i in 0..f.tries {
+      let kept = f.store.read(place) catch e {
+        self.failed(f, e)
+        return self.turn_alone(f, all, key, n, most)
+      }
+      let now = kept.now * 1_000
+      let was = booking.from_text(all, kept.text)
+      let state = booking.settled(all, was, now)
+      let step = booking.book(all, state, now, n, most)
+      if not step.passes and not booking.is_moved(was, state) {
+        return Turn(step, place, state, all)
+      }
+      let next = step.passes ? step.state : state
+      let ms = up_to_ms(booking.ends_in(all, next, now)) + 1
+      let wrote = f.store.write(place, kept.text, booking.to_text(next), ms) catch e {
+        self.failed(f, e)
+        return self.turn_alone(f, all, key, n, most)
+      }
+      if wrote {
+        return Turn(step, place, state, all)
+      }
+    }
+    let e: ! = Unavailable("limit: others wrote {shown(key)} in the store {f.tries} times first")
+    e catch problem {
+      self.failed(f, problem)
+    }
+    self.turn_alone(f, all, key, n, most)
+  }
+
+  // While the store is down.
+  private fn turn_alone(self, f: Far, all: Rules, key: String, n: Int, most: Int) -> Turn {
+    match f.when_down {
+      CountAlone -> {
+        var t = self.turn_here(all, key, n, most)
+        t.place = ALONE + t.place
+        t
+      }
+      LetPass -> Turn(booking.Step(true), all: all)
+      RefuseAll -> Turn(booking.Step(false, at: f.retry_ms * 1_000_000), all: all)
+    }
+  }
+
+  private fn give_back_far(self, f: Far, all: Rules, a: Answer) -> Bool {
+    for _i in 0..f.tries {
+      let kept = f.store.read(a.place) catch e {
+        self.failed(f, e)
+        return false
+      }
+      let state = booking.from_text(all, kept.text)
+      let now = kept.now * 1_000
+      let next = without(all, state, now, a)
+      if next == state {
+        return false
+      }
+      let ms = next.len() == 0 ? 1 : up_to_ms(booking.ends_in(all, next, now)) + 1
+      let wrote = f.store.write(a.place, kept.text, booking.to_text(next), ms) catch e {
+        self.failed(f, e)
+        return false
+      }
+      if wrote {
+        return true
+      }
+    }
+    false
+  }
+
+  private fn is_down(self) -> Bool {
+    self.notes.has(DOWN)
+  }
+
+  private fn failed(self, f: Far, e: Error) {
+    self.notes.put_with(DOWN, 1, shared.Life(ms: f.retry_ms))
+    match f.told {
+      some(tell) -> {
+        let _ = tell(e)
+      }
+      none -> {}
+    }
+  }
+}
+
+let MOST = 9_223_372_036_854_775_807
+
+// What a turn found: where, what was there before, and the limits it went by.
+type Turn {
+  step: booking.Step
+  place: String = ""
+  before: List[Int] = []
+  all: Rules
+  takes: Bool = true    // false: it only looked
+  no_room: Bool = false // refused because the memory is full
+}
+
+// A limiter with these rules, where nobody has passed yet. A rule that can't
+// be stops the program: it's in its code. `limit.read` is for texts that arrive.
+fn make(list: List[Rule]) -> Limiter {
+  var ahead = 0
+  for r in list {
+    let wrong = r.problem()
+    if wrong != "" {
+      panic("limit: {wrong}")
+    }
+    if r.kind == "token-bucket" and r.fill() < FAST_BUCKET {
+      ahead = time.now().ns - time.now_ms() * 1_000_000
+    }
+  }
+  if list.len() > MOST_RULES {
+    panic("limit: a limiter has at most {MOST_RULES} limits, not {list.len()}")
+  }
+  let all = rules(list)
+  Limiter(rules: all, table: shared.table(), changes: shared.table(), notes: shared.table(), quick: all.shape == 1, ahead: ahead)
+}
+
+// ================================================================ One
+
+// A limiter and one key, for what the whole program shares: a mail server, a
+// service that counts your questions.
+type One {
+  limiter: Limiter
+  key: String
+
+  fn allow(self) -> Bool {
+    self.limiter.allow(self.key)
+  }
+
+  fn allow_many(self, n: Int) -> Bool {
+    self.limiter.allow_many(self.key, n)
+  }
+
+  fn ask(self) -> Answer {
+    self.limiter.ask(self.key)
+  }
+
+  fn ask_many(self, n: Int) -> Answer {
+    self.limiter.ask_many(self.key, n)
+  }
+
+  fn peek(self) -> Answer {
+    self.limiter.peek(self.key)
+  }
+
+  fn left(self) -> Int {
+    self.limiter.left(self.key)
+  }
+
+  fn wait(self) -> ! {
+    self.limiter.wait(self.key)
+  }
+
+  fn wait_within(self, ms: Int) -> ! {
+    self.limiter.wait_within(self.key, ms)
+  }
+
+  fn wait_many(self, n: Int, ms: Int) -> ! {
+    self.limiter.wait_many(self.key, n, ms)
+  }
+
+  fn reserve(self, n: Int, ms: Int) -> Answer {
+    self.limiter.reserve(self.key, n, ms)
+  }
+
+  @ignorable
+  fn give_back(self, a: Answer) -> Bool {
+    self.limiter.give_back(a)
+  }
+
+  fn forget(self) {
+    self.limiter.forget(self.key)
+  }
+
+  // The messages of `input`, no faster than the limit. It ends when `input`
+  // is closed; the messages that wait stay in `input`.
+  fn flow[T](self, input: Channel[T]) -> Channel[T] {
+    let out: Channel[T] = channel(1)
+    spawn pump(self, input, out)
+    out
+  }
+}
+
+private fn pump[T](one: One, input: Channel[T], out: Channel[T]) {
+  for x in input {
+    one.wait() catch e {
+      out.close()
+      panic(e.message)
+    }
+    out.send(x)
+  }
+  out.close()
+}
+
+// ================================================================ small helpers
+
+// The state without the turn of `a`: as it was before, when nobody came since.
+private fn without(all: Rules, written: List[Int], clock: Int, a: Answer) -> List[Int] {
+  if written.len() == 0 {
+    return []
+  }
+  if written == a.after {
+    return a.before
+  }
+  let state = booking.settled(all, written, clock)
+  state.len() == 0 ? written : booking.given_back(all, state, clock, a.n, a.at)
+}
+
+// The wall clock is finer, and can be set to another time: then the steady one
+// counts.
+private fn fine(steady: Int, wall: Int) -> Int {
+  let off = wall - steady
+  off > -2_000_000 and off < 2_000_000 ? wall : steady
+}
+
+private fn up_to_ms(ns: Int) -> Int {
+  ns < 1 ? 0 : (ns - 1) / 1_000_000 + 1
+}
+
+private fn in_ns(ms: Int) -> Int {
+  if ms < 1 {
+    return 0
+  }
+  ms > FOREVER / 1_000_000 ? FOREVER : ms * 1_000_000
+}
+
+// A key as it's kept.
+private fn short(key: String) -> String {
+  key.len() > LONGEST_KEY or key.starts_with("\0") ? "\0sha256 " + crypto.sha256(key.to_bytes()).hex() : key
+}
+
+private fn place_in(f: Far, key: String) -> String {
+  "{f.name}:{short(key)}"
+}
+
+// The place that a new key shares when the memory is full.
+private fn crowd_of(key: String) -> String {
+  let h = crypto.sha256(key.to_bytes())
+  "{CROWD}{(h.byte(0) * 256 + h.byte(1)) % SHARED_PLACES}"
+}
+
+// A key in a message: its start, without the bytes that move a terminal.
+private fn shown(key: String) -> String {
+  var out: List[Byte] = []
+  for i in 0..key.len() {
+    if out.len() == 40 {
+      break
+    }
+    let b = key.byte(i)
+    if b >= 32 and b < 127 {
+      out.push(b)
+    }
+  }
+  "\"{out.to_bytes().to_string() ?? ""}\""
+}
+
+// "64 MB" in bytes.
+private fn bytes_of(size: String) -> Int {
+  let text = size.trim().upper()
+  for u in UNITS {
+    if text.ends_with(u.name) {
+      let n = text.slice(0, text.len() - u.name.len()).trim().to_int() ?? 0
+      if n > 0 and n <= 1_000_000 {
+        return n * u.bytes
+      }
+    }
+  }
+  panic("limit: memory is a size like \"64 MB\", not \"{size}\"")
+}
+
+private type Unit {
+  name: String
+  bytes: Int
+}
+
+let UNITS = [Unit("KB", 1024), Unit("MB", 1_048_576), Unit("GB", 1_073_741_824)]
+
+// A limit as `limit.read` reads it: "60/minute burst 10".
+private fn rule_text(r: Rule) -> String {
+  let ms = r.period / 1_000_000
+  var out = "{r.most}/{ms} ms"
+  for l in LENGTHS {
+    if ms % l.ms == 0 {
+      out = ms == l.ms ? "{r.most}/{l.name}" : "{r.most}/{ms / l.ms} {l.name}s"
+      break
+    }
+  }
+  if r.kind != "token-bucket" {
+    return "{out} {r.kind}"
+  }
+  r.burst > 0 and r.burst != r.most ? "{out} burst {r.burst}" : out
+}

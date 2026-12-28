@@ -1,0 +1,8739 @@
+new 5 4
+rate 6 1
+allow 8 1 true
+rate 8 1000
+wait 8 2 0
+rate 362 40
+allow 405 1 true
+wait 405 1 0
+wait 411 1 16840
+allow 411 2 false
+wait 420 2 87840
+cancel 420
+wait 493 2 14840
+wait 493 1 54840
+cancel 493
+allow 493 4 false
+wait 493 1 54840
+cancel 493
+wait 563 4 104840
+wait 563 3 224840
+cancel 563
+allow 621 1 false
+allow 621 2 false
+allow 707 2 false
+wait 799 3 0
+allow 799 1 false
+rate 799 1
+wait 799 2 1721
+cancel 799
+allow 800 3 false
+allow 800 4 false
+wait 800 4 2721
+allow 800 3 false
+allow 800 3 false
+allow 801 2 false
+wait 801 3 4721
+allow 805 1 false
+allow 805 1 false
+wait 809 1 0
+allow 813 1 true
+allow 814 2 true
+rate 814 40
+allow 814 3 false
+allow 814 1 true
+wait 880 3 14000
+cancel 880
+wait 1014 2 0
+new 5 12
+left 8 12
+allow 26 3 true
+allow 28 2 true
+wait 30 1 0
+wait 50 1 0
+wait 50 4 0
+allow 52 4 true
+allow 54 1 true
+wait 54 3 7000
+wait 62 1 4000
+allow 66 2 false
+allow 66 3 false
+left 75 1
+left 81 3
+allow 81 1 true
+allow 81 1 true
+allow 101 2 true
+wait 107 2 0
+allow 115 1 true
+allow 117 1 true
+allow 125 2 true
+wait 129 3 2000
+cancel 129
+allow 137 4 true
+wait 137 2 9000
+cancel 137
+allow 137 3 false
+allow 153 2 true
+allow 157 2 true
+allow 159 4 false
+wait 173 4 3000
+cancel 173
+allow 173 2 true
+wait 181 3 0
+allow 189 4 false
+allow 189 3 false
+allow 189 2 false
+allow 189 3 false
+wait 197 3 0
+wait 197 4 19000
+cancel 197
+allow 205 4 false
+allow 206 4 false
+allow 206 2 true
+new 250 9
+wait 0 2 0
+wait 0 1 0
+wait 283 2 0
+allow 283 2 true
+rate 283 1000
+allow 283 3 true
+wait 315 3 2836000
+cancel 315
+allow 921 4 false
+allow 2733 4 false
+allow 2733 3 false
+allow 4609 4 true
+rate 6170 5
+allow 6170 2 true
+allow 6170 1 false
+allow 6176 4 false
+wait 6176 3 8905
+cancel 6176
+left 6184 2
+wait 6184 4 5905
+allow 6187 1 false
+allow 6187 3 false
+allow 6187 4 false
+allow 6199 3 false
+allow 6199 3 false
+wait 6203 3 1905
+cancel 6203
+wait 6203 2 0
+rate 6203 1000
+wait 6803 2 781000
+cancel 6803
+allow 6803 4 false
+allow 6803 1 true
+wait 6803 2 1781000
+cancel 6803
+allow 6803 1 false
+wait 8413 2 171000
+wait 8594 1 990000
+cancel 8594
+left 12526 3
+wait 12526 3 0
+left 14092 2
+allow 17948 2 true
+allow 19352 3 true
+wait 21236 3 0
+wait 22881 1 0
+new 1000 3
+allow 0 1 true
+allow 1486 2 true
+left 1486 1
+wait 3065 1 0
+wait 3399 1 0
+wait 5271 1 0
+allow 5271 1 true
+allow 6143 3 false
+allow 8807 4 false
+allow 11385 2 true
+wait 14343 1 0
+allow 14343 4 false
+allow 14343 1 true
+allow 14343 3 false
+wait 14343 4 -1
+left 14343 1
+allow 16725 3 true
+allow 16725 3 false
+wait 16725 1 1000000
+cancel 16725
+allow 19531 3 false
+left 20525 3
+wait 22187 2 0
+wait 22187 3 2000000
+wait 24183 1 1004000
+wait 25751 1 436000
+cancel 25751
+allow 26381 4 false
+allow 27073 1 true
+rate 27073 1
+wait 27074 3 1114
+allow 27074 3 false
+allow 27074 3 false
+rate 27078 40
+rate 27078 5
+wait 27078 4 -1
+allow 27088 4 false
+wait 27090 3 0
+allow 27090 3 false
+allow 27093 4 false
+allow 27093 2 false
+wait 27097 3 8000
+new 1000 7
+allow 706 4 true
+allow 752 4 false
+allow 752 3 true
+wait 1020 4 3686000
+wait 2768 2 3938000
+allow 4456 3 false
+left 4632 0
+allow 6196 4 false
+allow 6922 2 false
+wait 8208 2 498000
+cancel 8208
+wait 9777 3 0
+wait 10135 1 571000
+cancel 10135
+wait 14027 4 0
+wait 14146 1 560000
+allow 15758 4 false
+allow 18280 1 true
+allow 19589 2 true
+allow 20971 3 true
+allow 20971 3 false
+wait 22154 3 1552000
+wait 22839 3 3867000
+cancel 22839
+allow 22839 1 false
+allow 22839 1 false
+allow 23307 1 false
+wait 23307 4 4399000
+allow 23307 2 false
+allow 23400 1 false
+left 24293 0
+wait 24293 2 5413000
+cancel 24293
+allow 24293 1 false
+allow 24293 4 false
+allow 24293 2 false
+left 25448 0
+allow 25448 1 false
+allow 25448 1 false
+allow 28404 4 false
+allow 28404 1 false
+wait 30666 2 0
+wait 30666 1 40000
+cancel 30666
+allow 32654 3 false
+new 1000 4
+allow 2238 4 true
+wait 2238 4 4000000
+cancel 2238
+wait 5896 2 0
+wait 5896 3 1342000
+cancel 5896
+wait 5896 4 2342000
+allow 5896 2 false
+allow 6966 4 false
+allow 9398 4 false
+allow 9467 1 true
+wait 9467 2 1771000
+cancel 9467
+allow 10206 1 false
+rate 11970 1
+wait 11972 2 0
+allow 11976 4 true
+left 11978 2
+wait 11978 1 0
+allow 11982 3 true
+allow 11986 3 true
+allow 11988 3 true
+allow 11988 1 false
+left 11988 0
+allow 11988 2 false
+wait 11988 2 2000
+cancel 11988
+rate 11988 40
+allow 12048 2 false
+allow 12048 1 true
+allow 12069 2 false
+rate 12131 40
+allow 12195 2 true
+allow 12199 1 true
+rate 12355 5
+wait 12369 3 0
+allow 12372 3 false
+allow 12372 3 false
+left 12372 1
+left 12372 1
+allow 12374 1 true
+allow 12378 3 false
+allow 12384 3 true
+allow 12387 3 false
+new 40 11
+allow 0 4 true
+allow 0 4 true
+allow 158 2 true
+allow 160 3 true
+wait 160 2 0
+allow 160 2 false
+rate 160 5
+wait 164 1 1000
+cancel 164
+wait 169 2 1000
+cancel 169
+allow 170 3 false
+wait 184 4 0
+allow 184 2 false
+wait 190 4 10000
+cancel 190
+wait 199 1 0
+wait 203 3 0
+left 213 2
+allow 227 4 true
+wait 227 4 13000
+allow 227 2 false
+allow 237 3 false
+allow 237 4 false
+allow 237 4 false
+allow 237 3 false
+left 245 1
+allow 254 4 false
+allow 262 3 true
+allow 266 3 false
+allow 271 4 false
+allow 276 1 true
+allow 281 4 true
+wait 281 1 4000
+cancel 281
+allow 285 1 true
+allow 285 1 false
+left 293 1
+wait 293 3 7000
+allow 296 2 false
+wait 308 3 7000
+cancel 308
+allow 308 4 false
+left 308 1
+allow 326 3 true
+new 5 10
+allow 0 1 true
+allow 7 3 true
+allow 21 3 true
+wait 21 3 0
+left 24 4
+allow 25 2 true
+wait 35 1 0
+allow 37 1 true
+wait 53 2 0
+allow 53 2 true
+allow 59 3 true
+allow 69 1 true
+wait 69 1 0
+wait 71 3 11000
+left 71 0
+allow 81 1 false
+allow 91 2 false
+left 91 1
+allow 96 2 true
+allow 104 3 false
+allow 106 1 true
+left 111 2
+allow 121 2 true
+left 130 4
+allow 130 3 true
+wait 144 1 0
+allow 153 3 true
+left 153 2
+allow 153 4 false
+allow 167 1 true
+rate 181 250
+allow 287 1 true
+allow 287 1 true
+wait 287 3 0
+allow 695 3 true
+allow 764 4 false
+allow 764 3 false
+allow 1052 3 false
+wait 1052 1 0
+left 1390 2
+new 1000 9
+wait 0 4 0
+wait 3612 4 0
+wait 4892 4 0
+rate 5401 1000
+left 8045 5
+left 8385 5
+allow 9267 2 true
+wait 9841 2 0
+allow 12777 1 true
+allow 12777 3 true
+wait 13665 4 1335000
+cancel 13665
+allow 14999 3 true
+wait 17053 3 0
+allow 18088 1 true
+allow 19518 3 false
+left 21003 3
+wait 22086 4 0
+allow 22086 4 false
+rate 22492 1
+left 22494 2
+allow 22494 1 true
+allow 22494 4 false
+rate 22494 250
+allow 23378 3 true
+allow 23378 1 true
+allow 23785 4 false
+wait 23785 3 86000
+rate 24026 1000
+allow 26414 3 true
+allow 26414 4 false
+allow 30350 2 true
+left 30350 1
+allow 32110 3 true
+wait 33260 2 146000
+left 36488 3
+allow 36488 1 true
+wait 36914 3 492000
+allow 39452 1 true
+left 42808 4
+allow 42808 1 true
+new 5 4
+allow 6 3 true
+left 18 3
+wait 19 3 0
+wait 19 2 7000
+cancel 19
+allow 39 4 true
+wait 39 3 15000
+cancel 39
+allow 39 1 false
+wait 59 1 0
+allow 65 4 true
+wait 85 3 0
+allow 85 3 false
+allow 90 4 false
+wait 92 2 0
+wait 92 3 13000
+cancel 92
+wait 92 2 8000
+cancel 92
+allow 92 2 false
+left 94 0
+wait 96 4 14000
+cancel 96
+allow 101 3 false
+allow 101 1 true
+wait 107 3 3000
+cancel 107
+wait 121 1 0
+allow 121 3 true
+wait 127 2 4000
+cancel 127
+allow 135 4 false
+left 141 4
+wait 150 1 0
+allow 155 4 true
+wait 163 2 2000
+allow 177 4 false
+wait 177 3 3000
+wait 177 2 13000
+wait 177 2 23000
+allow 177 3 false
+wait 187 1 18000
+allow 187 4 false
+allow 187 1 false
+wait 191 3 29000
+wait 191 3 44000
+left 191 0
+new 40 5
+wait 3 1 0
+wait 73 4 0
+wait 193 1 0
+allow 193 4 false
+wait 227 2 0
+allow 227 1 true
+rate 381 1
+left 381 4
+allow 383 1 true
+wait 383 4 0
+allow 385 4 false
+allow 385 3 false
+wait 385 2 0
+wait 385 3 3000
+cancel 385
+allow 385 2 false
+wait 385 2 2000
+allow 389 1 true
+allow 389 2 false
+wait 389 2 1000
+cancel 389
+allow 391 3 true
+allow 393 3 false
+left 393 2
+wait 393 1 0
+allow 393 3 false
+allow 393 2 false
+allow 393 3 false
+rate 397 1
+allow 398 3 true
+allow 398 2 true
+allow 402 1 true
+left 406 5
+allow 406 3 true
+allow 406 3 false
+allow 407 3 true
+rate 408 1000
+allow 2006 4 false
+allow 2964 1 true
+allow 6888 3 true
+allow 9824 4 true
+allow 10451 1 true
+new 1 7
+allow 2 2 true
+allow 4 1 true
+allow 6 4 true
+allow 7 4 true
+allow 7 4 false
+allow 8 2 false
+allow 12 1 true
+allow 16 3 true
+allow 16 2 true
+wait 16 1 0
+wait 16 1 0
+wait 16 4 4000
+cancel 16
+wait 16 3 3000
+wait 16 4 7000
+cancel 16
+allow 16 3 false
+wait 16 4 7000
+allow 16 4 false
+allow 17 3 false
+allow 19 3 false
+left 21 0
+wait 21 1 3000
+cancel 21
+wait 21 1 3000
+cancel 21
+left 22 0
+wait 22 4 5000
+allow 22 2 false
+allow 22 2 false
+left 22 0
+allow 22 2 false
+allow 22 4 false
+allow 23 2 false
+allow 23 4 false
+allow 24 3 false
+allow 25 2 false
+allow 27 1 false
+allow 27 1 false
+allow 27 4 false
+allow 29 4 false
+allow 29 1 true
+rate 29 1000
+wait 29 4 3000000
+cancel 29
+new 1 2
+allow 0 2 true
+allow 0 3 false
+rate 0 1
+rate 2 1000
+wait 1026 2 0
+allow 2186 3 false
+wait 2186 4 -1
+left 3825 2
+allow 3825 3 false
+wait 4634 1 0
+left 6032 2
+wait 6344 2 0
+left 8086 1
+allow 8441 3 false
+wait 10553 3 -1
+allow 12240 1 true
+wait 13586 2 0
+allow 13586 3 false
+left 14427 0
+allow 14427 4 false
+allow 15766 3 false
+wait 15766 1 0
+allow 15977 2 false
+rate 16549 1000
+left 18397 2
+allow 18487 4 false
+left 18487 2
+wait 18875 3 -1
+allow 20340 4 false
+allow 20340 4 false
+allow 20340 3 false
+rate 20340 1
+wait 20342 3 -1
+left 20346 2
+wait 20346 3 -1
+allow 20346 3 false
+wait 20348 4 -1
+allow 20348 2 true
+allow 20348 2 false
+allow 20348 2 false
+new 40 7
+allow 72 3 true
+allow 105 4 true
+wait 105 3 87000
+left 105 0
+left 105 0
+wait 105 3 207000
+left 105 0
+allow 105 4 false
+allow 175 2 false
+wait 175 4 297000
+left 217 0
+wait 217 3 375000
+wait 217 2 455000
+allow 217 3 false
+allow 224 4 false
+wait 264 4 568000
+allow 344 4 false
+allow 382 4 false
+allow 382 1 false
+left 459 0
+wait 486 2 426000
+cancel 486
+wait 532 3 420000
+cancel 532
+wait 532 3 420000
+cancel 532
+wait 582 3 370000
+left 627 0
+wait 627 2 405000
+cancel 627
+wait 627 3 445000
+cancel 627
+left 651 0
+wait 743 4 369000
+cancel 743
+allow 743 3 false
+allow 761 3 false
+allow 807 2 false
+wait 821 3 251000
+cancel 821
+left 831 0
+left 947 0
+allow 950 4 false
+wait 950 3 122000
+cancel 950
+allow 950 3 false
+allow 1106 4 false
+allow 1158 3 true
+new 250 12
+allow 0 1 true
+allow 10 1 true
+allow 32 1 true
+allow 346 1 true
+wait 353 4 0
+wait 1149 2 0
+allow 1149 1 true
+allow 1606 3 true
+allow 1606 1 true
+wait 2444 3 0
+allow 2444 2 true
+allow 2444 3 false
+allow 2830 3 true
+wait 3094 1 0
+allow 3302 2 false
+wait 3302 3 448000
+allow 3753 4 false
+allow 4068 1 true
+allow 4068 2 false
+allow 4532 2 true
+allow 4532 2 false
+allow 4727 2 false
+allow 5093 3 false
+wait 5515 4 0
+allow 5515 4 false
+allow 5515 3 false
+wait 5515 4 985000
+wait 5823 4 1677000
+left 5823 0
+wait 5991 4 2509000
+cancel 5991
+wait 6563 3 1687000
+allow 6983 2 false
+allow 6983 1 false
+left 7309 0
+left 7987 0
+allow 8073 4 false
+allow 8211 1 false
+allow 8616 4 false
+allow 8766 4 false
+allow 9218 3 true
+new 40 5
+wait 20 1 0
+allow 52 1 true
+allow 59 4 false
+allow 77 4 true
+rate 77 1000
+allow 77 2 false
+allow 1863 3 false
+allow 4127 1 true
+left 4127 3
+wait 6247 4 0
+allow 7113 4 false
+allow 9159 1 true
+wait 9159 3 88000
+wait 9198 3 3049000
+cancel 9198
+allow 9213 1 false
+wait 10373 2 874000
+cancel 10373
+allow 11480 1 true
+allow 11480 4 false
+left 12737 2
+allow 12737 2 true
+wait 16241 3 0
+rate 16598 40
+wait 16598 4 105960
+left 16610 0
+wait 16610 1 133960
+allow 16696 3 false
+allow 16738 4 false
+left 16738 0
+wait 16738 4 165960
+cancel 16738
+allow 16868 2 true
+wait 16962 4 21960
+cancel 16962
+left 17008 4
+allow 17072 2 true
+allow 17072 1 true
+allow 17072 4 false
+left 17162 4
+allow 17252 4 true
+allow 17303 4 false
+allow 17437 4 true
+allow 17507 1 true
+new 5 6
+allow 0 2 true
+wait 14 4 0
+rate 30 250
+allow 30 4 true
+allow 30 4 false
+allow 334 4 false
+rate 922 250
+rate 922 1
+allow 922 1 true
+allow 924 3 true
+left 924 2
+wait 926 4 0
+allow 928 4 false
+allow 928 3 false
+allow 928 4 false
+allow 930 3 true
+allow 932 3 true
+wait 936 4 0
+wait 940 3 0
+allow 942 4 false
+rate 943 40
+rate 987 1000
+allow 987 2 true
+rate 4057 250
+allow 4057 2 true
+rate 4057 1000
+allow 4057 4 true
+allow 5537 4 false
+allow 6211 3 false
+left 8481 4
+allow 9449 4 true
+wait 9823 1 0
+left 9823 0
+allow 9963 2 false
+allow 11463 1 true
+allow 14767 4 true
+wait 14767 1 290000
+allow 15575 2 false
+left 17157 2
+allow 17585 1 true
+new 1000 9
+wait 294 1 0
+allow 1620 3 true
+wait 2239 2 0
+allow 3141 1 true
+wait 6099 2 0
+allow 6099 3 true
+allow 6099 4 false
+wait 6657 2 0
+allow 7583 1 true
+left 7773 1
+wait 8270 2 350000
+cancel 8270
+allow 9822 1 true
+wait 11557 4 63000
+allow 12932 2 false
+wait 13265 4 2355000
+cancel 13265
+allow 13933 4 false
+left 13933 2
+allow 17325 3 true
+allow 17565 2 true
+allow 18039 3 false
+left 18039 1
+wait 18469 1 0
+allow 18469 4 false
+allow 20099 3 false
+wait 20575 1 0
+allow 21588 3 false
+allow 24062 1 true
+allow 24454 1 true
+wait 25756 2 0
+wait 25756 1 0
+wait 27477 3 0
+allow 27911 2 false
+allow 29273 4 false
+allow 30557 4 false
+allow 30597 4 false
+wait 33391 1 0
+rate 35409 5
+rate 35411 250
+allow 35411 2 true
+allow 35567 2 true
+new 40 1
+wait 48 3 -1
+allow 70 3 false
+allow 133 2 false
+allow 249 3 false
+wait 249 2 -1
+left 249 1
+allow 319 4 false
+wait 389 1 0
+allow 464 1 true
+left 464 0
+allow 464 4 false
+wait 578 1 0
+allow 682 1 true
+wait 682 2 -1
+allow 747 2 false
+left 747 1
+wait 785 1 0
+wait 785 4 -1
+left 807 0
+wait 807 3 -1
+allow 809 2 false
+rate 933 1000
+allow 2927 3 false
+wait 5773 1 0
+rate 7101 5
+wait 7101 1 0
+allow 7117 2 false
+allow 7121 4 false
+wait 7123 4 -1
+allow 7123 4 false
+wait 7131 2 -1
+wait 7139 1 0
+allow 7139 4 false
+left 7139 0
+wait 7139 3 -1
+rate 7139 250
+allow 7535 1 true
+wait 7787 4 -1
+allow 7787 1 true
+wait 7917 1 120000
+new 5 5
+wait 8 3 0
+left 12 2
+left 16 3
+wait 16 3 0
+allow 16 4 false
+allow 16 1 false
+wait 16 4 17000
+wait 26 4 27000
+cancel 26
+left 28 0
+wait 29 1 9000
+wait 41 1 2000
+allow 61 3 true
+left 77 3
+wait 77 3 0
+wait 77 2 6000
+allow 87 3 false
+allow 97 4 false
+allow 99 3 true
+wait 103 4 15000
+allow 115 2 false
+left 123 1
+allow 123 3 false
+wait 124 2 4000
+cancel 124
+wait 124 4 14000
+allow 124 3 false
+allow 124 4 false
+allow 130 2 false
+left 130 0
+allow 133 1 false
+wait 143 4 15000
+cancel 143
+left 143 1
+wait 149 1 0
+allow 149 4 false
+allow 149 1 true
+rate 149 1
+allow 150 3 false
+allow 150 4 false
+allow 152 3 true
+left 153 1
+allow 153 1 true
+new 40 10
+allow 68 4 true
+allow 96 3 true
+wait 158 4 0
+wait 158 4 110000
+wait 158 4 270000
+allow 191 1 false
+left 191 0
+left 191 0
+wait 207 1 261000
+left 339 0
+left 339 0
+wait 400 2 148000
+allow 400 4 false
+left 502 0
+allow 541 2 false
+wait 551 1 37000
+allow 595 3 false
+allow 664 3 false
+left 766 4
+wait 766 2 0
+allow 850 3 true
+allow 919 4 false
+allow 919 4 false
+allow 995 4 true
+rate 995 1
+rate 999 40
+wait 999 1 0
+allow 1075 3 true
+left 1077 3
+allow 1139 1 true
+left 1299 7
+left 1299 7
+allow 1308 3 true
+allow 1440 2 true
+wait 1444 3 0
+wait 1508 4 0
+allow 1508 1 false
+allow 1576 4 false
+allow 1617 4 false
+allow 1687 4 true
+new 1000 3
+allow 0 4 false
+allow 1988 1 true
+allow 2766 1 true
+allow 2766 4 false
+allow 3207 2 true
+rate 3207 250
+allow 3207 2 false
+allow 3207 1 false
+left 3207 0
+wait 3207 4 -1
+allow 3905 3 true
+wait 4719 1 0
+wait 4831 2 0
+wait 4831 2 388000
+allow 4949 2 false
+wait 5407 1 62000
+rate 6013 5
+wait 6018 1 0
+wait 6026 3 0
+allow 6026 3 false
+allow 6026 3 false
+rate 6036 250
+left 6036 2
+wait 6848 4 -1
+wait 7132 2 0
+allow 7846 4 false
+allow 8390 3 true
+allow 8694 4 false
+wait 8694 4 -1
+wait 8694 3 446000
+cancel 8694
+allow 8694 4 false
+allow 8694 2 false
+allow 9076 2 true
+left 9076 0
+wait 9088 2 302000
+allow 9546 4 false
+allow 9878 1 true
+rate 10039 1
+rate 10041 1000
+allow 13679 4 false
+new 40 4
+allow 0 4 true
+allow 60 3 false
+wait 60 1 0
+allow 60 2 false
+allow 84 1 true
+left 140 1
+allow 140 2 false
+left 140 1
+allow 238 1 true
+wait 303 4 0
+allow 343 1 true
+allow 343 4 false
+allow 414 3 false
+allow 512 4 true
+allow 544 2 false
+allow 650 4 false
+left 730 4
+allow 730 1 true
+allow 765 3 true
+left 887 3
+allow 887 3 true
+wait 901 1 0
+wait 908 1 22000
+wait 962 4 128000
+allow 994 4 false
+left 1086 0
+rate 1130 5
+left 1130 1
+left 1132 1
+left 1140 3
+wait 1140 3 0
+allow 1140 4 false
+allow 1140 4 false
+left 1140 0
+allow 1140 2 false
+allow 1156 1 true
+wait 1162 2 0
+allow 1182 4 true
+allow 1186 3 false
+left 1186 0
+new 40 5
+allow 0 4 true
+wait 51 3 29000
+cancel 51
+wait 91 3 0
+wait 189 3 11000
+cancel 189
+wait 189 4 51000
+cancel 189
+wait 343 2 0
+allow 407 2 true
+wait 463 3 0
+allow 471 1 true
+rate 507 250
+rate 1005 40
+wait 1005 3 0
+wait 1022 2 59320
+allow 1022 1 false
+allow 1031 3 false
+allow 1080 3 false
+allow 1084 1 false
+wait 1084 1 37320
+cancel 1084
+wait 1230 2 0
+wait 1230 4 91320
+cancel 1230
+wait 1230 3 51320
+cancel 1230
+left 1230 1
+allow 1314 2 true
+allow 1354 3 false
+allow 1354 3 false
+allow 1392 4 false
+allow 1392 2 true
+rate 1419 250
+wait 1419 2 0
+wait 1884 1 0
+wait 1894 3 414500
+cancel 1894
+left 2678 4
+allow 2880 1 true
+allow 3656 4 true
+wait 3656 4 750000
+cancel 3656
+allow 4041 3 false
+allow 4041 1 true
+allow 4041 4 false
+rate 4449 5
+rate 4449 5
+new 1000 10
+wait 3140 4 0
+left 4184 7
+allow 5965 1 true
+wait 9893 4 0
+allow 11796 4 true
+allow 12005 1 true
+allow 12005 1 true
+wait 14135 1 0
+left 14135 3
+wait 15882 1 0
+rate 16663 40
+allow 16663 2 true
+allow 16663 1 true
+allow 16665 3 false
+left 16669 1
+left 16809 5
+allow 16809 3 true
+allow 16809 1 true
+left 16809 1
+allow 16899 1 true
+allow 17031 3 true
+wait 17187 2 0
+allow 17187 1 true
+allow 17187 1 true
+wait 17223 4 9200
+allow 17223 2 false
+wait 17223 1 49200
+wait 17284 3 108200
+wait 17335 1 97200
+allow 17355 1 false
+wait 17489 3 63200
+cancel 17489
+wait 17549 2 0
+wait 17609 2 0
+wait 17609 4 143200
+allow 17609 3 false
+allow 17675 4 false
+left 17752 0
+allow 17880 1 true
+allow 17892 3 false
+allow 17892 4 false
+new 1000 5
+allow 654 4 true
+allow 654 3 false
+allow 654 3 false
+allow 832 4 false
+wait 1089 3 1565000
+allow 2571 3 false
+allow 4789 2 true
+wait 8763 3 0
+wait 9439 4 2215000
+wait 9439 3 5215000
+cancel 9439
+left 10543 0
+wait 12043 4 3611000
+cancel 12043
+wait 12043 2 1611000
+cancel 12043
+wait 15333 1 0
+rate 15333 5
+allow 15333 2 true
+wait 15341 2 0
+allow 15343 3 false
+allow 15343 1 false
+allow 15353 1 true
+allow 15356 4 false
+allow 15356 4 false
+allow 15356 2 true
+wait 15356 4 18605
+cancel 15356
+allow 15356 2 false
+wait 15364 2 605
+wait 15364 2 10605
+cancel 15364
+allow 15374 3 false
+wait 15386 1 0
+allow 15386 4 false
+allow 15386 3 true
+rate 15390 1000
+allow 15390 2 false
+allow 16529 3 false
+allow 16529 2 true
+wait 16529 3 2782000
+allow 16529 1 false
+allow 18259 4 false
+left 18259 0
+wait 18259 2 3052000
+new 1000 8
+rate 837 250
+allow 1238 1 true
+allow 1412 4 true
+wait 1751 4 0
+wait 1751 3 487000
+cancel 1751
+wait 1793 2 195000
+cancel 1793
+allow 2064 2 true
+left 2132 0
+wait 2132 4 856000
+wait 2132 4 1856000
+cancel 2132
+left 2132 0
+allow 2642 2 false
+allow 2642 4 false
+wait 2642 1 596000
+left 2642 0
+wait 3016 2 722000
+allow 3439 2 false
+rate 4077 1000
+allow 5668 2 true
+allow 5668 4 false
+allow 5668 2 false
+left 6205 1
+left 7255 2
+allow 8849 1 true
+wait 8966 1 0
+allow 10928 2 true
+allow 11154 3 false
+wait 12170 3 0
+wait 12792 3 1929000
+allow 13994 2 false
+wait 15083 1 638000
+cancel 15083
+wait 15083 4 3638000
+cancel 15083
+allow 15895 1 true
+wait 17330 4 2391000
+cancel 17330
+wait 18674 1 0
+allow 18674 1 true
+allow 18674 4 false
+rate 19894 40
+left 19916 2
+left 19954 3
+new 40 1
+wait 22 2 -1
+allow 22 2 false
+wait 106 2 -1
+allow 106 2 false
+allow 106 1 true
+wait 214 3 -1
+allow 226 3 false
+allow 226 4 false
+allow 226 1 true
+allow 236 1 false
+wait 236 2 -1
+allow 236 3 false
+left 251 0
+rate 320 40
+wait 373 2 -1
+allow 473 2 false
+allow 546 4 false
+left 557 1
+left 701 1
+wait 726 2 -1
+wait 798 1 0
+allow 799 3 false
+allow 799 4 false
+wait 799 3 -1
+allow 799 2 false
+allow 799 3 false
+wait 799 1 39000
+wait 799 4 -1
+wait 799 2 -1
+wait 799 2 -1
+wait 818 2 -1
+wait 818 3 -1
+left 818 0
+allow 837 4 false
+allow 869 1 false
+wait 869 2 -1
+wait 885 2 -1
+allow 1021 1 true
+rate 1088 1000
+allow 1694 2 false
+new 1000 12
+allow 1791 3 true
+rate 3461 1
+allow 3461 2 true
+rate 3461 1000
+allow 5771 3 true
+wait 5935 3 0
+allow 8767 4 true
+wait 9634 1 0
+wait 9634 3 0
+allow 9852 4 false
+wait 11029 4 1762000
+allow 11809 4 false
+allow 12595 3 false
+left 14727 1
+allow 14727 4 false
+wait 15307 4 1484000
+left 15941 0
+allow 16137 2 false
+wait 16402 1 1389000
+cancel 16402
+allow 16402 3 false
+wait 16402 1 1389000
+cancel 16402
+wait 17672 2 1119000
+cancel 17672
+allow 19493 4 false
+wait 20212 1 0
+allow 20836 2 true
+allow 23630 4 false
+allow 23770 1 true
+rate 25666 5
+allow 25666 3 true
+rate 25666 40
+wait 25706 4 45000
+cancel 25706
+allow 25748 1 true
+wait 25762 3 0
+allow 25906 3 true
+wait 25928 4 103000
+cancel 25928
+wait 25928 2 23000
+cancel 25928
+left 25928 1
+allow 26000 2 true
+wait 26000 4 111000
+cancel 26000
+allow 26066 3 false
+new 1 10
+wait 0 3 0
+left 0 7
+allow 0 4 true
+allow 0 3 true
+allow 0 1 false
+allow 0 4 false
+wait 2 2 0
+wait 6 2 0
+allow 6 3 false
+allow 8 3 true
+allow 8 3 false
+allow 10 4 false
+left 10 3
+allow 11 2 true
+allow 11 2 true
+left 12 1
+allow 16 2 true
+allow 18 1 true
+wait 18 3 0
+wait 18 3 2000
+wait 19 4 5000
+cancel 19
+allow 23 4 false
+allow 23 1 true
+allow 23 3 false
+allow 24 3 true
+wait 25 4 3000
+cancel 25
+wait 25 3 2000
+wait 26 4 5000
+cancel 26
+wait 26 3 4000
+left 28 0
+allow 28 3 false
+allow 28 2 false
+left 30 0
+allow 30 1 false
+allow 32 2 true
+allow 32 4 false
+allow 32 2 false
+allow 32 1 false
+wait 32 2 2000
+wait 33 4 5000
+cancel 33
+new 250 1
+allow 0 2 false
+allow 0 4 false
+rate 0 1000
+wait 1095 2 -1
+wait 1095 2 -1
+wait 1095 1 0
+allow 2177 4 false
+allow 4507 1 true
+wait 5046 1 461000
+wait 7538 4 -1
+allow 7654 3 false
+wait 9994 3 -1
+allow 9994 2 false
+rate 13864 250
+wait 14690 2 -1
+allow 14690 2 false
+wait 14720 2 -1
+allow 14720 2 false
+rate 14720 1000
+allow 15795 1 true
+wait 17096 2 -1
+allow 17899 2 false
+allow 20381 3 false
+wait 22200 2 -1
+wait 22200 3 -1
+wait 22200 1 0
+allow 22200 4 false
+rate 22200 5
+left 22200 0
+rate 22210 1000
+allow 23424 2 false
+left 24616 1
+allow 27652 2 false
+allow 28906 4 false
+allow 29289 1 true
+rate 30512 1
+allow 30512 4 false
+wait 30516 4 -1
+allow 30516 4 false
+allow 30518 4 false
+new 40 12
+allow 12 2 true
+wait 150 4 0
+allow 224 2 true
+allow 224 2 true
+allow 224 3 true
+allow 292 1 true
+wait 294 4 16000
+allow 294 4 false
+left 294 0
+wait 294 2 96000
+cancel 294
+wait 360 3 70000
+cancel 360
+wait 360 1 0
+allow 360 3 false
+allow 518 2 true
+wait 533 1 0
+allow 537 2 false
+allow 537 3 false
+allow 633 4 true
+allow 644 1 false
+allow 708 1 true
+wait 790 2 0
+allow 790 1 true
+allow 861 1 true
+rate 904 1000
+allow 1634 2 true
+wait 2659 3 1395000
+wait 2659 4 5395000
+cancel 2659
+left 3865 0
+left 4271 0
+left 4271 0
+left 4331 0
+wait 4331 1 723000
+wait 5483 4 3571000
+cancel 5483
+allow 7971 2 true
+rate 7971 5
+allow 7971 2 false
+allow 7978 3 false
+wait 7986 1 0
+wait 7994 4 0
+allow 7994 2 false
+new 1000 9
+rate 1699 1000
+left 2820 9
+allow 2858 3 true
+allow 2858 3 true
+wait 3537 2 0
+allow 4616 2 true
+allow 6836 1 true
+allow 8382 1 true
+allow 8382 3 false
+rate 9466 250
+wait 9585 3 0
+allow 10509 2 true
+wait 10509 3 55000
+rate 11325 1000
+left 12703 4
+allow 14071 1 true
+allow 14071 4 true
+wait 15945 3 336000
+allow 16619 4 false
+allow 18533 4 false
+wait 22415 3 0
+left 23644 4
+allow 25424 3 true
+left 25424 3
+allow 26459 1 true
+rate 27923 250
+wait 28535 2 0
+rate 28812 40
+wait 28922 4 0
+rate 28936 40
+wait 28936 1 0
+allow 28936 1 true
+allow 28990 4 true
+allow 29100 1 true
+rate 29110 1
+allow 29114 3 true
+wait 29116 1 0
+allow 29118 3 true
+allow 29120 3 true
+allow 29120 2 true
+new 5 9
+allow 10 2 true
+wait 20 3 0
+allow 22 1 true
+allow 22 4 true
+wait 38 3 0
+wait 44 3 1000
+allow 54 4 false
+allow 54 1 true
+wait 64 3 1000
+cancel 64
+allow 64 2 true
+wait 64 2 6000
+cancel 64
+allow 74 3 false
+wait 74 3 1000
+cancel 74
+allow 84 2 true
+wait 84 2 0
+wait 85 3 10000
+allow 85 4 false
+allow 86 1 false
+wait 90 1 10000
+cancel 90
+rate 98 40
+allow 116 2 false
+left 116 1
+rate 116 1
+allow 117 1 true
+allow 118 2 true
+wait 118 3 2950
+allow 118 1 false
+allow 119 4 false
+allow 121 4 false
+allow 121 3 false
+allow 123 3 false
+left 125 4
+rate 125 250
+allow 384 2 true
+allow 1052 3 true
+allow 1744 3 true
+allow 1810 2 true
+allow 2236 2 true
+rate 2236 40
+allow 2285 3 false
+new 40 4
+wait 54 2 0
+wait 58 4 76000
+left 88 0
+allow 88 1 false
+left 114 0
+wait 114 3 140000
+cancel 114
+allow 114 4 false
+wait 161 2 53000
+allow 162 2 false
+allow 218 1 false
+wait 242 4 132000
+allow 242 4 false
+left 249 0
+allow 267 3 false
+allow 311 2 false
+left 311 0
+left 311 0
+wait 359 2 95000
+cancel 359
+wait 517 1 0
+wait 517 3 17000
+wait 541 3 113000
+cancel 541
+left 637 2
+left 637 2
+wait 637 4 57000
+allow 684 4 false
+wait 684 4 170000
+cancel 684
+left 684 0
+allow 758 3 false
+wait 767 4 87000
+allow 767 2 false
+wait 800 4 214000
+cancel 800
+allow 894 4 false
+allow 902 1 true
+allow 1034 2 true
+wait 1110 1 0
+wait 1110 3 24000
+wait 1110 3 144000
+cancel 1110
+wait 1128 2 86000
+wait 1176 2 118000
+allow 1256 4 false
+new 40 10
+allow 0 3 true
+wait 4 4 0
+allow 22 4 false
+wait 98 4 0
+wait 236 2 0
+left 354 5
+wait 430 1 0
+rate 472 5
+allow 490 4 true
+wait 493 4 0
+allow 497 4 false
+allow 497 2 true
+wait 497 3 8000
+wait 507 4 18000
+allow 515 1 false
+left 515 0
+allow 519 4 false
+wait 519 1 11000
+allow 519 1 false
+wait 523 1 12000
+cancel 523
+allow 523 4 false
+wait 526 1 9000
+rate 540 1
+allow 540 2 false
+allow 544 2 true
+allow 546 4 true
+rate 546 1
+allow 546 4 false
+rate 546 1000
+allow 4170 2 true
+allow 4736 2 true
+allow 6636 3 true
+allow 7648 3 false
+allow 7942 4 false
+wait 8726 4 1820000
+cancel 8726
+allow 8726 1 true
+allow 10916 3 true
+wait 10916 4 3630000
+cancel 10916
+rate 11142 1000
+allow 11444 2 false
+new 5 1
+allow 0 4 false
+allow 0 1 true
+allow 0 1 false
+wait 2 4 -1
+allow 12 1 true
+allow 14 4 false
+wait 18 3 -1
+allow 18 1 true
+allow 18 3 false
+allow 18 1 false
+allow 18 2 false
+allow 18 2 false
+wait 22 1 1000
+allow 22 4 false
+allow 42 3 false
+wait 42 3 -1
+allow 43 3 false
+left 43 1
+allow 55 1 true
+allow 62 3 false
+wait 63 1 0
+wait 68 1 0
+wait 72 2 -1
+allow 79 1 true
+wait 91 1 0
+allow 91 2 false
+wait 91 4 -1
+allow 93 3 false
+wait 105 1 0
+allow 121 1 true
+wait 131 2 -1
+rate 131 1000
+allow 1166 2 false
+wait 1628 3 -1
+left 2637 1
+allow 5217 2 false
+rate 5217 1000
+allow 5720 2 false
+left 7746 1
+rate 7746 1
+new 40 4
+wait 0 1 0
+wait 15 3 0
+wait 45 3 75000
+wait 71 4 209000
+cancel 71
+left 99 0
+allow 99 3 false
+wait 101 1 59000
+cancel 101
+allow 142 4 false
+allow 154 3 false
+rate 175 40
+allow 191 3 false
+allow 197 4 false
+allow 319 1 true
+left 319 3
+wait 319 1 0
+allow 403 3 true
+wait 403 3 80000
+wait 454 4 189000
+allow 492 4 false
+wait 547 3 216000
+wait 547 2 296000
+allow 547 1 false
+allow 707 4 false
+wait 853 4 150000
+allow 853 3 false
+left 871 0
+left 881 0
+wait 960 2 123000
+left 1114 0
+rate 1182 40
+allow 1244 2 true
+allow 1275 1 true
+allow 1389 4 true
+rate 1527 1
+allow 1527 2 true
+allow 1527 3 false
+allow 1527 3 false
+wait 1527 1 0
+wait 1527 1 550
+cancel 1527
+allow 1527 3 false
+new 1000 2
+wait 0 2 0
+wait 881 1 119000
+allow 2951 3 false
+allow 3933 1 true
+rate 4139 250
+left 4298 1
+wait 4298 2 39500
+cancel 4298
+rate 4298 1000
+allow 6758 3 false
+allow 7131 3 false
+wait 10043 4 -1
+wait 12041 1 0
+allow 12417 1 true
+allow 12625 2 false
+rate 12952 40
+allow 12952 3 false
+wait 13060 4 -1
+wait 13060 2 0
+wait 13136 3 -1
+rate 13136 1000
+allow 13136 3 false
+allow 13136 1 true
+wait 13136 3 -1
+allow 13136 2 false
+rate 14442 40
+wait 14494 1 0
+allow 14496 4 false
+allow 14572 2 true
+allow 14572 4 false
+allow 14716 2 true
+left 14734 0
+allow 14813 3 false
+allow 14843 3 false
+allow 14888 4 false
+allow 14888 2 true
+allow 14948 2 false
+allow 15015 1 true
+allow 15015 4 false
+allow 15017 4 false
+allow 15034 2 false
+new 250 1
+wait 0 4 -1
+rate 486 1
+left 486 1
+rate 488 5
+left 488 1
+wait 497 1 0
+allow 501 1 false
+wait 504 4 -1
+allow 513 1 true
+wait 525 4 -1
+wait 541 4 -1
+left 541 1
+left 541 1
+rate 541 40
+allow 643 2 false
+wait 643 4 -1
+allow 681 2 false
+wait 709 3 -1
+wait 823 2 -1
+wait 859 1 0
+wait 859 2 -1
+allow 871 2 false
+allow 879 4 false
+rate 905 250
+wait 1084 3 -1
+allow 1270 2 false
+wait 1270 1 0
+wait 1531 2 -1
+wait 1531 4 -1
+allow 2489 1 true
+allow 2489 2 false
+allow 2735 2 false
+allow 3235 2 false
+allow 3235 4 false
+wait 3235 1 0
+wait 3655 1 0
+wait 3697 3 -1
+wait 4465 2 -1
+wait 4758 2 -1
+allow 4758 1 true
+new 1 1
+wait 1 4 -1
+wait 1 3 -1
+rate 3 5
+wait 23 2 -1
+wait 29 4 -1
+wait 29 1 0
+allow 43 4 false
+wait 48 1 0
+wait 54 3 -1
+allow 58 1 true
+left 68 1
+allow 68 1 true
+wait 76 3 -1
+allow 92 2 false
+allow 100 1 true
+allow 108 3 false
+wait 108 2 -1
+allow 108 2 false
+wait 108 1 0
+allow 110 3 false
+wait 114 3 -1
+allow 114 2 false
+left 114 1
+allow 114 2 false
+allow 122 1 true
+rate 122 5
+allow 130 4 false
+wait 130 4 -1
+left 142 1
+wait 148 4 -1
+wait 160 2 -1
+wait 176 2 -1
+wait 176 4 -1
+allow 176 2 false
+left 180 1
+allow 187 4 false
+allow 207 4 false
+wait 207 4 -1
+allow 215 3 false
+rate 215 5
+new 5 1
+rate 0 5
+allow 8 3 false
+wait 8 3 -1
+allow 12 4 false
+allow 14 1 true
+allow 34 4 false
+wait 42 1 0
+wait 42 1 5000
+left 49 0
+wait 61 4 -1
+wait 66 4 -1
+left 66 1
+rate 66 40
+allow 66 2 false
+allow 66 3 false
+rate 66 5
+wait 72 1 0
+wait 75 3 -1
+left 75 0
+allow 75 3 false
+allow 75 4 false
+allow 75 2 false
+allow 77 1 true
+wait 77 2 -1
+wait 80 4 -1
+allow 84 3 false
+allow 100 1 true
+rate 102 5
+allow 106 2 false
+wait 106 4 -1
+rate 112 250
+allow 600 2 false
+wait 1422 3 -1
+rate 1557 250
+wait 2523 3 -1
+wait 2695 1 0
+wait 2695 3 -1
+allow 2695 3 false
+wait 3113 2 -1
+wait 3779 4 -1
+new 5 9
+allow 16 1 true
+allow 16 4 true
+allow 16 2 true
+allow 28 1 true
+wait 28 3 0
+allow 28 2 false
+wait 30 4 16000
+cancel 30
+allow 46 3 true
+allow 64 3 true
+allow 64 4 false
+allow 72 1 true
+left 72 2
+allow 72 3 false
+allow 78 4 false
+wait 96 4 0
+wait 116 3 0
+wait 120 1 0
+allow 129 3 true
+wait 129 1 0
+allow 129 1 true
+allow 131 2 false
+rate 147 1000
+left 147 4
+allow 1820 2 true
+allow 1820 3 true
+allow 3262 1 true
+allow 5708 3 true
+allow 7298 4 false
+wait 9278 4 0
+allow 9604 3 false
+wait 10850 1 0
+allow 10850 4 false
+allow 11213 3 false
+allow 11213 2 false
+allow 12623 2 true
+allow 12623 1 false
+wait 12623 2 1324000
+cancel 12623
+wait 13117 4 2830000
+wait 13840 4 6107000
+cancel 13840
+allow 13840 4 false
+new 250 12
+wait 0 1 0
+allow 0 3 true
+allow 0 4 true
+allow 481 4 true
+allow 630 1 true
+wait 1456 1 0
+allow 1456 4 false
+left 1640 4
+allow 1640 3 true
+wait 1750 4 500000
+left 1750 0
+left 1878 0
+rate 2878 1
+allow 2882 1 true
+left 2886 9
+allow 2887 1 true
+wait 2887 1 0
+wait 2888 2 0
+left 2888 7
+allow 2892 2 true
+left 2892 9
+wait 2892 1 0
+wait 2892 2 0
+allow 2894 3 true
+wait 2896 1 0
+wait 2898 1 0
+left 2900 9
+left 2904 12
+allow 2904 4 true
+allow 2908 2 true
+allow 2908 3 true
+allow 2912 3 true
+allow 2914 4 true
+wait 2918 3 0
+left 2918 7
+wait 2918 4 0
+rate 2919 5
+allow 2927 2 true
+wait 2947 2 0
+wait 2948 2 0
+new 5 12
+wait 0 3 0
+allow 6 2 true
+left 6 8
+allow 6 2 true
+allow 8 1 true
+allow 16 4 true
+allow 30 1 true
+wait 39 4 0
+allow 47 4 true
+allow 67 1 true
+allow 72 2 true
+allow 72 4 false
+rate 72 40
+allow 130 3 true
+allow 130 1 false
+left 199 2
+wait 219 3 0
+allow 256 4 false
+left 310 2
+allow 330 2 true
+allow 330 2 false
+allow 424 2 true
+allow 424 1 true
+wait 424 2 72000
+cancel 424
+allow 544 2 true
+wait 544 3 72000
+cancel 544
+wait 603 2 0
+left 733 3
+rate 813 1
+allow 817 4 true
+wait 819 3 0
+allow 821 1 true
+rate 821 250
+allow 821 3 true
+left 1072 3
+allow 1478 3 true
+wait 2034 3 0
+wait 2405 3 0
+wait 2428 2 411750
+rate 3218 5
+new 5 9
+allow 0 4 true
+wait 14 4 0
+left 14 3
+allow 14 3 true
+wait 32 1 0
+wait 39 2 0
+wait 39 2 0
+allow 39 1 false
+allow 40 2 false
+allow 40 2 false
+allow 46 2 true
+allow 46 1 false
+wait 58 1 0
+allow 67 3 true
+wait 67 3 13000
+cancel 67
+wait 74 1 0
+allow 78 1 true
+rate 86 250
+rate 102 5
+wait 102 3 3680
+cancel 102
+wait 108 3 0
+allow 110 2 false
+allow 111 3 false
+allow 111 4 false
+allow 111 2 false
+allow 117 2 true
+allow 119 1 false
+wait 125 1 0
+allow 125 3 false
+wait 125 1 680
+allow 137 2 true
+allow 145 4 false
+allow 145 1 true
+left 145 0
+wait 149 2 1680
+cancel 149
+allow 161 3 true
+wait 179 3 0
+left 191 4
+allow 191 2 true
+wait 195 2 0
+new 5 5
+allow 10 1 true
+allow 10 2 true
+wait 14 4 6000
+cancel 14
+wait 16 1 0
+allow 16 4 false
+allow 26 3 true
+allow 29 4 false
+wait 33 4 7000
+allow 33 4 false
+rate 45 5
+rate 49 40
+wait 92 2 0
+allow 202 2 true
+allow 202 2 false
+allow 202 3 false
+allow 249 4 false
+left 327 4
+allow 479 2 true
+allow 559 4 true
+wait 605 4 74000
+allow 605 2 false
+wait 648 3 151000
+allow 802 3 false
+wait 802 2 77000
+cancel 802
+allow 802 3 false
+allow 805 2 false
+left 883 2
+wait 891 1 0
+allow 891 3 false
+allow 921 2 true
+allow 962 2 false
+allow 970 1 true
+left 1019 1
+allow 1019 2 false
+allow 1039 1 true
+rate 1039 5
+wait 1049 2 0
+rate 1063 5
+allow 1063 1 true
+allow 1064 3 true
+new 1 4
+left 0 4
+wait 2 3 0
+rate 3 40
+wait 3 4 80000
+allow 10 4 false
+left 42 0
+wait 42 2 121000
+cancel 42
+allow 72 3 false
+left 72 0
+left 230 3
+allow 230 3 true
+left 230 0
+rate 282 1
+allow 282 1 true
+allow 282 1 false
+allow 283 2 false
+wait 283 3 1025
+cancel 283
+rate 283 250
+rate 552 1000
+allow 2377 2 true
+wait 3393 3 0
+allow 3399 2 false
+allow 3399 2 false
+allow 3399 4 false
+allow 3987 3 false
+wait 3987 3 2390000
+cancel 3987
+wait 6711 4 666000
+allow 7911 2 false
+wait 8836 2 541000
+left 9716 0
+wait 10877 3 1500000
+cancel 10877
+rate 10962 250
+wait 10964 4 601750
+cancel 10964
+allow 11778 3 true
+left 12586 4
+allow 12624 1 true
+allow 12847 1 true
+allow 12847 3 false
+allow 13109 3 true
+allow 14103 2 true
+new 1000 9
+allow 257 4 true
+wait 623 4 0
+allow 1851 4 false
+allow 4337 2 true
+allow 4337 1 true
+wait 4337 1 0
+allow 5484 1 true
+allow 6340 4 false
+allow 6340 1 true
+rate 9074 250
+wait 9228 4 0
+allow 9228 1 false
+wait 9790 1 0
+allow 9790 2 false
+allow 9790 2 false
+allow 9941 1 true
+allow 10641 3 true
+wait 10641 2 228750
+cancel 10641
+wait 10809 3 310750
+allow 10809 4 false
+allow 11220 4 false
+wait 11378 4 741750
+wait 11865 2 754750
+left 11957 0
+wait 12309 2 810750
+left 12309 0
+rate 13179 40
+allow 13185 3 false
+allow 13185 4 false
+left 13223 1
+wait 13361 2 0
+rate 13473 1
+allow 13475 3 true
+rate 13477 1000
+left 17337 9
+wait 18950 1 0
+left 18950 8
+allow 19519 4 true
+allow 19519 3 true
+wait 21087 1 0
+new 250 8
+left 118 8
+allow 118 1 true
+allow 796 1 true
+allow 1162 3 true
+allow 1162 3 true
+left 1162 2
+allow 1162 1 true
+allow 1162 4 false
+allow 1536 1 true
+allow 1536 3 false
+wait 1998 1 0
+allow 2912 4 true
+allow 2912 3 false
+allow 3140 2 true
+allow 3356 4 false
+allow 3356 2 false
+allow 3395 2 false
+allow 3735 4 false
+allow 3735 1 true
+rate 3735 40
+left 3745 2
+allow 3745 4 false
+allow 3745 1 true
+allow 3818 4 false
+rate 3818 1000
+wait 3818 2 0
+left 3818 1
+allow 3818 2 false
+wait 5096 4 1355000
+allow 5931 1 false
+allow 6573 3 false
+wait 6573 1 878000
+cancel 6573
+allow 6573 1 false
+rate 9991 1000
+allow 9991 3 true
+left 9991 0
+allow 9991 4 false
+allow 11407 2 false
+allow 13847 1 true
+allow 13897 2 true
+new 40 10
+wait 120 3 0
+wait 149 2 0
+wait 180 4 0
+wait 238 3 0
+allow 352 4 false
+wait 352 4 8000
+wait 442 4 78000
+allow 445 2 false
+left 522 0
+allow 548 4 false
+allow 548 4 false
+allow 574 4 false
+wait 634 4 46000
+left 634 0
+left 677 0
+allow 728 4 false
+left 854 4
+allow 872 4 true
+wait 1028 1 0
+allow 1088 1 true
+wait 1216 4 0
+rate 1364 1000
+allow 4548 1 true
+allow 5682 3 true
+allow 9482 1 true
+allow 11297 3 true
+allow 11297 4 true
+rate 11297 1000
+wait 11297 3 0
+allow 12889 3 false
+rate 13667 5
+allow 13667 1 true
+allow 13667 1 true
+left 13667 0
+wait 13670 4 15150
+allow 13674 3 false
+allow 13694 2 false
+wait 13698 1 0
+allow 13702 3 false
+wait 13716 3 0
+new 1000 3
+allow 1458 1 true
+wait 1458 2 0
+wait 1458 1 1000000
+wait 4610 4 -1
+allow 7734 1 true
+allow 8192 3 false
+rate 8192 1000
+left 9556 3
+allow 9974 4 false
+allow 9974 2 true
+wait 10419 2 555000
+cancel 10419
+wait 11739 4 -1
+wait 13897 3 0
+allow 16997 4 false
+allow 18729 1 true
+allow 18841 4 false
+allow 21625 2 true
+allow 22079 4 false
+wait 22990 1 0
+wait 22990 4 -1
+allow 23519 1 true
+left 26089 3
+left 26089 3
+left 28221 3
+left 29849 3
+allow 30953 4 false
+wait 30953 4 -1
+wait 32309 4 -1
+left 34023 3
+wait 34023 4 -1
+allow 34023 2 true
+allow 34353 2 false
+allow 36473 2 true
+wait 36473 2 1000000
+cancel 36473
+wait 37323 1 0
+allow 38817 3 false
+wait 38817 1 0
+rate 40490 1000
+allow 43800 4 false
+allow 45038 1 true
+new 250 6
+allow 958 3 true
+allow 958 2 true
+allow 1077 4 false
+allow 1077 4 false
+wait 1507 1 0
+allow 1507 3 false
+allow 1841 4 false
+wait 1841 1 0
+left 2047 3
+allow 2099 2 true
+allow 2451 3 false
+wait 2561 3 0
+rate 2680 1
+allow 2682 2 true
+allow 2682 2 false
+allow 2683 1 true
+rate 2684 1000
+wait 3258 2 0
+left 3606 0
+allow 4158 4 false
+allow 7450 3 true
+allow 7450 4 false
+allow 9372 3 true
+allow 10624 2 false
+rate 10624 1
+allow 10624 4 false
+wait 10628 4 0
+left 10630 3
+wait 10631 1 0
+wait 10633 4 0
+wait 10633 4 2172
+cancel 10633
+left 10635 3
+left 10635 3
+allow 10635 4 false
+allow 10635 2 true
+allow 10637 2 true
+left 10639 3
+allow 10639 1 true
+allow 10640 1 true
+allow 10640 4 false
+new 1000 5
+wait 1512 2 0
+allow 1512 2 true
+wait 1512 2 1000000
+cancel 1512
+left 1512 1
+wait 3205 1 0
+wait 3205 1 0
+wait 3452 4 3060000
+wait 6856 4 3656000
+allow 7697 3 false
+wait 7697 3 5815000
+cancel 7697
+allow 7697 1 false
+left 8804 0
+rate 10644 5
+allow 10648 1 false
+left 10664 4
+wait 10670 3 0
+allow 10670 4 false
+allow 10686 2 true
+allow 10686 2 true
+allow 10686 2 false
+left 10686 1
+allow 10686 1 true
+allow 10692 1 true
+left 10706 3
+left 10706 3
+allow 10711 2 true
+wait 10711 2 0
+allow 10711 3 false
+rate 10731 40
+left 10731 4
+rate 10803 40
+allow 10877 2 true
+wait 10935 3 0
+left 10982 2
+allow 11116 2 true
+wait 11116 3 0
+allow 11232 3 false
+wait 11232 2 0
+wait 11232 3 84000
+cancel 11232
+allow 11232 3 false
+new 1 2
+left 4 2
+wait 8 4 -1
+allow 8 4 false
+allow 10 4 false
+allow 10 1 true
+wait 11 4 -1
+allow 15 2 true
+wait 17 4 -1
+wait 17 4 -1
+wait 21 1 0
+wait 21 1 0
+allow 21 1 false
+wait 23 4 -1
+wait 27 3 -1
+left 27 2
+wait 27 1 0
+wait 31 1 0
+allow 33 1 true
+wait 35 1 0
+allow 39 4 false
+rate 39 1000
+allow 1031 1 true
+rate 3095 1
+left 3095 2
+wait 3095 2 0
+allow 3097 2 true
+allow 3097 3 false
+allow 3097 2 false
+allow 3099 3 false
+allow 3099 1 true
+allow 3099 3 false
+allow 3099 2 false
+allow 3101 3 false
+allow 3101 2 true
+wait 3101 2 2000
+cancel 3101
+left 3105 2
+allow 3105 4 false
+wait 3105 1 0
+wait 3106 4 -1
+left 3110 2
+new 250 7
+allow 588 4 true
+allow 611 2 true
+allow 1531 2 true
+wait 1701 4 137000
+cancel 1701
+rate 2509 5
+rate 2509 250
+left 2509 6
+left 2509 6
+allow 3355 4 true
+left 3567 3
+allow 4039 1 true
+allow 4429 3 true
+allow 4935 1 true
+allow 5402 3 true
+allow 5834 2 true
+wait 6220 1 0
+allow 6220 2 true
+allow 6220 2 false
+wait 6532 4 323000
+cancel 6532
+allow 6532 3 false
+wait 7022 1 0
+wait 7962 1 0
+allow 7962 4 true
+allow 8370 4 false
+wait 8604 4 0
+allow 9050 3 false
+wait 9327 3 0
+rate 9549 5
+allow 9559 3 true
+allow 9565 4 false
+allow 9567 2 false
+wait 9583 2 0
+allow 9586 4 false
+wait 9586 1 0
+left 9590 3
+allow 9590 3 true
+wait 9590 4 17260
+allow 9590 3 false
+allow 9590 1 false
+left 9590 0
+new 1 10
+allow 2 3 true
+allow 4 3 true
+left 4 6
+rate 4 1
+wait 4 4 0
+wait 4 2 0
+allow 4 2 false
+left 4 0
+wait 4 4 4000
+cancel 4
+allow 5 2 false
+left 5 1
+allow 5 1 true
+wait 7 4 2000
+cancel 7
+allow 9 3 true
+left 9 1
+left 13 5
+rate 13 1000
+wait 13 4 0
+allow 1445 2 true
+allow 1549 3 false
+allow 1549 1 false
+wait 2974 4 2039000
+wait 4074 3 3939000
+cancel 4074
+allow 4750 4 false
+wait 6019 4 2994000
+allow 6052 4 false
+allow 9014 2 false
+rate 9682 5
+allow 9682 1 false
+wait 9682 3 11655
+wait 9690 1 8655
+wait 9690 2 18655
+wait 9702 3 21655
+left 9709 0
+left 9709 0
+wait 9723 1 5655
+cancel 9723
+wait 9723 2 10655
+cancel 9723
+allow 9741 3 true
+rate 9761 1000
+wait 9761 1 0
+new 1000 11
+allow 885 1 true
+allow 885 2 true
+allow 1711 4 true
+rate 1711 40
+allow 1711 2 true
+allow 1711 1 true
+wait 1786 4 11960
+wait 1810 2 67960
+cancel 1810
+allow 1810 3 false
+wait 1810 2 67960
+allow 1810 4 false
+allow 1810 3 false
+allow 1810 2 false
+wait 1888 2 69960
+allow 1888 4 false
+rate 2038 250
+wait 2470 1 0
+left 2528 2
+wait 3023 4 0
+allow 3521 4 false
+allow 3710 4 false
+rate 3809 250
+wait 3809 3 0
+allow 4095 4 false
+wait 4281 3 6750
+cancel 4281
+wait 4797 4 0
+wait 4895 1 0
+allow 4895 2 false
+left 4990 0
+rate 5243 250
+wait 5621 3 0
+allow 5621 2 false
+allow 6607 3 true
+rate 6607 1
+allow 6609 2 true
+wait 6611 4 723
+allow 6615 3 true
+wait 6615 1 723
+wait 6617 2 723
+wait 6617 4 4723
+cancel 6617
+new 1000 10
+allow 0 3 true
+wait 0 4 0
+left 0 3
+allow 0 1 true
+wait 1066 2 0
+allow 2980 2 true
+left 5992 3
+allow 8352 4 true
+wait 8352 1 0
+allow 8352 1 true
+allow 9125 1 true
+allow 9125 1 false
+allow 10879 3 false
+wait 12252 2 0
+wait 12360 3 1640000
+allow 12360 4 false
+allow 14303 4 false
+allow 14303 3 false
+wait 16032 3 968000
+cancel 16032
+allow 16032 4 false
+wait 16975 4 1025000
+allow 19683 3 false
+allow 19683 1 true
+allow 19683 3 false
+allow 21057 4 false
+allow 21057 2 true
+left 22049 1
+rate 25003 40
+allow 25003 3 true
+allow 25087 1 true
+wait 25093 2 0
+allow 25093 3 false
+rate 25093 5
+wait 25101 2 735
+cancel 25101
+left 25117 5
+left 25117 5
+allow 25127 2 true
+allow 25133 1 true
+wait 25133 3 0
+wait 25133 4 8735
+new 5 6
+rate 0 1
+rate 2 250
+rate 392 40
+left 392 6
+allow 516 2 true
+allow 616 2 true
+wait 670 4 0
+wait 816 4 0
+rate 922 40
+wait 980 2 0
+allow 980 1 true
+allow 1050 1 true
+allow 1055 3 false
+allow 1135 2 true
+allow 1289 4 true
+allow 1399 3 true
+allow 1399 1 true
+wait 1469 3 20000
+left 1469 0
+allow 1515 2 false
+allow 1515 2 false
+allow 1539 4 false
+allow 1631 3 true
+wait 1663 2 26000
+cancel 1663
+left 1663 1
+allow 1663 1 true
+allow 1683 2 false
+allow 1683 1 false
+allow 1683 2 false
+allow 1683 2 false
+allow 1689 2 false
+allow 1743 3 false
+allow 1743 2 true
+allow 1873 4 false
+allow 1873 1 true
+allow 1877 4 false
+allow 1929 3 true
+allow 1929 2 false
+wait 1974 3 35000
+allow 2070 4 false
+new 1 6
+wait 1 4 0
+allow 1 2 true
+allow 1 4 false
+wait 2 1 0
+allow 6 4 true
+left 6 0
+allow 7 3 false
+allow 7 2 false
+left 11 5
+wait 11 2 0
+allow 11 3 true
+wait 13 4 2000
+wait 17 3 1000
+cancel 17
+allow 17 2 true
+wait 17 4 4000
+allow 18 2 false
+allow 19 1 false
+allow 23 4 false
+allow 23 3 false
+allow 24 1 true
+allow 24 2 true
+allow 25 2 false
+wait 29 4 0
+wait 29 3 2000
+left 30 0
+allow 30 1 false
+wait 30 3 4000
+cancel 30
+wait 30 2 3000
+left 32 0
+wait 36 2 0
+allow 38 1 true
+allow 39 1 true
+left 41 4
+left 41 4
+allow 41 4 true
+allow 42 1 true
+allow 44 3 false
+rate 44 40
+rate 44 1000
+allow 44 1 true
+new 1000 6
+allow 1976 2 true
+rate 2893 250
+left 3251 6
+rate 3459 1000
+allow 3459 3 true
+allow 4599 3 true
+allow 6213 2 true
+allow 7571 4 false
+left 10661 5
+allow 13349 2 true
+allow 14661 1 true
+wait 14661 4 0
+wait 16023 3 1326000
+cancel 16023
+rate 16023 40
+wait 16023 1 0
+allow 16051 1 true
+wait 16051 3 105040
+cancel 16051
+rate 16203 250
+allow 16432 2 true
+allow 16859 2 true
+wait 16859 4 300500
+allow 17493 2 false
+wait 17814 2 0
+left 18116 1
+wait 18547 3 0
+allow 19057 2 true
+wait 19057 4 852500
+cancel 19057
+allow 19057 3 false
+allow 19119 1 false
+rate 19865 1
+wait 19865 4 178
+left 19865 0
+wait 19866 2 1178
+left 19866 0
+wait 19866 2 3178
+wait 19866 1 4178
+left 19868 0
+allow 19868 4 false
+wait 19868 1 3178
+cancel 19868
+allow 19870 2 false
+new 1 3
+left 0 3
+allow 0 4 false
+wait 1 1 0
+wait 1 4 -1
+wait 1 3 1000
+allow 5 4 false
+allow 5 4 false
+rate 9 250
+left 9 3
+wait 9 3 0
+left 109 0
+wait 1037 2 0
+allow 1485 2 true
+wait 2113 2 0
+allow 3059 4 false
+allow 3411 3 true
+allow 3905 2 false
+allow 4753 4 false
+left 5549 3
+rate 6017 250
+rate 6346 5
+wait 6354 1 0
+allow 6354 1 true
+wait 6358 3 6000
+allow 6358 2 false
+allow 6363 4 false
+left 6377 2
+allow 6377 1 true
+allow 6379 3 false
+allow 6379 3 false
+wait 6397 1 0
+allow 6402 3 true
+rate 6402 40
+allow 6402 2 false
+allow 6445 3 false
+allow 6445 2 false
+allow 6445 1 true
+rate 6521 5
+allow 6521 4 false
+allow 6528 3 true
+new 1000 3
+left 3372 3
+allow 3372 2 true
+allow 4994 4 false
+allow 5278 4 false
+left 5278 2
+left 5278 2
+wait 6364 3 0
+allow 6778 1 false
+wait 9940 4 -1
+allow 11758 3 true
+rate 13430 40
+allow 13522 1 true
+allow 13586 4 false
+rate 13586 5
+allow 13594 1 true
+left 13612 3
+wait 13612 4 -1
+allow 13619 1 true
+allow 13620 2 true
+allow 13629 2 true
+rate 13629 250
+wait 13951 2 178000
+wait 14387 1 0
+wait 14787 2 92000
+allow 14787 4 false
+allow 14787 4 false
+allow 15147 1 true
+allow 15805 4 false
+wait 15805 2 0
+allow 15805 1 false
+rate 16317 250
+allow 16606 1 true
+allow 16606 4 false
+wait 16992 2 0
+allow 16992 2 false
+allow 16992 1 true
+allow 16992 1 false
+allow 16992 4 false
+left 17356 1
+wait 17356 4 -1
+new 40 10
+allow 0 3 true
+wait 0 1 0
+allow 1 4 true
+allow 50 1 true
+allow 50 3 false
+allow 50 1 true
+wait 50 2 30000
+cancel 50
+wait 50 4 110000
+cancel 50
+allow 50 2 false
+allow 50 2 false
+left 50 1
+rate 69 40
+allow 69 3 false
+allow 103 3 false
+left 168 4
+allow 168 4 true
+wait 168 2 72000
+wait 244 1 36000
+cancel 244
+wait 244 1 36000
+left 340 1
+allow 340 1 true
+wait 371 4 109000
+allow 425 2 false
+allow 425 4 false
+wait 557 1 0
+allow 557 4 false
+left 675 3
+allow 675 2 true
+allow 720 3 true
+wait 720 4 160000
+rate 880 1
+left 880 0
+allow 884 4 true
+allow 884 4 false
+allow 885 2 false
+wait 889 4 0
+wait 893 4 0
+allow 893 3 false
+rate 897 1
+allow 901 3 true
+new 1000 7
+allow 0 2 true
+allow 0 1 true
+left 40 4
+left 1408 5
+allow 1408 3 true
+rate 1408 40
+wait 1408 4 63680
+cancel 1408
+rate 1516 40
+wait 1586 4 0
+allow 1702 1 true
+allow 1761 2 true
+allow 1796 3 true
+left 1846 3
+allow 1886 3 true
+wait 1888 3 63680
+allow 1888 3 false
+allow 1890 4 false
+rate 2016 1
+rate 2020 250
+allow 2411 2 true
+wait 2903 3 0
+left 2903 3
+allow 2949 4 true
+allow 2949 1 false
+wait 2949 1 212000
+allow 2949 3 false
+wait 3189 1 222000
+left 4183 3
+allow 4671 3 true
+wait 5048 3 0
+wait 5048 3 613000
+allow 5892 2 false
+allow 6251 4 false
+allow 6251 3 false
+rate 7223 250
+wait 7249 4 0
+wait 7374 1 0
+wait 7374 3 287000
+wait 7758 2 403000
+cancel 7758
+allow 7951 2 false
+new 250 6
+left 427 6
+wait 449 4 0
+allow 449 4 false
+left 449 2
+allow 553 2 true
+allow 553 2 false
+left 675 0
+allow 1189 4 false
+wait 1657 1 0
+allow 2040 3 true
+wait 2318 3 0
+allow 2786 4 false
+allow 3164 2 true
+left 3164 1
+wait 3164 4 535000
+wait 3350 2 849000
+cancel 3350
+allow 3649 4 false
+left 3769 0
+wait 4025 1 0
+allow 4025 4 false
+allow 4757 1 true
+allow 4757 3 false
+rate 4757 40
+wait 4801 1 0
+allow 4801 1 true
+allow 4829 2 true
+wait 4851 1 16720
+cancel 4851
+allow 4951 4 false
+allow 4951 2 true
+wait 5085 3 0
+rate 5151 250
+allow 5151 1 true
+left 5553 3
+wait 5553 4 77500
+cancel 5553
+allow 5894 1 true
+allow 5894 4 true
+allow 5976 3 false
+wait 6292 1 0
+wait 6619 2 11500
+wait 7125 3 255500
+cancel 7125
+new 5 1
+wait 14 2 -1
+allow 32 1 true
+allow 33 4 false
+allow 33 3 false
+allow 36 4 false
+allow 36 1 false
+allow 36 3 false
+allow 38 2 false
+allow 38 2 false
+wait 40 2 -1
+allow 40 3 false
+rate 46 1
+rate 46 1
+allow 50 1 true
+wait 50 1 1000
+cancel 50
+allow 50 1 false
+wait 50 2 -1
+allow 52 4 false
+left 52 1
+left 54 1
+allow 58 1 true
+allow 62 4 false
+rate 62 1000
+wait 566 2 -1
+wait 3518 1 0
+allow 4479 3 false
+allow 4479 1 false
+allow 5039 1 true
+allow 7007 1 true
+allow 8281 4 false
+wait 8281 4 -1
+allow 9685 3 false
+wait 12419 1 0
+allow 13056 4 false
+allow 13062 2 false
+wait 14566 3 -1
+allow 15830 2 false
+wait 15830 1 0
+allow 17572 3 false
+allow 17572 2 false
+new 250 11
+rate 568 250
+allow 781 3 true
+allow 1048 4 true
+wait 1096 4 0
+allow 1585 1 true
+rate 1585 40
+allow 1585 1 true
+allow 1585 1 true
+wait 1585 1 31360
+allow 1585 4 false
+allow 1657 1 true
+left 1659 0
+rate 1693 1000
+wait 2425 3 1352000
+wait 2425 3 4352000
+cancel 2425
+wait 2950 1 1827000
+cancel 2950
+allow 2950 4 false
+left 6862 3
+allow 7887 2 true
+wait 7887 4 1890000
+allow 7887 1 false
+allow 8715 3 false
+wait 9478 4 4299000
+cancel 9478
+wait 9478 1 1299000
+allow 10994 1 false
+allow 10994 3 false
+allow 10994 2 false
+allow 11845 2 false
+allow 11845 2 false
+wait 11974 2 803000
+cancel 11974
+allow 12627 3 false
+wait 12627 4 2150000
+cancel 12627
+allow 13823 3 true
+allow 14547 4 false
+allow 14947 2 false
+allow 15553 3 false
+wait 18363 1 0
+left 21055 6
+wait 24239 3 0
+allow 24387 3 true
+new 40 7
+wait 15 1 0
+wait 15 1 0
+allow 72 2 true
+left 210 7
+allow 298 4 true
+rate 298 250
+allow 298 3 true
+allow 298 4 false
+wait 840 3 208000
+cancel 840
+allow 840 1 true
+allow 1006 4 false
+rate 1076 1000
+allow 2663 4 false
+allow 3139 3 true
+rate 4277 5
+wait 4277 3 3435
+cancel 4277
+wait 4291 4 0
+wait 4293 1 0
+allow 4302 3 false
+allow 4302 1 true
+left 4302 1
+allow 4309 2 true
+allow 4309 3 false
+left 4321 3
+allow 4328 4 true
+wait 4338 1 0
+left 4338 1
+allow 4338 1 true
+allow 4344 4 false
+allow 4344 4 false
+rate 4349 5
+allow 4349 2 true
+left 4349 0
+wait 4349 1 1435
+allow 4359 2 false
+wait 4367 2 0
+rate 4367 250
+rate 4578 1
+wait 4578 1 0
+rate 4578 1000
+new 1 11
+allow 0 3 true
+rate 2 1000
+wait 2820 1 0
+left 2820 10
+wait 2820 4 0
+allow 2820 3 true
+allow 2867 4 false
+wait 6125 1 0
+allow 6125 4 true
+allow 6125 3 false
+wait 6125 3 1695000
+allow 7279 1 false
+allow 7423 2 false
+allow 8841 4 false
+allow 9252 4 false
+allow 9823 3 false
+wait 10714 4 1106000
+cancel 10714
+rate 13570 1
+allow 13570 1 true
+wait 13574 1 0
+wait 13576 3 0
+wait 13576 3 0
+wait 13576 2 0
+wait 13576 1 0
+left 13576 0
+allow 13576 3 false
+rate 13576 1
+wait 13578 2 0
+allow 13580 3 false
+rate 13580 40
+left 13580 2
+wait 13622 3 0
+allow 13776 4 true
+wait 13800 1 0
+wait 13800 2 70000
+cancel 13800
+allow 13800 2 false
+rate 13800 5
+allow 13816 3 true
+left 13834 4
+rate 13834 1000
+new 1 5
+wait 2 2 0
+wait 2 4 1000
+left 2 0
+left 4 1
+wait 6 3 0
+wait 7 3 2000
+allow 11 3 false
+allow 13 4 true
+allow 13 4 false
+allow 15 4 false
+allow 19 2 true
+allow 19 1 true
+wait 19 3 1000
+left 19 0
+rate 21 250
+left 741 3
+allow 1485 4 true
+allow 1485 3 false
+wait 1485 3 500000
+cancel 1485
+wait 1485 3 500000
+cancel 1485
+wait 1744 2 0
+allow 1816 3 false
+allow 1816 3 false
+allow 2234 1 true
+allow 2642 4 false
+wait 2642 1 0
+left 2642 1
+rate 2824 5
+allow 2832 4 false
+wait 2840 4 0
+wait 2858 2 0
+wait 2868 2 0
+wait 2868 2 0
+wait 2882 1 0
+allow 2890 4 true
+left 2892 0
+allow 2899 3 false
+rate 2915 1
+wait 2915 1 0
+allow 2917 1 true
+new 40 6
+wait 0 3 0
+allow 24 1 true
+wait 42 1 0
+wait 42 3 38000
+wait 80 1 40000
+cancel 80
+allow 190 2 true
+allow 274 2 true
+wait 336 4 64000
+cancel 336
+allow 361 4 false
+allow 361 3 true
+allow 419 1 true
+allow 539 4 false
+left 539 3
+allow 539 4 false
+left 699 6
+wait 733 3 0
+wait 779 3 0
+allow 779 2 false
+wait 903 3 0
+rate 945 5
+wait 945 3 3500
+cancel 945
+wait 953 3 0
+allow 953 1 false
+allow 953 1 false
+wait 953 1 500
+cancel 953
+wait 953 1 500
+wait 953 1 5500
+left 969 2
+allow 972 1 true
+allow 973 3 false
+rate 975 1
+allow 977 3 true
+left 977 1
+left 979 3
+wait 979 1 0
+wait 979 4 1700
+cancel 979
+wait 981 4 0
+rate 981 1000
+left 981 0
+wait 981 2 1700000
+cancel 981
+new 250 7
+allow 464 1 true
+left 958 7
+left 1028 7
+allow 1053 2 true
+allow 1515 4 true
+allow 1864 1 true
+allow 2186 4 true
+allow 2186 3 false
+wait 2186 4 867000
+cancel 2186
+wait 2642 1 0
+allow 2702 3 false
+wait 3180 3 0
+wait 3554 1 0
+wait 4274 2 0
+rate 4502 40
+allow 4575 4 true
+allow 4575 3 false
+wait 4575 3 95160
+cancel 4575
+allow 4619 4 false
+allow 4619 3 false
+wait 4629 3 41160
+wait 4629 4 201160
+wait 4749 1 121160
+left 4771 0
+left 4787 0
+wait 4847 1 63160
+wait 4915 4 155160
+left 4931 0
+allow 4931 3 false
+allow 4931 2 false
+allow 4931 2 false
+left 4931 0
+wait 4965 4 265160
+cancel 4965
+allow 4965 1 false
+wait 4969 4 261160
+allow 5093 2 false
+left 5146 0
+wait 5146 2 164160
+cancel 5146
+wait 5146 3 204160
+cancel 5146
+allow 5146 2 false
+new 1 12
+allow 2 4 true
+allow 4 2 true
+allow 4 1 true
+allow 8 1 true
+rate 8 1000
+allow 608 3 true
+allow 1290 2 true
+allow 2989 1 true
+allow 4247 2 true
+wait 4247 3 0
+wait 6519 2 0
+allow 7118 4 true
+rate 7832 5
+rate 7840 5
+allow 7858 2 true
+allow 7858 1 true
+wait 7858 3 0
+left 7863 1
+rate 7873 40
+wait 7969 2 0
+allow 7969 1 true
+allow 8033 3 true
+wait 8147 2 0
+wait 8269 2 0
+rate 8427 1000
+wait 9673 4 0
+allow 11625 1 true
+rate 12421 5
+rate 12421 5
+wait 12429 3 0
+wait 12447 3 0
+allow 12447 1 true
+left 12447 4
+allow 12447 3 true
+allow 12451 1 true
+rate 12451 1000
+allow 13672 1 true
+wait 13672 4 2911000
+allow 15636 2 false
+allow 15636 1 false
+new 250 5
+allow 0 4 true
+allow 297 1 true
+wait 1179 1 0
+wait 1502 2 0
+allow 1502 4 false
+rate 1502 1
+wait 1504 4 0
+allow 1504 1 true
+rate 1505 40
+wait 1665 1 0
+rate 1677 250
+wait 2581 1 0
+allow 2943 4 true
+rate 3332 5
+allow 3334 1 true
+wait 3334 4 10220
+cancel 3334
+allow 3338 4 false
+wait 3344 3 0
+wait 3344 1 220
+cancel 3344
+rate 3344 1
+allow 3344 4 false
+allow 3344 1 false
+left 3348 4
+rate 3348 1000
+wait 3348 1 0
+allow 5082 4 true
+wait 6028 2 54000
+wait 8434 1 0
+wait 12060 4 0
+allow 13719 4 false
+allow 15593 3 true
+allow 17023 1 true
+wait 17045 1 0
+wait 19145 3 0
+wait 20433 4 2649000
+wait 22377 1 1705000
+allow 23226 4 false
+allow 26388 3 false
+wait 26388 1 0
+rate 26388 1
+new 250 2
+allow 958 2 true
+allow 1206 1 false
+allow 2146 3 false
+allow 2146 2 true
+allow 2146 3 false
+allow 2146 3 false
+wait 2146 4 -1
+left 2518 1
+allow 2571 3 false
+allow 2571 3 false
+wait 2571 4 -1
+allow 3355 2 true
+allow 3355 2 false
+allow 3580 1 false
+left 3784 1
+wait 3990 4 -1
+wait 4292 3 -1
+rate 4649 5
+wait 4653 1 0
+allow 4669 4 false
+rate 4675 250
+allow 4675 4 false
+rate 4675 5
+wait 4681 4 -1
+wait 4684 1 0
+wait 4684 4 -1
+allow 4692 2 true
+wait 4700 2 2000
+cancel 4700
+wait 4712 4 -1
+wait 4716 2 0
+allow 4716 3 false
+wait 4717 1 4000
+wait 4727 1 0
+allow 4747 2 true
+wait 4754 3 -1
+allow 4759 1 true
+rate 4760 250
+allow 4998 4 false
+rate 5399 250
+wait 5399 3 -1
+new 5 5
+wait 1 4 0
+wait 1 2 5000
+cancel 1
+left 1 1
+rate 1 1000
+allow 959 3 false
+rate 959 1000
+wait 959 4 2042000
+cancel 959
+allow 2509 2 true
+allow 3764 4 false
+wait 4351 1 0
+allow 4351 3 false
+rate 6336 250
+allow 6692 1 true
+rate 7012 1000
+wait 10416 2 0
+wait 10416 1 0
+allow 13646 3 true
+allow 14782 1 true
+allow 14782 1 true
+wait 14782 1 0
+allow 14782 3 false
+rate 14962 5
+wait 14962 3 13420
+cancel 14962
+left 14962 0
+allow 14962 3 false
+wait 14968 3 7420
+cancel 14968
+allow 14970 3 false
+rate 14970 5
+left 14979 3
+wait 14979 3 0
+wait 14979 2 6420
+allow 14981 4 false
+allow 14981 1 false
+left 14981 0
+allow 14984 4 false
+wait 14984 3 16420
+cancel 14984
+allow 14994 1 true
+rate 15012 250
+wait 15012 2 0
+wait 15026 2 0
+new 1000 11
+left 957 11
+wait 1776 1 0
+wait 2948 1 0
+allow 2948 4 true
+allow 3156 3 true
+allow 3603 3 true
+allow 3603 1 false
+allow 7047 4 true
+rate 8160 250
+wait 8912 1 0
+allow 9172 4 true
+allow 10104 2 true
+wait 10572 3 0
+allow 10572 2 false
+rate 10726 40
+wait 10726 4 100960
+cancel 10726
+allow 10760 1 true
+allow 10802 2 true
+allow 10802 4 false
+left 10802 0
+wait 10802 1 24960
+cancel 10802
+wait 10881 4 65960
+wait 10889 1 97960
+cancel 10889
+allow 10895 4 false
+allow 11011 3 false
+wait 11034 1 0
+wait 11074 2 0
+left 11100 0
+allow 11100 3 false
+wait 11100 1 6960
+wait 11244 4 22960
+cancel 11244
+wait 11244 2 0
+allow 11263 3 false
+allow 11357 3 true
+allow 11376 1 true
+allow 11376 1 false
+wait 11390 3 76960
+cancel 11390
+allow 11447 4 false
+allow 11466 3 false
+rate 11602 1000
+new 1 5
+wait 4 4 0
+wait 4 1 0
+allow 4 1 false
+allow 5 4 false
+left 5 1
+left 7 3
+wait 7 1 0
+wait 7 2 0
+wait 7 4 4000
+cancel 7
+allow 9 1 true
+left 9 1
+wait 13 2 0
+allow 13 1 true
+allow 17 4 true
+allow 17 2 false
+allow 19 1 true
+allow 19 3 false
+left 21 4
+wait 21 1 0
+rate 21 5
+allow 21 2 true
+allow 23 2 false
+wait 25 1 0
+allow 26 3 false
+allow 26 1 true
+wait 30 2 6000
+cancel 30
+allow 34 1 true
+rate 42 5
+allow 50 2 true
+wait 62 3 0
+rate 65 5
+allow 69 2 true
+allow 74 3 false
+allow 84 1 true
+allow 104 4 true
+wait 112 3 2000
+wait 128 1 0
+allow 137 1 true
+left 153 5
+wait 161 3 0
+new 1 10
+wait 2 4 0
+allow 6 3 true
+rate 8 250
+rate 8 250
+allow 154 1 true
+wait 188 4 0
+allow 188 1 true
+allow 188 3 true
+allow 402 1 true
+allow 782 2 true
+wait 1146 3 362000
+cancel 1146
+allow 2084 4 true
+left 2305 2
+allow 2969 1 true
+allow 3292 4 true
+allow 3470 3 false
+left 3490 1
+wait 3490 4 518000
+allow 3665 2 false
+wait 3909 2 599000
+cancel 3909
+rate 4211 1000
+allow 4211 2 false
+allow 6115 4 false
+allow 7421 4 true
+allow 7421 2 false
+wait 9019 2 380000
+wait 9019 3 3380000
+left 9871 0
+wait 9871 3 5528000
+allow 9871 4 false
+allow 13555 3 false
+wait 13555 3 4844000
+wait 13761 1 5638000
+allow 13761 1 false
+allow 13761 2 false
+allow 14298 1 false
+wait 14460 3 7939000
+allow 14460 4 false
+left 14662 0
+allow 14971 1 false
+new 1000 6
+wait 895 3 0
+allow 1882 3 true
+wait 2516 3 1379000
+allow 4208 4 false
+allow 4935 1 true
+allow 4935 3 false
+wait 4935 4 3960000
+cancel 4935
+allow 7693 2 true
+allow 11093 3 true
+wait 13797 1 0
+allow 14003 2 true
+wait 15381 1 0
+allow 17295 3 true
+allow 20001 1 true
+wait 20480 1 0
+allow 21777 1 true
+allow 23129 2 true
+allow 25673 2 true
+wait 25673 2 222000
+cancel 25673
+wait 26033 1 0
+allow 26513 2 false
+allow 28035 3 true
+wait 28035 3 2860000
+cancel 28035
+allow 30487 3 false
+left 30487 2
+wait 30487 1 0
+allow 31577 1 true
+allow 31625 2 false
+allow 31625 1 true
+allow 31625 1 false
+allow 31625 3 false
+wait 31625 2 1270000
+left 31625 0
+wait 31625 3 4270000
+allow 31625 2 false
+wait 31791 1 5104000
+allow 32925 2 false
+left 32925 0
+allow 34398 1 false
+allow 35027 1 false
+new 5 9
+left 20 9
+rate 28 1
+wait 32 1 0
+wait 32 1 0
+allow 36 4 true
+allow 40 1 true
+allow 40 4 true
+allow 42 1 true
+allow 42 3 true
+allow 44 3 true
+wait 44 2 1000
+cancel 44
+wait 48 1 0
+allow 49 1 true
+allow 49 4 true
+allow 53 2 true
+left 53 2
+allow 53 3 false
+wait 53 1 0
+wait 54 1 0
+wait 54 4 3000
+allow 54 3 false
+allow 54 3 false
+allow 54 2 false
+allow 54 4 false
+left 54 0
+wait 56 2 3000
+cancel 56
+wait 56 3 4000
+cancel 56
+wait 56 1 2000
+cancel 56
+wait 58 3 2000
+left 62 2
+rate 62 1
+rate 62 250
+wait 326 3 0
+allow 326 2 false
+allow 338 4 false
+allow 501 2 false
+allow 501 2 false
+allow 501 4 false
+allow 916 4 false
+allow 1466 2 true
+new 1 3
+allow 2 3 true
+rate 2 40
+allow 106 2 true
+allow 174 1 true
+allow 174 2 false
+allow 243 3 true
+wait 243 1 40000
+cancel 243
+wait 251 2 72000
+cancel 251
+left 259 0
+allow 259 1 false
+rate 335 5
+left 353 3
+allow 354 4 false
+wait 354 1 0
+allow 354 2 true
+allow 357 1 false
+allow 357 3 false
+wait 357 4 -1
+wait 373 1 0
+wait 373 4 -1
+wait 373 4 -1
+allow 378 3 true
+left 383 1
+allow 383 3 false
+wait 383 2 5000
+allow 383 3 false
+allow 403 1 true
+allow 403 1 true
+allow 413 1 true
+wait 429 1 0
+wait 429 3 5000
+cancel 429
+wait 447 3 0
+wait 455 3 7000
+allow 455 4 false
+left 456 0
+allow 466 2 false
+wait 472 1 0
+wait 472 3 10000
+cancel 472
+wait 474 3 8000
+wait 474 4 -1
+new 1 11
+allow 0 4 true
+allow 4 2 true
+rate 5 250
+allow 839 3 true
+allow 839 3 true
+left 1433 7
+wait 1487 3 0
+wait 1521 4 0
+allow 1640 4 false
+allow 2496 2 true
+wait 2730 3 0
+rate 2730 40
+allow 2798 4 false
+wait 2798 3 29440
+left 2798 0
+left 2798 0
+allow 2798 3 false
+wait 2809 3 138440
+allow 2815 2 false
+wait 2815 2 212440
+allow 2820 2 false
+wait 2868 1 199440
+cancel 2868
+allow 2948 3 false
+allow 2948 3 false
+allow 2948 3 false
+allow 2948 4 false
+allow 2956 1 false
+wait 3052 1 15440
+allow 3132 2 false
+rate 3144 5
+allow 3158 4 true
+allow 3158 2 false
+allow 3158 3 false
+allow 3178 3 true
+allow 3179 3 false
+allow 3179 3 false
+allow 3179 2 false
+rate 3179 250
+allow 3313 3 false
+wait 4071 4 0
+new 250 5
+allow 0 2 true
+allow 974 1 true
+left 1828 5
+allow 1828 1 true
+wait 2153 1 0
+allow 2454 3 true
+left 2604 2
+allow 2604 1 true
+allow 2604 4 false
+allow 2785 2 true
+wait 3019 2 185000
+allow 3135 4 false
+allow 3135 3 false
+allow 3135 3 false
+allow 3925 4 false
+rate 4016 250
+allow 4079 3 true
+allow 4200 4 false
+wait 4200 3 504000
+left 4200 0
+allow 4200 3 false
+wait 4521 3 933000
+allow 5287 1 false
+rate 6067 1
+wait 6067 1 0
+left 6067 1
+wait 6068 2 0
+allow 6068 4 false
+allow 6068 2 false
+wait 6070 3 548
+wait 6070 2 2548
+allow 6070 2 false
+allow 6070 1 false
+left 6072 0
+wait 6074 4 2548
+cancel 6074
+allow 6076 4 false
+left 6077 4
+wait 6079 3 0
+wait 6081 2 0
+allow 6081 1 true
+new 1000 11
+allow 2412 2 true
+wait 2412 3 0
+wait 6220 4 0
+allow 7903 1 true
+wait 10279 1 0
+rate 10463 5
+allow 10463 1 true
+allow 10463 4 true
+allow 10463 4 false
+allow 10467 4 false
+rate 10473 1
+allow 10473 3 true
+allow 10475 1 true
+wait 10475 1 0
+wait 10475 2 0
+wait 10477 2 0
+wait 10477 2 1949
+left 10479 0
+allow 10479 1 false
+rate 10480 1
+allow 10484 1 true
+allow 10484 3 true
+left 10484 1
+allow 10484 2 false
+rate 10485 250
+allow 10641 1 true
+rate 10641 40
+allow 10641 4 false
+allow 10641 1 true
+left 10641 0
+wait 10641 4 133000
+cancel 10641
+left 10689 1
+wait 10701 3 33000
+wait 10701 1 73000
+wait 10772 3 122000
+cancel 10772
+wait 10902 4 32000
+cancel 10902
+wait 10954 2 0
+wait 10954 2 0
+wait 10994 3 60000
+allow 10994 3 false
+new 5 9
+rate 16 5
+allow 30 1 true
+rate 44 1000
+rate 44 1
+wait 46 1 0
+wait 46 4 0
+wait 48 2 0
+rate 50 1
+wait 50 2 0
+wait 52 1 0
+allow 52 2 true
+wait 52 3 0
+allow 52 3 false
+wait 53 3 2000
+wait 53 2 4000
+wait 55 1 3000
+wait 55 3 6000
+allow 59 3 false
+wait 59 2 4000
+wait 63 2 2000
+cancel 63
+allow 67 4 true
+wait 67 3 3000
+cancel 67
+allow 67 4 false
+allow 67 2 false
+allow 67 4 false
+wait 69 3 1000
+allow 69 4 false
+allow 71 3 false
+allow 71 4 false
+left 71 1
+wait 72 1 0
+wait 74 1 0
+left 74 2
+allow 74 4 false
+wait 74 1 0
+left 75 2
+rate 77 40
+wait 77 1 0
+wait 119 2 0
+wait 119 3 38000
+new 5 9
+wait 0 4 0
+wait 0 1 0
+allow 0 3 true
+rate 18 40
+allow 61 4 true
+allow 61 4 false
+allow 91 3 false
+wait 93 1 0
+allow 103 3 false
+allow 150 2 true
+rate 224 1000
+allow 3788 3 true
+allow 3958 4 false
+wait 4569 1 0
+wait 5132 4 342000
+allow 8720 4 false
+left 8720 3
+wait 8720 4 754000
+cancel 8720
+wait 10158 1 0
+wait 10158 1 0
+allow 10158 1 true
+rate 10388 250
+left 10562 2
+allow 11190 2 true
+allow 11555 2 true
+wait 11726 2 0
+left 12006 2
+wait 12050 1 0
+rate 12221 1000
+left 12221 2
+left 14063 4
+wait 14713 1 0
+left 14713 3
+wait 18163 3 0
+wait 20000 1 0
+left 23148 8
+allow 24873 2 true
+wait 26773 1 0
+wait 26773 2 0
+allow 27442 2 true
+new 1000 9
+allow 428 3 true
+wait 2438 3 0
+wait 4073 2 0
+rate 5679 40
+wait 5697 2 0
+wait 5771 3 0
+allow 5901 1 true
+allow 5966 2 true
+allow 6094 3 true
+rate 6156 1000
+allow 6156 3 true
+wait 6590 2 0
+wait 6590 1 0
+allow 6590 3 false
+allow 7692 4 false
+wait 9332 2 0
+wait 9332 4 1648000
+cancel 9332
+wait 9332 3 648000
+cancel 9332
+wait 9332 3 648000
+cancel 9332
+wait 9612 3 368000
+left 10668 0
+rate 11924 1
+allow 11926 1 true
+allow 11928 3 true
+wait 11928 4 2056
+cancel 11928
+wait 11928 2 56
+cancel 11928
+allow 11928 1 true
+allow 11929 2 false
+wait 11931 4 56
+cancel 11931
+allow 11933 4 true
+allow 11934 4 false
+allow 11938 2 true
+rate 11938 250
+rate 11938 1
+rate 11938 40
+wait 11988 3 0
+allow 12056 2 true
+allow 12122 2 true
+allow 12184 2 true
+allow 12264 3 true
+new 1000 4
+allow 1393 3 true
+left 2869 2
+wait 4367 3 0
+left 7503 4
+left 7820 4
+allow 7820 3 true
+rate 8772 40
+wait 8892 4 0
+allow 8909 2 false
+rate 8968 250
+allow 9142 1 true
+allow 9142 3 false
+allow 9142 3 false
+left 9142 1
+wait 9954 3 0
+wait 10368 1 0
+allow 10368 1 true
+rate 10552 40
+allow 10570 1 true
+allow 10570 1 false
+allow 10570 3 false
+rate 10570 40
+wait 10634 3 22320
+allow 10670 3 false
+wait 10670 4 146320
+allow 10670 2 false
+left 10694 0
+left 10707 0
+left 10831 0
+allow 10909 4 false
+wait 10981 4 0
+wait 10989 2 72000
+cancel 10989
+allow 10989 2 false
+wait 10989 4 152000
+cancel 10989
+wait 10989 4 152000
+cancel 10989
+allow 11097 3 false
+rate 11110 250
+allow 11548 3 true
+wait 11794 2 4000
+cancel 11794
+allow 11794 3 false
+new 250 8
+wait 0 1 0
+rate 612 5
+allow 630 2 true
+allow 633 2 true
+left 636 5
+wait 636 3 0
+rate 637 1
+left 639 4
+allow 639 1 true
+wait 639 1 0
+allow 640 1 true
+wait 642 3 0
+wait 642 4 2600
+cancel 642
+allow 642 3 false
+allow 643 2 true
+wait 643 1 600
+wait 643 2 2600
+cancel 643
+wait 643 1 1600
+wait 645 4 3600
+wait 645 2 5600
+wait 645 3 8600
+allow 647 3 false
+allow 647 1 false
+allow 647 2 false
+allow 647 2 false
+wait 651 3 5600
+cancel 651
+wait 655 1 0
+allow 657 2 true
+wait 661 4 0
+allow 663 1 true
+wait 663 4 2600
+cancel 663
+allow 665 1 true
+allow 665 4 false
+left 667 4
+left 667 4
+rate 671 40
+rate 715 1
+wait 715 4 0
+wait 715 3 0
+left 717 3
+new 5 6
+wait 0 2 0
+wait 0 3 0
+wait 0 2 5000
+cancel 0
+allow 0 1 true
+left 0 0
+allow 4 4 false
+allow 4 1 false
+allow 4 4 false
+allow 4 3 false
+rate 7 5
+allow 13 3 false
+rate 13 1000
+allow 1738 1 true
+allow 2266 2 true
+allow 3276 4 false
+allow 4987 4 true
+allow 5511 3 false
+left 6479 2
+allow 7801 4 false
+wait 7801 4 612000
+allow 7801 2 false
+allow 9531 1 true
+allow 12765 1 true
+wait 12799 4 1614000
+cancel 12799
+rate 13342 1
+wait 13346 4 0
+allow 13346 4 false
+allow 13346 3 false
+allow 13350 3 true
+wait 13350 1 0
+allow 13351 4 false
+allow 13351 4 false
+allow 13353 4 true
+allow 13355 3 true
+allow 13357 2 true
+wait 13357 4 4000
+left 13359 0
+allow 13359 3 false
+allow 13359 1 false
+allow 13363 1 true
+new 40 3
+allow 61 3 true
+allow 125 3 false
+wait 141 4 -1
+wait 141 3 40000
+cancel 141
+allow 141 3 false
+allow 271 2 true
+wait 297 1 0
+allow 297 4 false
+left 297 0
+rate 325 250
+wait 325 4 -1
+allow 361 4 false
+wait 361 1 0
+wait 885 4 -1
+allow 885 4 false
+allow 1199 3 true
+allow 1653 3 false
+left 1907 2
+allow 2803 1 true
+allow 2837 3 false
+allow 2932 1 true
+allow 2932 4 false
+allow 3408 3 true
+wait 3638 1 20000
+cancel 3638
+wait 3638 2 270000
+allow 3638 2 false
+allow 3638 2 false
+wait 3638 4 -1
+left 3638 0
+allow 3638 2 false
+allow 4254 2 false
+wait 4458 4 -1
+allow 5418 3 true
+rate 5845 5
+allow 5845 4 false
+left 5853 3
+allow 5873 4 false
+left 5883 3
+allow 5891 3 true
+wait 5891 1 5000
+cancel 5891
+new 250 6
+wait 140 4 0
+allow 484 2 true
+wait 589 1 0
+allow 589 4 false
+allow 597 2 false
+wait 1059 3 81000
+cancel 1059
+allow 1059 1 true
+allow 1284 1 true
+allow 1588 2 true
+allow 1588 3 false
+allow 2096 2 true
+wait 2218 3 422000
+allow 2218 2 false
+wait 2541 1 349000
+cancel 2541
+allow 3537 3 true
+wait 3685 2 205000
+allow 3685 2 false
+allow 3685 4 false
+allow 3685 2 false
+allow 3689 3 false
+allow 3784 4 false
+allow 4231 4 false
+left 4231 1
+rate 4479 250
+wait 5445 2 0
+allow 6311 1 true
+allow 6794 4 true
+rate 6978 250
+allow 6978 1 true
+allow 7878 1 true
+rate 8263 5
+allow 8263 4 true
+left 8270 3
+left 8282 5
+allow 8292 1 true
+left 8292 5
+wait 8292 1 0
+allow 8296 3 true
+allow 8302 1 true
+allow 8302 1 true
+new 5 2
+allow 5 4 false
+wait 11 2 0
+rate 11 1
+allow 12 3 false
+wait 13 4 -1
+wait 17 2 0
+left 17 0
+wait 19 4 -1
+allow 19 4 false
+wait 21 1 0
+allow 21 1 true
+allow 23 3 false
+wait 24 1 0
+allow 28 2 true
+allow 28 2 false
+allow 30 4 false
+wait 34 3 -1
+rate 34 1
+allow 34 1 true
+allow 34 1 true
+allow 34 3 false
+wait 38 3 -1
+allow 38 1 true
+wait 38 1 0
+allow 40 4 false
+wait 41 4 -1
+left 42 2
+wait 42 1 0
+allow 42 4 false
+allow 46 4 false
+wait 50 3 -1
+allow 51 1 true
+left 51 1
+allow 53 2 true
+wait 55 3 -1
+allow 57 3 false
+allow 57 3 false
+allow 57 3 false
+allow 57 2 true
+wait 59 4 -1
+new 5 5
+allow 6 4 true
+allow 13 1 true
+allow 18 4 false
+allow 18 3 false
+allow 18 1 true
+rate 18 40
+allow 83 3 true
+allow 83 2 false
+rate 83 250
+wait 88 2 488750
+allow 88 3 false
+allow 462 3 false
+left 466 0
+wait 466 4 1110750
+cancel 466
+wait 466 2 610750
+left 512 0
+wait 638 3 1188750
+cancel 638
+wait 638 3 1188750
+left 964 0
+left 964 0
+left 964 0
+allow 964 2 false
+allow 964 2 false
+left 1732 0
+allow 1732 4 false
+wait 2684 2 0
+allow 3081 3 true
+wait 3081 3 745750
+wait 3081 3 1495750
+allow 3555 1 false
+allow 4533 3 false
+allow 5171 2 true
+left 5208 0
+wait 5208 2 368750
+cancel 5208
+rate 5208 1
+wait 5209 1 0
+wait 5213 4 0
+wait 5213 1 475
+allow 5213 1 false
+allow 5213 1 false
+new 40 1
+wait 21 1 0
+wait 141 3 -1
+rate 208 5
+wait 224 1 0
+allow 224 3 false
+wait 231 3 -1
+allow 241 1 true
+allow 249 2 false
+allow 257 1 true
+allow 269 3 false
+allow 273 2 false
+wait 273 2 -1
+allow 273 1 true
+left 283 1
+rate 285 40
+allow 285 4 false
+wait 285 1 0
+allow 314 4 false
+allow 334 3 false
+allow 361 3 false
+allow 385 2 false
+allow 385 3 false
+wait 444 2 -1
+wait 523 3 -1
+left 597 1
+allow 597 2 false
+allow 739 4 false
+wait 739 4 -1
+wait 751 1 0
+wait 887 1 0
+wait 887 4 -1
+allow 977 3 false
+allow 989 2 false
+wait 1073 4 -1
+allow 1073 2 false
+allow 1209 2 false
+wait 1209 2 -1
+allow 1257 2 false
+allow 1257 4 false
+wait 1257 2 -1
+new 250 10
+allow 187 1 true
+left 681 10
+wait 681 1 0
+allow 763 1 true
+wait 1238 1 0
+wait 1543 1 0
+allow 1754 2 true
+wait 1754 4 0
+wait 1825 1 0
+wait 2475 4 0
+wait 2612 3 181000
+cancel 2612
+allow 2612 2 true
+rate 2644 250
+allow 2644 1 false
+allow 3046 4 false
+left 3046 2
+allow 3046 4 false
+allow 3192 2 true
+allow 3376 4 false
+allow 3376 2 false
+wait 3658 1 0
+wait 4584 1 0
+allow 4584 2 true
+allow 5004 4 false
+wait 5004 2 0
+rate 5455 1000
+allow 8887 1 true
+allow 11601 3 true
+allow 12111 3 true
+allow 14221 4 true
+left 15621 2
+allow 19265 3 true
+allow 21405 3 true
+rate 21405 1
+allow 21405 2 true
+allow 21409 4 true
+wait 21409 3 2402
+cancel 21409
+allow 21411 1 true
+wait 21413 3 0
+wait 21417 1 0
+new 250 5
+left 868 5
+rate 868 5
+allow 874 1 true
+left 876 4
+allow 894 4 true
+allow 901 2 true
+allow 911 1 true
+wait 919 4 5000
+cancel 919
+wait 923 4 1000
+allow 931 2 false
+allow 931 3 false
+rate 931 1
+allow 931 4 false
+wait 931 1 0
+wait 935 3 0
+allow 939 1 true
+allow 939 4 true
+allow 939 4 false
+wait 939 2 2000
+allow 939 3 false
+left 940 0
+allow 940 2 false
+wait 940 2 3000
+allow 940 3 false
+wait 940 3 6000
+cancel 940
+allow 940 3 false
+allow 940 2 false
+wait 942 2 3000
+wait 942 4 7000
+wait 946 1 4000
+wait 950 4 4000
+cancel 950
+wait 950 4 4000
+cancel 950
+wait 952 2 0
+wait 952 4 4000
+cancel 952
+allow 953 3 false
+wait 955 2 0
+allow 955 1 true
+allow 955 3 false
+wait 955 2 2000
+wait 955 2 4000
+cancel 955
+new 5 10
+allow 1 2 true
+allow 7 2 true
+allow 8 4 true
+allow 8 2 true
+wait 13 1 0
+wait 13 1 0
+allow 18 3 false
+wait 38 1 0
+allow 38 3 true
+allow 38 3 false
+wait 42 1 0
+allow 42 3 false
+allow 46 3 false
+allow 46 4 false
+allow 47 4 false
+allow 47 2 true
+wait 47 4 19000
+cancel 47
+allow 47 1 false
+allow 53 3 false
+allow 62 3 true
+wait 62 4 19000
+cancel 62
+wait 68 3 8000
+cancel 68
+left 68 1
+allow 68 3 false
+wait 68 1 0
+allow 74 3 false
+wait 77 2 0
+allow 87 3 false
+allow 89 1 true
+allow 89 2 false
+wait 99 4 2000
+allow 99 4 false
+allow 111 3 false
+allow 111 1 true
+allow 127 3 true
+allow 127 3 false
+wait 129 4 12000
+cancel 129
+allow 129 1 true
+allow 141 1 true
+wait 161 1 0
+new 5 6
+wait 18 1 0
+allow 28 1 true
+rate 28 40
+wait 176 2 0
+allow 298 2 true
+wait 300 3 0
+wait 300 3 78000
+left 315 0
+wait 315 3 183000
+left 457 0
+left 509 0
+wait 509 4 149000
+cancel 509
+wait 509 1 29000
+cancel 509
+allow 509 3 false
+rate 509 5
+allow 509 2 false
+allow 509 2 false
+wait 509 2 8625
+allow 516 2 false
+allow 516 2 false
+wait 524 3 8625
+cancel 524
+wait 525 2 2625
+cancel 525
+allow 525 4 false
+allow 525 1 true
+wait 525 4 17625
+cancel 525
+allow 525 1 false
+allow 525 4 false
+allow 528 4 false
+wait 542 1 0
+allow 544 1 true
+rate 544 1
+left 544 2
+allow 544 3 false
+allow 548 4 true
+allow 549 1 true
+allow 551 4 true
+allow 552 2 false
+wait 552 2 1000
+allow 552 4 false
+left 553 0
+new 1 5
+left 2 5
+allow 3 4 true
+wait 3 2 1000
+left 3 0
+allow 3 2 false
+allow 3 1 false
+left 3 0
+allow 3 2 false
+left 3 0
+left 3 0
+allow 5 2 false
+wait 5 4 3000
+cancel 5
+wait 7 1 0
+allow 9 1 true
+allow 13 2 true
+allow 17 2 true
+allow 17 4 false
+allow 17 4 false
+wait 17 1 0
+wait 17 4 2000
+allow 17 4 false
+wait 19 4 4000
+cancel 19
+rate 19 5
+wait 19 4 20000
+allow 35 3 false
+wait 53 4 6000
+allow 53 2 false
+wait 53 3 21000
+cancel 53
+allow 53 4 false
+wait 53 1 11000
+wait 69 4 15000
+allow 73 4 false
+allow 83 4 false
+wait 95 1 0
+allow 115 2 true
+wait 121 4 0
+allow 125 1 true
+allow 131 1 true
+allow 131 3 false
+wait 137 4 13000
+new 1 11
+wait 2 1 0
+rate 2 5
+rate 2 5
+rate 2 1000
+wait 2 3 0
+allow 1489 3 true
+wait 3617 3 0
+allow 3617 1 true
+allow 3617 4 false
+allow 3617 1 true
+allow 4507 1 true
+rate 5238 250
+wait 5316 3 0
+wait 6298 4 0
+left 6671 1
+allow 7159 1 true
+left 7159 2
+allow 7159 3 false
+wait 7159 2 0
+wait 7168 2 261000
+rate 8076 1000
+rate 9313 5
+rate 9313 40
+wait 9390 1 0
+allow 9419 1 true
+allow 9419 4 true
+wait 9423 3 97000
+cancel 9423
+allow 9423 4 false
+allow 9444 2 false
+allow 9444 4 false
+allow 9444 1 true
+wait 9444 3 116000
+left 9444 0
+allow 9509 2 false
+wait 9509 3 171000
+allow 9509 3 false
+allow 9555 4 false
+allow 9621 2 false
+allow 9621 2 false
+rate 9737 1
+new 5 5
+allow 1 4 true
+wait 1 1 0
+wait 7 1 0
+rate 25 40
+allow 25 4 false
+allow 87 4 true
+allow 87 3 false
+allow 100 2 false
+wait 230 4 0
+left 238 0
+left 334 3
+wait 460 3 0
+allow 460 1 true
+wait 460 1 0
+rate 460 250
+left 527 0
+wait 724 1 0
+allow 724 1 false
+allow 1201 2 false
+allow 1201 1 true
+allow 1318 2 false
+allow 1368 2 false
+wait 1706 3 4000
+wait 1774 2 436000
+cancel 1774
+wait 2026 1 0
+wait 2026 3 684000
+allow 2486 2 false
+left 2900 0
+allow 3090 2 false
+wait 3090 3 370000
+cancel 3090
+allow 4082 1 true
+wait 4093 1 0
+wait 4093 2 0
+wait 4290 1 0
+wait 4290 4 792000
+allow 4290 2 false
+wait 4490 3 1342000
+cancel 4490
+left 4490 0
+allow 4706 2 false
+wait 5049 1 283000
+cancel 5049
+new 1 10
+rate 0 1
+allow 0 2 true
+rate 0 1
+wait 0 1 0
+allow 4 1 true
+allow 4 3 true
+allow 6 1 true
+allow 10 2 true
+allow 11 1 true
+allow 12 2 true
+allow 14 1 true
+allow 14 3 true
+wait 14 4 0
+wait 16 2 0
+allow 17 3 false
+wait 17 2 0
+allow 17 3 false
+wait 18 4 3000
+allow 18 2 false
+allow 18 2 false
+allow 22 2 false
+allow 26 1 true
+rate 26 1
+allow 26 4 true
+wait 26 1 1000
+cancel 26
+allow 27 3 false
+allow 28 4 false
+wait 28 3 1000
+allow 28 4 false
+allow 30 1 true
+wait 34 4 0
+allow 35 3 false
+allow 36 1 true
+wait 36 4 3000
+cancel 36
+wait 36 2 1000
+allow 36 2 false
+allow 36 4 false
+allow 36 4 false
+left 36 0
+allow 38 2 false
+new 1 12
+left 4 12
+wait 4 3 0
+wait 4 1 0
+rate 6 40
+wait 6 2 0
+allow 112 3 true
+allow 150 4 true
+allow 264 2 true
+wait 264 3 0
+left 356 4
+rate 356 250
+allow 853 3 true
+allow 1222 3 true
+left 1222 2
+wait 1559 2 0
+allow 1711 2 true
+allow 1774 2 false
+allow 1774 3 false
+wait 1845 3 573500
+allow 1845 3 false
+allow 1845 4 false
+left 2053 0
+left 2323 0
+rate 2566 1
+allow 2567 4 false
+allow 2567 2 false
+allow 2569 4 false
+allow 2569 4 false
+allow 2569 1 true
+rate 2569 5
+allow 2569 3 false
+left 2581 4
+wait 2589 2 0
+wait 2594 1 0
+allow 2606 4 true
+allow 2606 1 true
+left 2618 4
+allow 2618 4 true
+allow 2632 3 true
+allow 2632 4 false
+new 1000 5
+left 0 5
+allow 0 3 true
+wait 2162 2 0
+wait 2990 2 0
+allow 2990 2 false
+rate 3914 40
+allow 3914 2 false
+wait 3924 2 0
+allow 3981 2 false
+wait 4103 3 0
+wait 4103 4 94440
+cancel 4103
+wait 4103 3 54440
+cancel 4103
+allow 4195 1 true
+wait 4309 3 0
+allow 4309 3 false
+allow 4309 1 true
+wait 4309 4 120000
+allow 4309 1 false
+left 4309 0
+allow 4309 4 false
+allow 4309 4 false
+allow 4386 2 false
+wait 4394 3 155000
+allow 4394 4 false
+allow 4432 4 false
+allow 4432 2 false
+allow 4432 1 false
+left 4448 0
+wait 4448 1 141000
+cancel 4448
+left 4460 0
+left 4509 0
+allow 4549 1 false
+wait 4621 3 48000
+allow 4621 3 false
+allow 4621 2 false
+left 4624 0
+left 4754 2
+wait 4908 4 0
+rate 4908 1000
+wait 4908 2 1000000
+new 5 7
+wait 14 2 0
+wait 18 3 0
+allow 18 4 false
+allow 24 2 true
+left 32 3
+allow 42 4 true
+left 58 4
+allow 74 4 true
+wait 74 4 5000
+allow 75 2 false
+allow 75 3 false
+left 76 0
+allow 80 1 false
+rate 80 250
+wait 538 2 0
+rate 762 250
+allow 1032 2 true
+wait 1441 3 339000
+cancel 1441
+allow 2313 3 true
+allow 2313 2 true
+allow 2313 3 false
+allow 2539 1 true
+allow 2565 3 false
+wait 2966 1 0
+allow 2966 2 false
+allow 3922 2 true
+rate 3922 250
+wait 4018 1 0
+wait 4018 3 262000
+cancel 4018
+left 4018 1
+allow 4018 3 false
+allow 4018 1 true
+left 4692 3
+allow 5500 3 true
+wait 5500 1 0
+allow 6304 3 true
+allow 6802 1 true
+wait 6802 2 0
+wait 6851 1 0
+allow 6851 2 false
+new 250 7
+allow 0 1 true
+wait 0 3 0
+left 0 3
+allow 0 1 true
+rate 776 40
+allow 826 1 true
+wait 970 1 0
+allow 970 1 true
+allow 1090 2 true
+rate 1090 1
+rate 1092 40
+rate 1126 250
+allow 1126 2 true
+wait 1328 2 0
+allow 1328 4 false
+wait 1328 1 0
+allow 1328 3 false
+wait 1595 3 0
+wait 1595 4 781000
+left 1595 0
+left 2145 0
+left 2145 0
+left 2145 0
+wait 2443 2 433000
+cancel 2443
+rate 2599 1000
+allow 2723 3 false
+allow 5505 2 true
+rate 7089 5
+wait 7098 3 0
+allow 7112 1 true
+allow 7130 2 true
+allow 7144 4 true
+allow 7154 4 true
+left 7162 2
+wait 7162 3 2000
+wait 7167 4 17000
+cancel 7167
+wait 7183 3 0
+allow 7185 4 false
+wait 7187 4 12000
+allow 7192 2 false
+new 5 3
+wait 2 3 0
+allow 2 4 false
+allow 2 4 false
+allow 2 2 false
+wait 2 3 15000
+left 8 0
+left 9 0
+wait 13 2 14000
+cancel 13
+wait 15 3 17000
+allow 15 1 false
+allow 17 2 false
+wait 26 4 -1
+wait 33 2 9000
+cancel 33
+rate 33 40
+allow 33 1 false
+wait 65 4 -1
+left 65 1
+allow 171 4 false
+wait 215 2 0
+wait 313 1 0
+allow 337 4 false
+allow 406 1 true
+allow 407 3 false
+allow 439 3 false
+allow 533 1 true
+allow 553 4 false
+rate 575 5
+wait 591 4 -1
+left 591 3
+allow 591 1 true
+rate 594 5
+wait 608 4 -1
+allow 611 3 true
+wait 629 3 0
+allow 629 1 false
+wait 629 1 5000
+wait 629 4 -1
+allow 631 1 false
+wait 631 4 -1
+allow 641 3 false
+new 5 3
+left 10 3
+wait 16 1 0
+wait 16 1 0
+allow 16 4 false
+wait 18 2 3000
+allow 18 4 false
+wait 18 2 13000
+cancel 18
+allow 28 4 false
+rate 30 1
+left 30 1
+wait 30 4 -1
+left 31 2
+allow 31 1 true
+left 35 3
+allow 37 1 true
+wait 37 1 0
+allow 39 4 false
+allow 41 4 false
+allow 41 3 true
+allow 41 2 false
+allow 41 2 false
+allow 41 4 false
+wait 41 2 2000
+cancel 41
+allow 42 3 false
+wait 43 2 0
+left 43 0
+allow 43 2 false
+allow 45 1 true
+rate 47 5
+allow 47 1 true
+allow 53 4 false
+allow 61 2 true
+wait 70 4 -1
+rate 70 250
+allow 96 2 true
+rate 499 1
+allow 503 3 true
+allow 503 1 false
+allow 503 3 false
+allow 503 4 false
+new 1 6
+allow 0 4 true
+allow 2 1 true
+allow 2 2 true
+left 2 1
+allow 3 1 true
+wait 7 4 0
+allow 8 4 false
+allow 10 2 true
+allow 10 3 false
+wait 10 2 0
+allow 11 2 false
+wait 11 1 0
+rate 11 1000
+allow 11 4 false
+allow 11 4 false
+allow 2169 4 false
+allow 3456 2 true
+left 3943 1
+allow 5031 1 true
+wait 5031 2 0
+allow 6329 2 false
+allow 8292 2 true
+rate 9482 1000
+wait 9866 3 145000
+cancel 9866
+left 11004 3
+allow 11004 3 true
+left 11174 1
+wait 11301 2 710000
+allow 11301 1 false
+wait 14435 2 0
+wait 16863 3 148000
+cancel 16863
+left 18835 4
+wait 19976 3 0
+rate 19976 1
+wait 19977 1 0
+rate 19977 5
+allow 19977 4 false
+allow 19977 4 false
+wait 19981 3 0
+wait 19981 4 16175
+new 1 3
+rate 0 250
+rate 946 250
+wait 946 3 0
+wait 1450 2 0
+wait 1532 3 664000
+wait 1854 1 592000
+left 1901 0
+wait 2099 3 1097000
+cancel 2099
+allow 2099 1 false
+wait 2099 2 847000
+cancel 2099
+wait 2099 1 597000
+wait 2365 3 1081000
+cancel 2365
+left 2365 0
+allow 2915 3 false
+allow 3875 2 true
+wait 3875 4 -1
+wait 4341 4 -1
+wait 4993 4 -1
+wait 5515 1 0
+rate 5911 40
+wait 6011 4 -1
+wait 6038 2 0
+wait 6038 2 40000
+cancel 6038
+rate 6038 1
+wait 6038 4 -1
+allow 6040 4 false
+left 6040 3
+allow 6042 4 false
+wait 6044 4 -1
+wait 6044 1 0
+wait 6046 3 0
+allow 6046 3 false
+allow 6050 1 true
+wait 6050 1 0
+allow 6052 2 true
+allow 6054 2 true
+wait 6056 1 0
+wait 6056 4 -1
+wait 6058 4 -1
+wait 6060 3 0
+new 5 6
+wait 10 4 0
+allow 28 3 true
+rate 34 40
+allow 86 4 true
+wait 86 1 0
+allow 106 4 false
+left 106 0
+allow 134 1 true
+wait 156 2 46000
+allow 156 3 false
+wait 230 4 132000
+allow 270 2 false
+wait 370 2 72000
+cancel 370
+wait 486 4 36000
+cancel 486
+allow 487 4 false
+allow 552 3 true
+wait 644 4 0
+allow 644 2 false
+allow 696 4 false
+allow 696 1 true
+allow 696 4 false
+allow 728 2 false
+wait 794 3 8000
+cancel 794
+wait 799 1 0
+allow 935 2 true
+wait 935 1 0
+wait 1000 4 2000
+allow 1058 3 false
+allow 1186 1 true
+allow 1244 3 true
+rate 1303 1000
+rate 2372 1
+allow 2373 3 true
+wait 2373 3 406
+rate 2374 1000
+allow 2682 4 false
+allow 2682 1 false
+allow 2682 1 false
+allow 2682 4 false
+allow 3108 2 false
+new 40 9
+allow 156 3 true
+allow 230 4 true
+rate 236 5
+allow 236 3 true
+wait 236 3 10000
+wait 256 1 0
+left 260 1
+allow 265 4 false
+allow 265 1 true
+allow 269 3 false
+rate 269 250
+wait 624 1 0
+allow 1512 1 true
+allow 1512 3 true
+wait 1512 1 0
+allow 1757 3 false
+left 2525 5
+left 2721 6
+allow 2721 1 true
+left 3509 8
+allow 3990 3 true
+wait 4193 4 0
+allow 4319 4 false
+left 4744 5
+wait 4819 3 0
+allow 5407 3 true
+allow 5470 2 false
+wait 5645 2 0
+wait 5911 2 79000
+cancel 5911
+wait 6475 1 0
+allow 6915 3 true
+left 6915 1
+wait 7006 4 484000
+cancel 7006
+wait 7006 3 234000
+wait 7118 2 622000
+left 7326 0
+wait 8030 1 0
+rate 8030 250
+left 8686 2
+allow 8799 2 true
+new 250 4
+allow 185 2 true
+allow 223 4 false
+allow 601 4 false
+allow 601 3 true
+allow 601 1 false
+wait 601 1 84000
+cancel 601
+allow 601 2 false
+allow 1026 1 true
+allow 1346 3 false
+allow 1574 3 true
+allow 2020 2 true
+wait 2366 1 0
+allow 3088 2 true
+allow 3151 3 false
+wait 3594 2 0
+wait 4072 2 0
+rate 4309 5
+rate 4309 1
+allow 4309 4 false
+left 4309 2
+allow 4311 1 true
+allow 4311 2 true
+allow 4315 2 true
+wait 4315 3 1000
+cancel 4315
+wait 4315 4 2000
+wait 4316 2 3000
+left 4316 0
+allow 4316 2 false
+allow 4318 2 false
+allow 4318 2 false
+allow 4319 3 false
+wait 4321 1 0
+allow 4321 2 false
+allow 4321 4 false
+allow 4323 3 true
+wait 4323 3 3000
+allow 4324 2 false
+allow 4324 2 false
+left 4324 0
+wait 4324 3 5000
+cancel 4324
+new 5 8
+allow 2 4 true
+allow 12 3 true
+wait 12 2 0
+allow 16 1 true
+wait 25 2 0
+allow 25 2 false
+allow 25 3 false
+wait 25 3 12000
+cancel 25
+allow 26 4 false
+allow 26 2 false
+wait 35 4 7000
+wait 35 3 22000
+wait 43 3 29000
+allow 63 2 false
+allow 63 2 false
+wait 70 4 22000
+cancel 70
+wait 70 4 22000
+allow 86 1 false
+allow 90 2 false
+allow 90 2 false
+wait 90 1 7000
+cancel 90
+wait 96 4 16000
+left 110 0
+wait 130 2 0
+left 148 5
+allow 164 2 true
+wait 164 3 0
+allow 164 2 true
+allow 172 1 true
+left 174 2
+allow 183 4 false
+allow 189 3 true
+allow 205 3 true
+wait 212 1 0
+wait 217 1 0
+left 226 4
+rate 230 250
+wait 462 2 0
+wait 848 3 0
+allow 1166 1 true
+new 250 8
+allow 300 3 true
+wait 300 3 0
+rate 1186 1000
+allow 2628 1 true
+allow 4780 1 true
+allow 6474 4 true
+allow 7214 3 true
+allow 7214 1 true
+allow 8094 3 false
+rate 11634 40
+allow 11638 4 true
+wait 11706 4 41600
+allow 11778 3 false
+rate 11778 1000
+allow 11778 1 false
+allow 15350 4 true
+left 17305 2
+rate 20409 250
+allow 20466 2 true
+allow 21176 3 true
+wait 21176 2 0
+allow 22020 2 true
+allow 22020 4 false
+allow 22020 4 false
+allow 22505 1 true
+wait 22879 2 0
+wait 22901 3 0
+wait 22901 3 660250
+cancel 22901
+wait 23543 3 18250
+rate 23994 250
+wait 23994 3 317250
+left 24262 0
+left 24262 0
+allow 24262 4 false
+allow 25152 1 true
+allow 25204 1 true
+allow 25626 1 true
+wait 25626 3 185250
+cancel 25626
+allow 26092 2 true
+allow 26092 4 false
+new 250 4
+wait 460 4 0
+allow 649 1 false
+allow 1102 3 false
+rate 1650 1000
+wait 2337 3 0
+allow 2485 3 false
+allow 2485 1 true
+left 2485 0
+allow 2485 3 false
+wait 2485 3 2852000
+cancel 2485
+allow 4139 3 false
+left 4411 2
+wait 4411 1 0
+allow 4895 2 false
+wait 5322 3 1015000
+allow 6446 2 false
+allow 6446 1 false
+allow 7886 2 false
+allow 9534 1 true
+wait 11802 3 0
+rate 11802 1
+wait 11804 1 0
+wait 11806 1 0
+allow 11806 2 true
+allow 11810 1 true
+allow 11810 4 false
+allow 11810 2 true
+left 11810 1
+allow 11810 4 false
+allow 11810 1 true
+allow 11812 4 false
+rate 11812 1000
+wait 11812 2 0
+rate 11812 1000
+rate 12130 1
+wait 12130 2 1682
+cancel 12130
+allow 12134 2 true
+allow 12134 3 false
+wait 12134 4 2000
+wait 12136 1 1000
+cancel 12136
+new 250 7
+rate 646 40
+rate 794 250
+allow 1210 3 true
+allow 1210 1 true
+wait 1210 3 0
+wait 1210 3 750000
+cancel 1210
+allow 1678 1 true
+wait 2542 1 0
+allow 2542 3 true
+left 2799 1
+rate 3126 40
+wait 3134 1 0
+wait 3134 3 45440
+left 3134 0
+allow 3242 1 true
+allow 3297 2 false
+wait 3297 4 82440
+left 3337 0
+wait 3441 3 58440
+wait 3510 3 109440
+wait 3514 3 225440
+left 3514 0
+wait 3570 1 209440
+cancel 3570
+wait 3570 1 209440
+allow 3572 2 false
+allow 3572 3 false
+wait 3604 2 255440
+wait 3623 3 356440
+cancel 3623
+allow 3753 1 false
+wait 3879 2 60440
+cancel 3879
+wait 3938 2 1440
+wait 3938 3 121440
+wait 3945 1 154440
+left 3971 0
+allow 4103 4 false
+wait 4103 4 156440
+cancel 4103
+wait 4103 2 76440
+cancel 4103
+allow 4197 1 true
+allow 4309 2 true
+left 4309 2
+new 250 4
+wait 0 2 0
+allow 0 1 true
+wait 0 2 250000
+cancel 0
+wait 353 2 0
+allow 353 3 false
+allow 450 2 false
+wait 879 4 371000
+allow 1357 1 false
+rate 1357 250
+allow 2313 1 true
+wait 2321 2 0
+allow 2321 4 false
+left 2763 2
+left 2883 3
+allow 3324 1 true
+wait 3324 4 250000
+cancel 3324
+rate 3324 1
+allow 3324 1 true
+allow 3326 1 true
+wait 3327 2 0
+wait 3327 4 2000
+allow 3327 2 false
+allow 3327 4 false
+allow 3329 4 false
+allow 3329 4 false
+allow 3331 4 false
+allow 3335 4 true
+allow 3337 4 false
+allow 3337 1 true
+allow 3337 3 false
+wait 3339 4 1000
+allow 3340 2 false
+allow 3340 1 false
+allow 3340 2 false
+wait 3342 2 0
+rate 3342 5
+allow 3362 3 true
+allow 3366 1 true
+wait 3366 2 6000
+wait 3366 1 11000
+new 5 11
+allow 1 2 true
+allow 2 1 true
+allow 2 2 true
+allow 8 3 true
+allow 8 4 true
+wait 8 1 3000
+cancel 8
+allow 8 1 false
+rate 12 5
+allow 22 1 true
+allow 22 3 false
+left 32 4
+allow 32 2 true
+allow 32 2 true
+wait 32 2 9000
+left 32 0
+allow 32 2 false
+allow 50 1 true
+rate 50 250
+allow 261 1 true
+wait 1183 3 0
+allow 1548 3 false
+wait 1654 3 0
+allow 1654 4 false
+allow 1916 3 false
+wait 1916 3 434000
+allow 2758 1 true
+rate 3714 1
+allow 3714 2 true
+allow 3716 1 true
+allow 3720 4 true
+wait 3720 1 0
+wait 3720 1 0
+rate 3722 1000
+allow 5222 4 true
+wait 6630 3 636000
+left 6630 0
+allow 7328 4 false
+allow 7328 2 false
+allow 8079 2 false
+wait 10651 4 615000
+new 250 10
+allow 0 1 true
+rate 684 250
+allow 1404 3 true
+allow 1504 2 true
+allow 1504 3 true
+rate 2172 5
+allow 2175 4 true
+rate 2179 40
+wait 2207 4 33120
+allow 2317 4 false
+left 2317 1
+allow 2337 4 false
+wait 2361 3 0
+wait 2405 4 115120
+left 2483 0
+allow 2501 4 false
+allow 2501 2 false
+left 2605 2
+allow 2641 1 true
+allow 2662 1 true
+allow 2810 1 true
+wait 2838 1 0
+allow 2972 1 true
+allow 2993 2 true
+allow 3083 1 true
+allow 3083 4 true
+allow 3209 3 true
+rate 3209 5
+allow 3218 2 true
+wait 3218 1 0
+wait 3226 1 0
+allow 3227 1 true
+wait 3230 1 0
+wait 3233 1 0
+allow 3237 3 false
+allow 3242 2 false
+allow 3242 4 false
+allow 3262 4 true
+wait 3276 3 0
+allow 3284 3 true
+new 40 3
+allow 0 4 false
+rate 0 250
+allow 0 1 true
+wait 121 2 0
+allow 366 1 true
+rate 366 1
+wait 366 2 1536
+allow 370 4 false
+allow 370 4 false
+rate 370 1
+left 370 2
+allow 370 2 true
+allow 370 4 false
+wait 370 3 2536
+cancel 370
+wait 370 1 536
+cancel 370
+allow 372 2 true
+left 372 0
+allow 373 1 true
+wait 377 4 -1
+left 377 3
+allow 378 1 true
+allow 380 4 false
+allow 380 2 true
+allow 380 4 false
+wait 380 1 0
+allow 382 1 true
+allow 382 4 false
+allow 382 2 false
+wait 384 2 0
+wait 384 3 2000
+wait 386 1 1000
+wait 386 3 4000
+cancel 386
+allow 388 4 false
+wait 388 3 2000
+allow 388 4 false
+wait 388 3 5000
+allow 390 4 false
+allow 390 3 false
+allow 390 1 false
+allow 390 2 false
+new 250 8
+wait 682 2 0
+rate 1040 40
+allow 1044 2 true
+allow 1138 2 true
+allow 1138 4 true
+wait 1138 1 0
+wait 1154 4 108720
+allow 1162 4 false
+wait 1203 2 139720
+wait 1203 2 219720
+cancel 1203
+allow 1289 4 false
+allow 1291 4 false
+wait 1333 2 89720
+cancel 1333
+wait 1475 2 0
+rate 1475 40
+wait 1515 2 0
+wait 1521 3 101720
+allow 1526 2 false
+allow 1594 4 false
+wait 1730 4 52720
+cancel 1730
+allow 1797 3 true
+wait 1877 4 25720
+cancel 1877
+wait 1956 3 0
+allow 1956 3 false
+allow 1956 1 true
+allow 1956 4 false
+left 2000 2
+allow 2050 4 false
+allow 2094 4 true
+wait 2144 1 0
+wait 2181 4 81720
+cancel 2181
+allow 2181 2 false
+wait 2181 4 81720
+cancel 2181
+wait 2197 3 25720
+allow 2197 2 false
+allow 2197 1 false
+allow 2268 2 false
+wait 2294 2 8720
+cancel 2294
+wait 2294 3 48720
+cancel 2294
+wait 2338 4 44720
+new 40 7
+rate 75 40
+allow 82 3 true
+wait 111 2 0
+allow 225 2 true
+allow 225 4 false
+allow 225 2 true
+wait 241 4 81000
+cancel 241
+left 300 3
+allow 384 3 true
+wait 384 4 58000
+cancel 384
+wait 432 2 0
+allow 432 1 true
+allow 432 4 false
+rate 534 40
+allow 606 2 true
+wait 619 1 0
+left 619 2
+allow 721 1 true
+allow 721 3 true
+allow 721 3 false
+allow 807 1 true
+wait 846 2 0
+allow 875 3 false
+allow 936 4 false
+allow 936 1 true
+allow 968 2 true
+rate 968 40
+allow 968 1 true
+wait 968 1 34000
+cancel 968
+left 968 0
+rate 975 5
+wait 978 3 10375
+cancel 978
+wait 983 3 5375
+cancel 983
+allow 1001 3 true
+wait 1021 4 0
+allow 1024 1 true
+allow 1033 4 false
+allow 1033 2 true
+wait 1051 1 0
+left 1063 6
+new 5 5
+wait 0 1 0
+allow 14 1 true
+allow 16 1 true
+rate 16 5
+wait 16 2 0
+wait 22 2 0
+allow 22 2 false
+allow 30 2 true
+wait 30 2 9000
+cancel 30
+allow 30 4 false
+rate 35 1
+rate 37 5
+allow 39 3 true
+allow 40 4 false
+allow 41 4 false
+allow 59 3 true
+left 59 1
+allow 71 4 true
+wait 77 1 0
+wait 81 1 0
+allow 87 4 false
+allow 87 2 false
+allow 87 1 true
+allow 89 4 false
+allow 89 3 false
+allow 89 4 false
+allow 89 1 false
+allow 89 1 false
+allow 103 2 true
+left 106 2
+allow 106 1 true
+rate 113 1000
+allow 725 2 true
+left 725 1
+allow 1593 1 true
+allow 1632 3 false
+wait 2959 3 754000
+allow 2959 2 false
+wait 2959 2 2754000
+cancel 2959
+allow 2959 1 false
+new 250 6
+allow 0 1 true
+wait 360 3 0
+allow 360 3 true
+allow 481 2 false
+wait 929 1 0
+allow 975 4 false
+allow 975 2 false
+left 1465 3
+allow 1553 1 true
+wait 1843 1 0
+left 2717 6
+wait 3373 2 0
+allow 3887 1 true
+wait 3887 3 0
+allow 4397 2 true
+rate 4397 40
+allow 4473 4 false
+rate 4473 250
+wait 5137 3 0
+allow 5356 2 true
+allow 5654 4 false
+wait 5772 2 0
+rate 5772 40
+rate 5772 5
+allow 5772 4 false
+allow 5772 1 true
+left 5772 0
+wait 5779 2 300
+allow 5779 2 false
+allow 5788 3 false
+allow 5792 4 false
+rate 5796 40
+allow 5796 4 false
+wait 5842 1 0
+wait 5887 1 0
+left 5953 5
+wait 6005 3 0
+allow 6127 1 true
+wait 6189 3 0
+allow 6225 4 false
+new 1 12
+wait 0 3 0
+allow 0 2 true
+left 0 7
+allow 0 1 true
+wait 2 2 0
+allow 4 4 true
+wait 4 1 0
+left 4 3
+allow 6 3 true
+allow 6 1 true
+rate 8 5
+left 9 3
+wait 17 1 0
+allow 20 2 true
+allow 40 3 true
+wait 49 2 0
+wait 54 1 0
+allow 58 3 true
+left 66 2
+wait 67 3 1000
+wait 75 3 8000
+cancel 75
+left 75 1
+allow 75 4 false
+allow 85 4 false
+allow 89 3 true
+rate 97 40
+wait 97 4 48000
+cancel 97
+wait 247 1 0
+allow 292 1 true
+allow 420 3 true
+allow 432 3 true
+allow 486 3 true
+wait 486 3 59000
+cancel 486
+allow 560 1 true
+allow 560 1 true
+wait 696 4 0
+wait 696 3 89000
+left 762 0
+wait 762 4 183000
+cancel 762
+left 762 0
+new 40 8
+rate 88 1000
+allow 154 4 true
+allow 1792 1 true
+wait 3503 2 0
+wait 4206 1 0
+wait 4206 1 0
+allow 4312 2 true
+left 4312 1
+rate 4312 5
+rate 4318 1
+wait 4318 1 0
+allow 4320 2 true
+allow 4320 2 false
+allow 4321 4 false
+left 4323 4
+wait 4325 2 0
+wait 4325 1 0
+allow 4325 1 true
+allow 4327 2 true
+rate 4329 1
+allow 4330 4 true
+wait 4334 1 0
+allow 4336 3 true
+allow 4336 1 true
+wait 4338 4 0
+allow 4342 4 true
+wait 4342 3 2642
+cancel 4342
+rate 4342 40
+allow 4342 2 false
+wait 4343 2 64680
+cancel 4343
+allow 4343 2 false
+wait 4406 3 41680
+allow 4538 2 true
+wait 4592 1 0
+left 4592 0
+allow 4592 3 false
+rate 4630 40
+wait 4630 3 57680
+cancel 4630
+left 4647 1
+allow 4707 4 false
+new 40 11
+allow 0 2 true
+wait 32 1 0
+allow 32 4 true
+allow 54 4 true
+left 54 1
+allow 54 4 false
+allow 172 4 true
+allow 210 1 true
+wait 210 3 110000
+left 230 0
+allow 336 1 false
+wait 336 4 144000
+cancel 336
+left 336 0
+wait 384 4 96000
+cancel 384
+allow 420 1 true
+rate 420 1
+rate 420 1000
+allow 2628 3 true
+wait 4378 2 0
+rate 5474 250
+wait 5474 1 0
+allow 5970 1 true
+wait 6874 3 0
+allow 7254 3 true
+left 7950 3
+allow 7974 1 true
+wait 7974 3 111500
+cancel 7974
+allow 7974 2 true
+allow 8396 3 false
+allow 8784 4 false
+rate 9163 5
+left 9168 6
+wait 9168 2 0
+allow 9176 2 true
+wait 9179 1 0
+wait 9181 2 0
+allow 9181 2 false
+allow 9183 1 true
+left 9183 1
+wait 9186 4 10450
+new 5 9
+left 16 9
+rate 21 40
+wait 73 1 0
+allow 73 4 true
+allow 73 4 true
+left 73 0
+wait 114 3 79000
+rate 196 250
+allow 196 1 false
+allow 196 2 false
+allow 196 1 false
+wait 196 3 731250
+cancel 196
+wait 448 1 0
+wait 1216 2 0
+allow 2038 3 true
+allow 2532 2 true
+wait 3200 4 0
+allow 3200 3 false
+left 3276 0
+allow 3276 1 false
+allow 3276 2 false
+allow 3820 4 false
+left 3820 2
+allow 4620 1 true
+rate 4671 40
+wait 4671 4 0
+allow 4701 3 false
+allow 4847 3 true
+left 4847 2
+wait 4916 2 0
+allow 4920 3 false
+allow 4953 3 true
+allow 4953 2 false
+allow 5077 1 true
+rate 5077 40
+left 5077 2
+wait 5123 1 0
+allow 5123 3 false
+allow 5217 4 true
+rate 5217 1000
+new 250 11
+allow 325 4 true
+allow 723 3 true
+wait 1639 3 0
+allow 1639 4 true
+allow 1639 4 false
+allow 1639 4 false
+allow 2039 3 true
+rate 2663 1
+allow 2664 3 true
+allow 2664 4 false
+wait 2664 4 2648
+cancel 2664
+allow 2664 3 false
+allow 2664 4 false
+wait 2666 2 0
+left 2666 1
+wait 2666 3 1648
+wait 2666 2 3648
+wait 2667 1 3648
+cancel 2667
+left 2667 0
+allow 2669 3 false
+allow 2673 2 true
+allow 2673 4 false
+left 2673 1
+allow 2675 4 false
+allow 2679 2 true
+allow 2679 4 true
+wait 2679 4 2648
+left 2683 1
+allow 2683 3 false
+wait 2685 1 0
+wait 2687 4 0
+allow 2688 1 true
+wait 2688 3 2648
+allow 2688 2 false
+allow 2689 4 false
+left 2693 2
+allow 2693 1 true
+left 2693 1
+allow 2693 3 false
+allow 2695 2 true
+new 250 8
+left 39 8
+allow 303 4 true
+allow 957 1 true
+allow 957 3 true
+wait 1443 2 0
+allow 2293 3 true
+allow 3005 1 true
+wait 3101 2 0
+wait 3469 4 0
+allow 3946 3 false
+allow 3946 3 false
+allow 4161 4 false
+allow 4161 1 true
+wait 4161 2 0
+allow 4161 1 false
+left 4419 1
+left 5281 4
+wait 5421 2 0
+allow 5649 1 true
+allow 6131 3 true
+rate 6131 1000
+allow 6589 2 true
+wait 6589 2 1230000
+wait 7459 4 4360000
+cancel 7459
+allow 9277 2 false
+left 9277 1
+allow 12229 2 true
+left 13797 3
+rate 13797 40
+wait 13815 2 0
+rate 13834 40
+allow 13922 1 true
+allow 13959 2 true
+wait 14107 2 0
+wait 14107 3 0
+left 14137 2
+allow 14231 4 true
+wait 14299 4 58880
+allow 14299 4 false
+wait 14333 3 144880
+cancel 14333
+new 40 3
+allow 0 1 true
+allow 30 2 true
+allow 176 2 true
+left 241 2
+rate 293 1000
+allow 2086 2 true
+wait 3678 1 0
+allow 5032 3 false
+left 8610 3
+wait 8610 1 0
+wait 8610 1 0
+left 8610 1
+allow 8610 3 false
+allow 9979 1 true
+wait 13697 2 0
+left 13697 1
+allow 14591 3 false
+left 14756 2
+allow 15986 4 false
+allow 15986 4 false
+wait 15986 1 0
+wait 19458 2 0
+allow 19458 4 false
+allow 21616 4 false
+wait 21616 2 0
+allow 21661 3 false
+allow 23815 4 false
+wait 23815 1 0
+allow 26051 4 false
+allow 26051 4 false
+allow 27253 2 true
+allow 30897 4 false
+wait 30897 1 0
+allow 32830 4 false
+wait 36254 1 0
+wait 36254 1 0
+wait 36254 4 -1
+allow 36254 3 false
+allow 37893 3 false
+allow 37893 1 true
+new 1000 8
+rate 0 1000
+wait 2492 4 0
+left 2492 4
+allow 2701 3 true
+wait 3274 4 2218000
+cancel 3274
+allow 3274 3 false
+allow 5182 4 false
+allow 5182 2 true
+wait 5182 2 310000
+cancel 5182
+allow 5182 2 false
+allow 5308 4 false
+allow 6814 3 true
+wait 7055 1 437000
+cancel 7055
+allow 7574 1 true
+allow 7574 4 false
+allow 7574 1 false
+wait 8884 1 0
+wait 8884 2 1608000
+left 9900 0
+allow 10014 4 false
+allow 10014 3 false
+wait 10118 2 2374000
+cancel 10118
+wait 10118 1 1374000
+cancel 10118
+allow 11684 1 true
+allow 11684 1 false
+rate 11684 1
+allow 11685 3 false
+rate 11687 250
+left 11687 3
+allow 11764 2 true
+allow 11764 4 false
+allow 11914 2 true
+wait 12220 1 0
+allow 13202 2 true
+wait 13638 4 1000
+cancel 13638
+allow 13638 2 true
+wait 13935 1 0
+allow 13935 1 true
+allow 13935 4 false
+wait 14519 4 120000
+cancel 14519
+new 250 10
+allow 664 2 true
+allow 693 4 true
+rate 830 5
+allow 830 4 true
+rate 830 1000
+allow 2248 2 true
+allow 2754 3 false
+rate 3344 40
+allow 3387 1 true
+allow 3411 1 true
+left 3449 1
+allow 3573 3 true
+wait 3573 4 83880
+cancel 3573
+rate 3642 1
+wait 3646 2 0
+allow 3646 3 true
+wait 3650 2 0
+left 3650 4
+allow 3652 2 true
+wait 3652 2 0
+wait 3654 1 0
+wait 3654 4 372
+cancel 3654
+left 3656 5
+allow 3657 3 true
+wait 3657 4 372
+allow 3659 2 false
+allow 3661 1 true
+wait 3661 1 0
+rate 3661 1
+wait 3661 2 372
+wait 3661 1 1372
+cancel 3661
+allow 3661 2 false
+allow 3662 2 false
+rate 3666 1
+allow 3668 2 true
+wait 3668 4 0
+wait 3668 1 372
+wait 3668 2 2372
+cancel 3668
+allow 3668 1 false
+wait 3668 2 2372
+cancel 3668
+new 40 3
+allow 154 3 true
+allow 154 4 false
+wait 300 3 0
+wait 458 2 0
+allow 523 4 false
+allow 523 1 true
+allow 595 1 true
+allow 595 4 false
+wait 715 1 0
+wait 875 4 -1
+wait 1025 4 -1
+wait 1025 3 0
+allow 1125 2 true
+allow 1137 1 false
+left 1183 1
+allow 1189 3 false
+allow 1189 3 false
+wait 1227 3 0
+allow 1227 3 false
+left 1315 2
+allow 1365 3 true
+rate 1365 250
+rate 1486 5
+left 1490 1
+left 1490 1
+allow 1498 4 false
+left 1518 3
+allow 1524 4 false
+allow 1524 1 true
+allow 1534 1 true
+allow 1544 2 true
+rate 1544 1000
+allow 1698 4 false
+allow 1698 2 false
+allow 3830 1 true
+wait 4277 2 0
+allow 6131 3 false
+rate 6131 1000
+allow 7830 1 true
+wait 10732 2 0
+new 40 11
+left 0 11
+rate 31 250
+allow 31 3 true
+allow 394 4 true
+allow 563 1 true
+left 599 5
+wait 1037 2 0
+wait 1280 4 0
+wait 1280 3 251000
+cancel 1280
+allow 1628 2 true
+wait 1636 1 0
+wait 2210 4 321000
+cancel 2210
+wait 2210 4 321000
+cancel 2210
+wait 2210 1 0
+wait 2226 1 0
+left 2226 0
+allow 2612 2 true
+wait 3524 4 7000
+rate 4496 1
+wait 4496 2 0
+left 4496 1
+allow 4496 1 true
+allow 4498 3 false
+allow 4498 3 false
+wait 4498 4 1140
+allow 4498 3 false
+left 4498 0
+wait 4498 1 2140
+cancel 4498
+allow 4499 1 false
+allow 4500 4 false
+rate 4500 250
+allow 4500 4 false
+allow 4760 4 false
+wait 4760 1 0
+allow 5096 1 true
+left 5096 1
+wait 5125 2 160000
+wait 5571 4 714000
+wait 6027 1 508000
+allow 6027 3 false
+new 250 4
+wait 974 1 0
+wait 1388 2 0
+allow 1388 4 false
+rate 1388 40
+rate 1455 1
+allow 1459 2 true
+wait 1460 4 1000
+allow 1460 3 false
+left 1462 1
+left 1466 4
+wait 1466 2 0
+wait 1468 1 0
+allow 1470 2 true
+wait 1470 3 1000
+wait 1474 4 1000
+wait 1476 3 2000
+wait 1476 1 3000
+cancel 1476
+wait 1476 2 4000
+wait 1478 3 5000
+left 1478 0
+wait 1482 2 3000
+allow 1486 3 false
+allow 1486 4 false
+allow 1486 2 false
+rate 1486 40
+allow 1624 2 true
+rate 1710 40
+wait 1735 3 0
+allow 1735 2 false
+allow 1735 2 false
+allow 1839 4 false
+wait 1839 4 16000
+cancel 1839
+allow 1839 2 true
+allow 1903 1 true
+allow 1903 1 true
+allow 1979 2 true
+allow 1979 3 false
+wait 1979 1 0
+wait 2051 2 4000
+cancel 2051
+wait 2051 2 4000
+cancel 2051
+new 40 5
+wait 0 4 0
+allow 118 2 true
+left 120 2
+rate 120 5
+wait 123 4 7000
+allow 128 4 false
+allow 146 1 true
+wait 149 3 1000
+cancel 149
+allow 159 1 true
+wait 167 2 0
+allow 171 2 true
+rate 177 1000
+wait 3643 3 0
+allow 7247 2 true
+wait 7485 1 0
+wait 9077 2 0
+rate 13005 250
+allow 13429 2 true
+wait 13450 4 229000
+cancel 13450
+allow 14270 3 true
+wait 14270 2 0
+wait 14637 1 0
+left 15129 2
+allow 15867 3 true
+allow 15879 2 true
+rate 16797 250
+allow 16797 2 true
+allow 16881 1 true
+allow 16881 4 false
+allow 17339 4 false
+allow 17462 4 false
+rate 17936 5
+rate 17938 1000
+allow 20546 1 true
+allow 20546 3 true
+wait 20939 3 1607000
+cancel 20939
+allow 21787 4 false
+allow 22495 2 true
+allow 23071 2 false
+wait 23071 3 1475000
+new 1000 8
+wait 2074 1 0
+left 2074 7
+left 2382 7
+allow 3641 3 true
+rate 7623 250
+rate 7863 1000
+wait 8127 2 0
+allow 9889 4 true
+wait 13327 2 0
+wait 13956 4 0
+wait 17596 4 0
+rate 17596 250
+wait 17596 4 632750
+wait 17596 3 1382750
+allow 17978 4 false
+wait 18227 3 1501750
+left 18733 0
+allow 19099 4 false
+allow 19811 2 false
+wait 19920 1 58750
+allow 19920 1 false
+left 20295 1
+allow 20295 1 true
+allow 20295 1 false
+wait 20319 3 659750
+cancel 20319
+wait 20319 4 909750
+cancel 20319
+wait 20319 4 909750
+cancel 20319
+wait 20387 3 591750
+wait 20687 4 1291750
+cancel 20687
+allow 20687 4 false
+rate 21477 40
+rate 21479 250
+rate 22141 250
+left 22615 6
+wait 23071 3 0
+left 23173 5
+wait 23173 2 0
+allow 24021 1 true
+allow 24021 3 true
+allow 24021 3 false
+new 250 8
+rate 0 1
+left 0 8
+allow 0 1 true
+allow 4 4 true
+allow 4 3 true
+allow 4 3 false
+wait 4 3 2000
+cancel 4
+wait 4 2 1000
+wait 4 3 4000
+wait 5 4 7000
+cancel 5
+left 6 0
+wait 6 4 6000
+cancel 6
+allow 6 1 false
+allow 8 1 false
+wait 8 1 1000
+left 12 3
+rate 12 1000
+wait 14 1 0
+rate 14 250
+left 14 2
+allow 768 2 true
+wait 965 4 48500
+allow 965 4 false
+wait 1717 3 46500
+cancel 1717
+wait 1888 1 0
+allow 1929 3 false
+left 1929 2
+allow 1929 4 false
+allow 2248 3 true
+wait 2248 2 265500
+left 2430 0
+allow 2462 2 false
+left 2462 0
+wait 2462 1 301500
+cancel 2462
+wait 3440 3 0
+allow 3605 4 false
+left 3832 2
+allow 4510 1 true
+rate 4694 1
+allow 4695 4 true
+new 1 5
+rate 0 1
+allow 0 4 true
+allow 0 3 false
+wait 0 2 1000
+allow 2 4 false
+allow 2 2 false
+wait 2 3 2000
+cancel 2
+rate 2 250
+left 265 2
+allow 479 4 false
+wait 479 1 0
+rate 479 1
+wait 479 3 1092
+cancel 479
+allow 479 2 false
+allow 480 3 false
+wait 480 4 1092
+allow 482 2 false
+rate 482 1000
+allow 1336 4 false
+allow 1336 1 true
+allow 2344 2 false
+left 2344 1
+allow 2344 1 true
+allow 5868 1 true
+wait 7847 4 0
+rate 9333 5
+allow 9340 3 true
+left 9354 3
+rate 9368 250
+wait 9382 1 0
+wait 9382 4 0
+allow 9382 4 false
+wait 9549 1 83000
+allow 9817 4 false
+left 9817 0
+allow 9817 3 false
+allow 9817 2 false
+rate 9817 1
+allow 9817 4 false
+wait 9818 2 260
+new 250 11
+allow 610 2 true
+allow 1038 1 true
+allow 1088 2 true
+left 1088 7
+allow 1088 1 true
+allow 1780 2 true
+allow 1780 4 true
+rate 1934 40
+rate 1934 1000
+wait 2108 1 0
+wait 2388 3 0
+allow 3105 1 true
+allow 3681 2 false
+rate 7515 1000
+rate 9317 1000
+allow 9849 2 true
+allow 13835 3 true
+wait 14406 3 0
+wait 15408 2 0
+allow 15408 2 true
+allow 15408 3 false
+allow 16078 3 false
+wait 16858 3 780000
+left 16858 0
+allow 18764 3 false
+allow 21784 4 true
+wait 22636 4 3002000
+allow 25304 1 false
+allow 26967 3 false
+allow 30449 1 true
+allow 33571 4 true
+allow 34104 1 true
+wait 34104 2 0
+rate 34104 250
+wait 34104 3 633500
+left 34104 0
+left 34236 0
+wait 34421 2 816500
+left 35013 0
+wait 35013 3 974500
+new 1 2
+wait 1 3 -1
+left 1 2
+rate 1 40
+allow 62 4 false
+left 62 2
+wait 92 4 -1
+rate 244 1000
+wait 293 4 -1
+allow 293 4 false
+allow 2221 1 true
+allow 2310 2 false
+allow 5396 4 false
+wait 5396 4 -1
+allow 5396 2 true
+wait 5396 4 -1
+allow 5396 2 false
+wait 6672 3 -1
+allow 6672 4 false
+allow 6940 2 false
+wait 7451 4 -1
+allow 8258 1 true
+left 8258 1
+left 11838 2
+wait 11838 3 -1
+wait 11838 1 0
+allow 13737 2 true
+wait 13737 1 1000000
+cancel 13737
+wait 15456 4 -1
+wait 15456 3 -1
+left 15456 1
+allow 15456 4 false
+allow 15456 4 false
+wait 16159 3 -1
+allow 18955 1 true
+allow 18955 3 false
+allow 18955 1 true
+allow 21035 1 true
+wait 24801 2 0
+wait 26975 4 -1
+allow 27497 1 true
+new 40 1
+allow 43 2 false
+allow 43 2 false
+left 43 1
+wait 185 2 -1
+wait 259 1 0
+wait 325 1 0
+left 337 0
+allow 341 3 false
+rate 407 40
+rate 437 1
+wait 437 1 0
+wait 437 2 -1
+allow 438 4 false
+allow 438 3 false
+allow 438 3 false
+wait 438 3 -1
+wait 438 2 -1
+wait 438 4 -1
+allow 438 3 false
+allow 439 2 false
+allow 439 4 false
+allow 441 3 false
+allow 443 4 false
+rate 443 250
+left 821 1
+allow 1009 3 false
+allow 1009 2 false
+wait 1009 4 -1
+left 1009 1
+left 1355 1
+allow 1355 3 false
+wait 1621 1 0
+wait 1621 4 -1
+allow 2039 2 false
+allow 2102 1 true
+allow 2102 2 false
+allow 2102 3 false
+left 2328 0
+wait 2328 2 -1
+allow 2934 2 false
+new 5 12
+wait 16 1 0
+allow 34 1 true
+rate 48 250
+rate 545 250
+allow 1023 3 true
+wait 1151 2 0
+allow 1671 1 true
+wait 2141 1 0
+rate 2523 1
+allow 2523 2 true
+allow 2527 1 true
+rate 2528 1000
+allow 2963 2 true
+wait 4553 3 0
+allow 4874 1 true
+rate 6567 5
+allow 6567 2 true
+wait 6567 4 0
+wait 6567 3 0
+wait 6583 3 0
+wait 6590 3 3980
+cancel 6590
+allow 6591 3 false
+left 6601 4
+wait 6605 1 0
+allow 6607 3 true
+wait 6607 1 0
+allow 6609 3 false
+allow 6618 2 true
+allow 6619 3 false
+allow 6619 1 true
+wait 6623 2 5980
+cancel 6623
+allow 6625 1 true
+wait 6631 3 7980
+left 6631 0
+allow 6635 3 false
+wait 6642 4 16980
+wait 6642 1 21980
+cancel 6642
+allow 6642 1 false
+wait 6662 4 16980
+wait 6669 4 29980
+cancel 6669
+new 250 3
+wait 958 2 0
+wait 1146 1 0
+allow 1346 4 false
+wait 1636 2 0
+wait 2408 4 -1
+wait 2648 1 0
+wait 2714 3 184000
+cancel 2714
+allow 2838 1 true
+wait 2838 2 60000
+wait 2879 4 -1
+left 2879 0
+allow 3111 3 false
+allow 3111 3 false
+left 3111 0
+wait 3963 2 0
+allow 3999 3 false
+allow 3999 2 false
+allow 4162 1 true
+left 4338 1
+left 4338 1
+wait 4338 4 -1
+wait 4338 3 375000
+cancel 4338
+allow 4576 4 false
+rate 4576 40
+allow 4579 2 true
+allow 4579 4 false
+allow 4581 4 false
+wait 4581 4 -1
+wait 4581 2 56920
+rate 4658 1
+wait 4658 3 2498
+cancel 4658
+allow 4658 1 false
+wait 4658 1 498
+wait 4658 4 -1
+allow 4658 3 false
+wait 4658 1 1498
+wait 4658 4 -1
+allow 4658 3 false
+rate 4660 5
+allow 4660 4 false
+new 250 4
+allow 375 2 true
+allow 375 2 true
+allow 855 1 true
+rate 859 40
+allow 995 2 true
+allow 1025 2 true
+allow 1080 3 false
+wait 1080 3 35000
+cancel 1080
+wait 1080 1 0
+allow 1149 1 true
+wait 1206 4 29000
+cancel 1206
+wait 1208 2 0
+wait 1252 4 63000
+cancel 1252
+wait 1300 2 0
+left 1333 2
+rate 1333 5
+allow 1333 1 true
+wait 1333 2 2750
+cancel 1333
+allow 1333 4 false
+rate 1333 1000
+wait 2298 3 585000
+cancel 2298
+wait 2298 4 1585000
+rate 5506 1000
+wait 8556 3 0
+allow 8777 1 true
+wait 8777 4 3779000
+allow 9895 1 false
+wait 11009 3 4547000
+cancel 11009
+allow 11009 1 false
+left 11009 0
+left 11575 0
+allow 11575 2 false
+allow 11575 3 false
+wait 13167 1 389000
+allow 13167 2 false
+allow 13745 1 false
+allow 13745 1 false
+allow 13745 1 false
+allow 14970 4 false
+left 16038 2
+new 40 3
+wait 42 2 0
+left 200 3
+wait 200 1 0
+wait 324 1 0
+rate 412 1
+allow 414 4 false
+wait 414 2 0
+wait 418 3 0
+wait 418 3 3000
+left 418 0
+allow 419 4 false
+allow 421 2 false
+allow 421 2 false
+left 421 0
+allow 423 4 false
+allow 425 4 false
+allow 425 1 true
+allow 426 1 true
+allow 427 4 false
+allow 429 1 true
+allow 429 1 true
+wait 430 1 0
+allow 430 1 true
+wait 430 1 1000
+cancel 430
+allow 434 1 true
+allow 434 4 false
+allow 434 2 true
+rate 434 250
+rate 434 250
+wait 716 1 0
+left 1002 1
+allow 1327 4 false
+wait 1327 1 0
+left 1649 2
+allow 2031 4 false
+wait 2693 1 0
+wait 2693 1 0
+allow 2693 1 true
+allow 2693 4 false
+allow 2693 1 false
+new 40 3
+allow 0 3 true
+allow 31 4 false
+wait 87 3 33000
+rate 160 250
+rate 668 1
+wait 670 1 0
+left 670 2
+left 670 2
+allow 670 3 false
+allow 671 3 true
+allow 673 1 true
+rate 675 40
+rate 691 1
+allow 691 2 true
+wait 691 4 -1
+allow 695 1 true
+wait 697 4 -1
+wait 701 2 0
+left 703 3
+rate 707 40
+allow 785 1 true
+wait 785 3 40000
+cancel 785
+wait 839 1 0
+allow 883 4 false
+allow 969 4 false
+allow 969 3 true
+wait 1042 2 7000
+left 1074 0
+rate 1074 40
+allow 1074 1 false
+wait 1074 4 -1
+wait 1120 4 -1
+left 1136 2
+allow 1136 3 false
+allow 1179 4 false
+wait 1263 3 0
+wait 1298 4 -1
+rate 1318 40
+allow 1360 3 false
+rate 1430 1000
+new 40 3
+allow 0 3 true
+allow 47 2 false
+wait 47 3 73000
+wait 47 2 153000
+cancel 47
+left 47 0
+wait 149 1 11000
+wait 149 1 51000
+cancel 149
+allow 159 1 false
+allow 162 2 false
+rate 162 40
+allow 162 2 false
+allow 222 4 false
+wait 284 4 -1
+left 284 3
+wait 388 3 0
+allow 532 1 true
+allow 660 2 true
+wait 714 3 26000
+cancel 714
+left 772 3
+allow 860 3 true
+allow 902 1 true
+allow 975 2 false
+allow 975 3 false
+allow 995 4 false
+rate 1147 1000
+allow 4635 1 true
+wait 4635 2 0
+rate 4635 40
+allow 4655 2 false
+wait 4703 1 0
+wait 4703 2 52000
+left 4809 1
+left 4836 2
+left 4836 2
+allow 4836 3 false
+left 4853 2
+left 4951 3
+allow 4951 1 true
+allow 5045 1 true
+allow 5045 2 true
+new 1 11
+allow 0 4 true
+wait 1 3 0
+allow 1 2 true
+allow 1 2 true
+allow 1 3 false
+wait 3 1 0
+wait 3 4 2000
+cancel 3
+wait 4 3 0
+allow 5 3 false
+wait 7 4 1000
+cancel 7
+allow 7 4 false
+wait 7 4 1000
+cancel 7
+wait 9 2 0
+wait 9 3 0
+allow 11 2 true
+left 12 1
+left 16 5
+wait 16 4 0
+rate 16 1
+wait 18 4 1000
+wait 18 2 3000
+cancel 18
+allow 22 2 true
+wait 22 1 0
+wait 22 3 3000
+allow 24 2 false
+wait 24 1 2000
+allow 25 1 false
+allow 25 3 false
+wait 27 2 1000
+allow 27 3 false
+wait 29 3 2000
+allow 31 2 false
+wait 33 1 0
+allow 33 2 false
+wait 33 4 3000
+cancel 33
+wait 37 3 0
+wait 37 4 2000
+wait 37 1 3000
+wait 39 2 3000
+wait 39 4 7000
+new 40 11
+rate 25 1000
+left 25 11
+left 1464 11
+wait 3025 2 0
+allow 3025 1 true
+rate 4689 5
+allow 4696 4 true
+wait 4696 4 0
+allow 4714 1 true
+allow 4714 4 true
+allow 4716 3 false
+wait 4725 1 0
+wait 4725 4 6000
+cancel 4725
+allow 4728 1 true
+wait 4728 1 0
+allow 4732 3 false
+allow 4742 3 true
+allow 4743 3 false
+rate 4743 1000
+wait 5598 3 745000
+wait 7114 2 1229000
+cancel 7114
+allow 7114 2 false
+allow 7114 2 false
+allow 8094 1 true
+allow 8558 2 false
+wait 8671 3 1672000
+cancel 8671
+wait 8710 1 0
+allow 8710 3 false
+left 9982 1
+allow 10690 1 true
+wait 11532 3 811000
+allow 13058 3 false
+allow 13554 4 false
+wait 14886 4 1457000
+cancel 14886
+allow 17174 4 true
+wait 17174 2 1169000
+cancel 17174
+wait 20108 1 0
+allow 21601 4 true
+wait 23370 3 973000
+wait 26706 2 0
+new 250 12
+wait 396 1 0
+wait 396 3 0
+wait 1314 2 0
+allow 1594 2 true
+wait 1594 4 0
+wait 1815 1 0
+wait 1815 4 0
+wait 1815 3 581000
+wait 1815 3 1331000
+cancel 1815
+allow 1815 2 false
+wait 1815 1 831000
+cancel 1815
+wait 2188 3 958000
+allow 2602 4 false
+allow 2602 1 false
+wait 2602 1 794000
+cancel 2602
+allow 2904 2 false
+wait 3584 1 0
+wait 3976 4 420000
+allow 4866 4 false
+wait 5152 1 0
+left 5320 2
+allow 5320 1 true
+left 5448 2
+allow 6136 3 true
+allow 6136 2 false
+wait 6274 1 0
+wait 6274 4 622000
+cancel 6274
+left 6616 2
+allow 6616 4 false
+wait 6616 2 0
+allow 7014 4 false
+rate 7308 1
+allow 7308 1 true
+wait 7308 4 1352
+wait 7310 2 1352
+left 7314 2
+left 7315 3
+allow 7315 2 true
+allow 7317 2 true
+allow 7321 4 true
+new 250 3
+rate 618 5
+wait 618 4 -1
+wait 620 2 0
+rate 640 5
+left 646 3
+allow 666 1 true
+wait 676 1 0
+left 681 3
+wait 688 4 -1
+allow 708 4 false
+wait 724 1 0
+allow 730 3 true
+allow 730 2 false
+allow 737 1 true
+wait 741 4 -1
+left 741 1
+allow 757 2 true
+wait 757 4 -1
+left 763 2
+allow 764 3 false
+rate 764 5
+wait 768 4 -1
+rate 768 5
+wait 778 4 -1
+wait 780 1 0
+wait 780 4 -1
+allow 780 4 false
+allow 784 3 false
+wait 784 4 -1
+wait 784 1 0
+wait 790 3 0
+left 790 0
+wait 790 2 10000
+cancel 790
+allow 790 2 false
+allow 798 4 false
+allow 798 1 true
+allow 798 3 false
+wait 804 1 0
+allow 811 4 false
+wait 811 3 4000
+cancel 811
+new 40 8
+wait 0 3 0
+wait 0 4 0
+rate 0 40
+allow 0 3 false
+rate 16 40
+allow 52 3 false
+wait 158 1 0
+allow 158 2 true
+rate 187 1000
+allow 2395 2 true
+allow 2395 4 false
+allow 2395 1 true
+allow 2451 2 false
+allow 2679 2 true
+allow 2679 2 false
+allow 4825 2 true
+wait 6169 1 0
+allow 8033 4 false
+wait 9213 1 0
+rate 9302 1000
+allow 10848 3 true
+rate 10848 5
+allow 10850 3 false
+wait 10850 3 6320
+allow 10870 4 false
+wait 10890 1 0
+rate 10892 40
+wait 10956 3 0
+wait 10966 3 0
+rate 11045 40
+allow 11045 2 true
+allow 11099 3 true
+allow 11099 2 false
+allow 11099 2 false
+wait 11099 3 107560
+cancel 11099
+wait 11203 4 43560
+cancel 11203
+left 11203 2
+allow 11249 1 true
+wait 11300 4 0
+allow 11300 3 false
+new 250 4
+allow 400 1 true
+allow 650 3 true
+allow 753 2 false
+wait 753 2 147000
+wait 1200 1 0
+wait 1200 1 200000
+cancel 1200
+allow 1348 1 false
+allow 1752 3 false
+allow 2191 4 true
+rate 2668 40
+wait 2668 4 83680
+allow 2668 3 false
+wait 2732 4 179680
+wait 2800 1 151680
+cancel 2800
+left 2815 0
+left 2815 0
+allow 2815 3 false
+wait 2915 3 116680
+cancel 2915
+rate 3059 1000
+allow 3119 2 true
+allow 3119 3 false
+allow 4294 1 true
+left 5698 3
+allow 5857 3 true
+allow 6337 1 false
+wait 6337 3 2039000
+wait 6484 3 4892000
+cancel 6484
+wait 8235 1 1141000
+cancel 8235
+left 9720 1
+rate 9826 1
+wait 9828 3 0
+allow 9830 4 false
+allow 9830 4 false
+rate 9830 5
+wait 9838 4 0
+allow 9838 2 false
+allow 9838 1 false
+allow 9838 1 false
+left 9843 1
+allow 9847 4 false
+new 5 10
+allow 0 2 true
+allow 4 3 true
+rate 20 40
+wait 20 1 0
+wait 104 2 0
+rate 108 5
+rate 117 5
+wait 129 4 0
+allow 132 4 true
+wait 136 3 0
+allow 136 1 false
+allow 138 2 false
+left 148 2
+wait 154 2 0
+wait 160 4 4000
+cancel 160
+allow 176 4 true
+allow 196 4 true
+allow 196 4 false
+wait 196 2 0
+rate 200 5
+wait 200 4 14000
+cancel 200
+wait 209 3 0
+wait 213 4 16000
+left 213 0
+wait 217 1 17000
+allow 217 4 false
+allow 229 1 false
+wait 243 4 11000
+allow 253 1 false
+allow 259 4 false
+allow 260 4 false
+wait 266 1 0
+wait 276 1 0
+rate 280 1
+wait 284 4 0
+allow 284 4 false
+allow 284 4 false
+allow 284 4 false
+allow 286 2 true
+wait 288 1 0
+new 5 5
+allow 14 3 true
+allow 17 3 false
+rate 17 1
+left 17 2
+wait 19 1 0
+allow 19 1 true
+allow 19 4 false
+allow 19 1 true
+allow 21 2 true
+allow 21 4 false
+wait 21 4 2400
+allow 21 1 false
+left 21 0
+allow 23 4 false
+allow 25 4 false
+allow 27 3 true
+wait 27 1 400
+cancel 27
+allow 27 4 false
+left 27 0
+wait 27 2 1400
+wait 31 4 1400
+cancel 31
+wait 31 1 0
+rate 31 5
+wait 37 1 0
+allow 37 3 false
+wait 37 4 11000
+cancel 37
+allow 37 4 false
+rate 37 250
+wait 76 3 261000
+cancel 76
+allow 280 2 true
+allow 280 3 false
+allow 496 1 true
+wait 496 4 841000
+cancel 496
+wait 496 1 91000
+cancel 496
+left 496 0
+allow 496 1 false
+rate 1464 1
+allow 1464 1 true
+allow 1468 4 true
+wait 1470 2 0
+new 1 3
+wait 0 3 0
+allow 0 2 false
+left 0 0
+allow 2 2 true
+wait 2 2 2000
+left 6 2
+wait 6 2 0
+left 8 2
+allow 8 3 false
+wait 9 3 0
+allow 10 1 true
+rate 10 5
+wait 12 3 13000
+wait 20 4 -1
+wait 25 4 -1
+wait 35 4 -1
+allow 45 3 true
+allow 45 3 false
+wait 45 3 15000
+left 47 0
+wait 51 3 24000
+wait 57 1 23000
+cancel 57
+allow 61 3 false
+allow 77 3 false
+wait 77 2 8000
+wait 77 3 23000
+cancel 77
+allow 77 3 false
+left 77 0
+allow 84 1 false
+allow 93 4 false
+allow 93 3 false
+wait 96 4 -1
+rate 96 5
+allow 106 4 false
+allow 106 2 true
+allow 106 1 true
+allow 112 2 false
+allow 116 2 true
+wait 130 1 0
+allow 130 4 false
+new 1 2
+wait 0 2 0
+allow 0 2 false
+wait 0 3 -1
+wait 0 4 -1
+wait 0 2 2000
+allow 0 3 false
+left 4 2
+rate 4 1000
+wait 1852 4 -1
+left 2298 2
+allow 2298 3 false
+left 3318 2
+wait 4227 4 -1
+allow 6018 4 false
+allow 6018 2 true
+wait 6052 1 966000
+left 6052 0
+allow 6052 2 false
+left 6326 0
+allow 7328 4 false
+allow 10730 1 true
+allow 12162 3 false
+allow 15040 2 true
+wait 15489 2 1551000
+wait 17337 1 703000
+allow 17337 4 false
+allow 17337 4 false
+left 17337 0
+left 17337 0
+allow 18987 1 false
+allow 20338 1 true
+rate 21614 5
+left 21614 2
+wait 21614 1 0
+allow 21624 1 true
+allow 21626 2 false
+wait 21631 1 0
+left 21631 1
+rate 21643 250
+allow 22043 2 true
+new 1 4
+wait 2 4 0
+allow 2 2 false
+allow 2 4 false
+wait 2 2 2000
+wait 4 2 2000
+cancel 4
+wait 5 3 2000
+cancel 5
+wait 5 3 2000
+wait 5 3 5000
+cancel 5
+wait 7 4 4000
+allow 7 4 false
+allow 7 3 false
+allow 7 4 false
+allow 8 2 false
+allow 8 4 false
+allow 8 4 false
+allow 8 2 false
+wait 9 2 4000
+cancel 9
+left 10 0
+left 10 0
+wait 12 4 3000
+cancel 12
+allow 16 4 true
+wait 16 4 4000
+wait 20 1 1000
+cancel 20
+allow 24 3 true
+wait 24 3 2000
+cancel 24
+wait 25 1 0
+wait 25 2 1000
+cancel 25
+allow 26 1 true
+left 28 3
+allow 29 2 true
+rate 31 40
+wait 31 2 0
+left 147 4
+wait 183 1 0
+allow 223 1 true
+wait 223 1 0
+allow 223 4 false
+wait 239 1 0
+wait 343 1 0
+allow 364 4 false
+new 40 6
+allow 0 3 true
+left 67 4
+allow 79 3 true
+wait 79 4 81000
+wait 130 3 150000
+allow 200 1 false
+wait 208 2 152000
+cancel 208
+wait 300 4 140000
+allow 336 3 false
+allow 336 1 false
+allow 376 2 false
+wait 420 2 100000
+allow 420 1 false
+allow 492 4 false
+allow 560 3 false
+allow 560 2 false
+wait 582 1 0
+wait 634 4 86000
+cancel 634
+rate 772 1
+rate 776 40
+wait 776 4 0
+allow 847 4 false
+left 931 5
+allow 990 1 true
+wait 1065 1 0
+allow 1159 4 true
+wait 1162 1 0
+allow 1200 2 true
+left 1246 1
+wait 1320 2 0
+rate 1468 40
+left 1608 6
+wait 1678 4 0
+allow 1768 4 true
+allow 1835 4 false
+rate 1879 250
+wait 1984 4 138750
+cancel 1984
+allow 2373 1 true
+allow 2373 3 true
+wait 2643 1 0
+new 250 9
+allow 622 1 true
+wait 622 1 0
+allow 826 1 true
+allow 1520 3 true
+wait 1976 3 0
+allow 1979 3 true
+wait 2223 3 47000
+wait 3151 2 0
+rate 3575 5
+rate 3575 1000
+allow 3804 1 true
+allow 3804 2 true
+left 3804 0
+wait 3804 1 551000
+wait 4304 3 3051000
+wait 4310 3 6045000
+cancel 4310
+wait 5096 3 5259000
+cancel 5096
+allow 7500 3 false
+rate 8409 1000
+rate 8409 5
+allow 8421 2 true
+left 8429 3
+wait 8429 4 4730
+cancel 8429
+wait 8443 4 0
+wait 8453 3 0
+wait 8461 1 0
+allow 8464 2 true
+allow 8465 3 false
+wait 8465 4 18730
+cancel 8465
+allow 8475 2 true
+allow 8475 2 false
+allow 8479 3 false
+allow 8487 2 true
+allow 8487 2 false
+left 8487 0
+allow 8487 2 false
+wait 8491 4 12730
+left 8498 0
+left 8514 2
+allow 8520 4 false
+new 1000 12
+left 2688 12
+left 4385 12
+allow 4385 2 true
+allow 5201 1 true
+wait 5584 2 0
+allow 5662 4 true
+wait 6344 3 0
+allow 6344 1 true
+left 8198 2
+allow 8198 1 true
+left 9341 2
+allow 10747 3 true
+wait 10747 4 2638000
+cancel 10747
+allow 10747 1 true
+left 12233 1
+wait 14939 1 0
+allow 14947 4 false
+wait 16701 2 0
+left 17030 3
+wait 18446 4 0
+wait 20494 4 891000
+allow 22167 4 false
+wait 22167 1 218000
+wait 24583 3 802000
+cancel 24583
+wait 27693 4 0
+wait 27693 2 692000
+cancel 27693
+allow 27693 2 false
+wait 30665 1 0
+allow 33467 1 true
+wait 33467 2 0
+allow 35152 1 true
+allow 35194 4 false
+allow 38048 2 true
+wait 38595 1 0
+allow 38595 1 true
+allow 39543 4 true
+allow 39543 1 false
+wait 39543 4 3842000
+cancel 39543
+wait 39543 2 1842000
+allow 41114 1 false
+new 1000 11
+allow 68 2 true
+left 786 9
+wait 786 3 0
+allow 786 4 true
+rate 1482 250
+allow 1482 1 true
+wait 1482 3 146500
+cancel 1482
+allow 1482 4 false
+wait 1932 4 0
+rate 2078 5
+allow 2078 1 false
+allow 2092 1 true
+wait 2092 4 7010
+cancel 2092
+wait 2092 1 0
+allow 2110 3 true
+wait 2111 3 3010
+allow 2120 2 false
+wait 2136 2 0
+wait 2144 2 0
+allow 2144 3 false
+allow 2144 3 false
+wait 2144 3 5010
+cancel 2144
+allow 2144 4 false
+wait 2144 4 10010
+allow 2146 4 false
+allow 2150 1 false
+allow 2150 3 false
+wait 2150 4 24010
+cancel 2150
+wait 2168 2 0
+allow 2168 3 false
+allow 2168 1 false
+wait 2172 2 2010
+cancel 2172
+allow 2177 4 false
+allow 2182 4 false
+wait 2182 1 0
+allow 2196 3 true
+rate 2196 1
+allow 2197 2 true
+allow 2197 3 false
+rate 2199 5
+new 40 9
+wait 17 2 0
+rate 54 40
+allow 131 1 true
+allow 131 1 true
+allow 183 3 true
+allow 183 2 true
+wait 183 1 0
+wait 244 3 0
+wait 284 2 7000
+allow 284 4 false
+allow 300 3 false
+wait 300 1 31000
+cancel 300
+allow 300 1 false
+allow 354 1 true
+allow 436 2 true
+allow 450 2 false
+rate 498 250
+allow 1398 4 true
+allow 2068 1 true
+allow 2105 1 true
+allow 2105 2 true
+rate 2463 1
+allow 2463 1 true
+allow 2465 2 true
+allow 2469 3 true
+allow 2471 2 true
+wait 2471 1 0
+wait 2471 4 2965
+wait 2473 1 1965
+cancel 2473
+allow 2473 1 false
+allow 2473 2 false
+allow 2473 4 false
+wait 2473 4 4965
+allow 2473 4 false
+allow 2473 4 false
+left 2473 0
+allow 2474 2 false
+allow 2478 3 false
+left 2478 0
+allow 2478 3 false
+new 1000 9
+left 0 9
+wait 0 3 0
+allow 0 1 true
+allow 0 1 true
+left 0 4
+rate 542 1000
+allow 542 2 true
+rate 2038 5
+allow 2038 4 true
+rate 2040 5
+left 2040 0
+left 2040 0
+wait 2058 4 0
+rate 2065 5
+allow 2072 3 false
+allow 2073 1 true
+rate 2073 5
+allow 2073 2 true
+allow 2083 3 false
+wait 2083 1 0
+wait 2083 3 9810
+cancel 2083
+allow 2083 1 true
+rate 2083 5
+allow 2085 4 false
+allow 2089 3 false
+allow 2107 1 true
+allow 2109 2 true
+wait 2116 4 1810
+wait 2126 1 0
+allow 2126 2 false
+allow 2131 4 false
+wait 2145 1 0
+left 2161 6
+wait 2169 1 0
+left 2183 9
+left 2183 9
+rate 2187 250
+wait 2935 4 0
+allow 2935 1 true
+left 3293 5
+new 5 3
+wait 4 4 -1
+rate 4 1
+wait 4 1 0
+allow 4 1 true
+allow 4 2 false
+allow 6 2 true
+allow 8 3 true
+allow 8 3 false
+left 8 0
+wait 10 3 1000
+cancel 10
+rate 14 250
+wait 718 4 -1
+allow 944 3 true
+left 944 0
+wait 944 3 750000
+cancel 944
+allow 1190 4 false
+wait 1261 3 433000
+cancel 1261
+allow 1261 3 false
+left 1492 2
+wait 2116 3 0
+wait 2608 3 258000
+cancel 2608
+allow 3400 3 true
+allow 3400 3 false
+allow 3558 4 false
+allow 3558 4 false
+rate 4452 1000
+allow 8258 2 true
+allow 8258 2 false
+allow 9786 3 false
+left 10110 2
+allow 11639 2 true
+wait 11639 2 1000000
+cancel 11639
+allow 12440 4 false
+allow 14296 3 true
+allow 17894 3 true
+allow 17894 3 false
+allow 19274 4 false
+allow 19274 3 false
+allow 19480 3 false
+allow 23142 4 false
+new 40 9
+wait 0 1 0
+wait 136 2 0
+allow 162 2 true
+left 184 6
+wait 197 3 0
+wait 197 4 19000
+wait 197 4 179000
+allow 353 2 false
+allow 353 3 false
+wait 397 4 139000
+cancel 397
+allow 463 3 false
+allow 545 3 true
+allow 545 1 true
+allow 545 1 false
+wait 617 1 0
+rate 625 1
+wait 625 2 775
+left 629 3
+left 629 3
+wait 629 3 0
+allow 631 4 false
+rate 631 5
+allow 631 4 false
+allow 631 1 true
+allow 635 2 true
+wait 653 3 0
+wait 661 2 0
+wait 661 3 13875
+left 665 0
+wait 669 3 20875
+wait 669 1 25875
+cancel 669
+left 672 0
+wait 672 1 22875
+allow 681 2 false
+allow 681 2 false
+wait 697 3 12875
+allow 699 4 false
+wait 699 2 20875
+cancel 699
+wait 706 2 13875
+cancel 706
+allow 724 2 true
+new 1 9
+left 0 9
+wait 0 2 0
+allow 2 4 true
+wait 2 1 0
+allow 2 4 true
+wait 2 3 3000
+left 2 0
+allow 2 4 false
+left 4 0
+wait 8 4 1000
+cancel 8
+rate 10 5
+allow 28 4 true
+rate 38 1000
+allow 3542 2 true
+rate 4190 1000
+rate 4370 40
+allow 4449 4 true
+wait 4527 3 0
+rate 4555 1000
+wait 4555 3 0
+wait 7039 2 0
+left 7039 2
+wait 7667 3 238000
+cancel 7667
+rate 8113 1
+allow 8115 1 true
+wait 8115 2 0
+rate 8117 5
+allow 8121 1 true
+wait 8121 1 0
+allow 8125 1 true
+rate 8125 40
+allow 8125 1 true
+allow 8175 4 false
+allow 8175 2 true
+allow 8175 1 true
+wait 8195 2 57680
+left 8343 2
+wait 8343 2 0
+left 8351 0
+allow 8435 3 false
+new 40 1
+allow 19 4 false
+wait 107 2 -1
+wait 107 2 -1
+wait 174 4 -1
+wait 174 1 0
+wait 174 1 40000
+cancel 174
+left 320 1
+wait 320 1 0
+wait 400 3 -1
+allow 478 1 true
+allow 512 4 false
+rate 571 40
+wait 579 3 -1
+wait 583 1 0
+wait 635 2 -1
+allow 635 3 false
+wait 635 3 -1
+left 681 1
+wait 681 2 -1
+wait 833 4 -1
+rate 897 40
+allow 973 1 true
+wait 1006 2 -1
+allow 1006 3 false
+wait 1006 2 -1
+allow 1006 4 false
+allow 1068 2 false
+wait 1168 4 -1
+wait 1227 3 -1
+allow 1264 3 false
+wait 1286 3 -1
+allow 1323 3 false
+rate 1365 5
+allow 1373 3 false
+wait 1373 2 -1
+wait 1387 4 -1
+wait 1389 2 -1
+allow 1389 3 false
+allow 1405 2 false
+allow 1405 2 false
+new 1 3
+allow 0 2 true
+allow 2 1 true
+wait 2 2 0
+wait 2 1 1000
+left 2 0
+allow 2 2 false
+allow 2 3 false
+wait 4 2 1000
+cancel 4
+left 4 1
+allow 8 3 true
+allow 8 1 false
+allow 10 1 true
+rate 11 1
+allow 11 4 false
+allow 11 1 true
+rate 15 250
+wait 221 3 0
+wait 409 4 -1
+wait 724 2 0
+wait 724 3 747000
+cancel 724
+allow 724 3 false
+wait 724 1 247000
+wait 830 2 641000
+cancel 830
+allow 1136 3 false
+allow 1415 4 false
+wait 1806 2 0
+wait 1806 1 0
+allow 2299 3 false
+allow 2350 3 false
+wait 2370 4 -1
+rate 2904 40
+wait 2904 1 0
+allow 3014 3 true
+wait 3027 1 27000
+wait 3027 4 -1
+wait 3027 1 67000
+allow 3027 3 false
+allow 3027 2 false
+left 3087 0
+allow 3167 1 true
+new 40 10
+allow 72 3 true
+allow 144 3 true
+left 144 5
+allow 304 4 true
+allow 364 3 true
+allow 364 4 true
+allow 364 1 false
+allow 364 4 false
+wait 434 4 78000
+allow 534 1 false
+wait 662 1 0
+allow 692 4 false
+wait 761 2 0
+allow 761 3 true
+wait 911 1 0
+left 926 3
+allow 926 2 true
+rate 962 250
+wait 1070 4 329500
+cancel 1070
+allow 1070 1 true
+allow 1409 1 true
+wait 1477 2 0
+left 1689 1
+allow 2083 1 true
+allow 2681 4 true
+allow 2681 3 false
+allow 2681 4 false
+rate 2863 250
+wait 3707 3 0
+allow 4018 2 true
+allow 4018 4 false
+wait 4312 2 87500
+allow 4475 2 false
+wait 5305 3 0
+wait 5805 4 344500
+cancel 5805
+allow 6339 4 true
+allow 6339 2 false
+allow 6409 2 false
+rate 6631 40
+allow 6659 4 false
+new 1 9
+wait 0 1 0
+wait 2 1 0
+rate 2 40
+wait 84 1 0
+wait 84 2 0
+allow 84 4 true
+allow 84 1 true
+wait 91 4 113000
+cancel 91
+wait 169 4 35000
+cancel 169
+wait 169 4 35000
+wait 301 2 0
+left 301 0
+allow 441 4 false
+allow 503 1 true
+allow 525 4 true
+wait 609 4 35000
+cancel 609
+allow 609 1 true
+allow 609 1 true
+wait 643 1 0
+wait 643 2 41000
+cancel 643
+wait 712 4 52000
+allow 723 2 false
+wait 757 4 167000
+allow 812 1 false
+left 863 0
+allow 979 4 false
+rate 1003 1000
+allow 1721 2 true
+allow 1721 4 false
+allow 1721 4 false
+allow 1721 1 false
+allow 1721 3 false
+wait 2997 1 0
+allow 6723 4 true
+wait 6723 3 2305000
+left 6723 0
+allow 7615 4 false
+rate 11037 250
+allow 11043 2 true
+wait 11087 2 447750
+new 5 1
+wait 2 1 0
+allow 2 3 false
+wait 14 3 -1
+wait 16 3 -1
+allow 16 2 false
+allow 26 4 false
+wait 26 2 -1
+allow 26 2 false
+allow 31 2 false
+rate 35 1000
+allow 1198 4 false
+wait 2681 2 -1
+rate 5121 1
+left 5125 1
+allow 5125 3 false
+allow 5125 1 true
+allow 5126 3 false
+allow 5126 2 false
+rate 5126 5
+allow 5132 3 false
+allow 5138 4 false
+allow 5139 1 true
+rate 5139 5
+wait 5139 2 -1
+allow 5153 4 false
+wait 5153 1 0
+allow 5171 2 false
+wait 5185 2 -1
+rate 5185 1000
+allow 5185 4 false
+rate 5185 1000
+wait 5627 2 -1
+allow 5627 2 false
+allow 8477 1 true
+allow 8477 2 false
+wait 9707 4 -1
+wait 12477 1 0
+allow 12477 1 false
+wait 12477 3 -1
+wait 12795 2 -1
+new 5 4
+allow 3 3 true
+allow 5 4 false
+rate 5 1000
+allow 5 1 true
+wait 1569 1 0
+wait 1569 2 1036000
+cancel 1569
+wait 2376 1 0
+wait 4306 4 1299000
+left 4345 0
+left 5206 0
+left 5206 0
+wait 5206 4 4399000
+cancel 5206
+allow 5206 1 false
+allow 5206 4 false
+wait 8532 3 73000
+left 9992 1
+allow 11218 3 false
+wait 11218 4 1387000
+allow 13011 4 false
+rate 13506 250
+wait 13512 4 768750
+cancel 13512
+allow 13516 3 false
+allow 13745 4 false
+wait 13745 3 285750
+allow 13745 4 false
+allow 13745 3 false
+wait 14162 1 118750
+allow 14506 1 false
+wait 14506 3 524750
+allow 15502 1 true
+wait 15502 3 528750
+left 15802 0
+left 15802 0
+allow 15802 3 false
+allow 16428 3 false
+left 17238 4
+allow 17238 4 true
+wait 17400 2 338000
+left 17400 0
+wait 17474 3 1014000
+cancel 17474
+new 1000 5
+allow 0 2 true
+allow 1446 3 true
+left 2633 2
+allow 3138 2 true
+wait 3138 1 0
+left 3138 0
+wait 3138 4 3862000
+wait 4757 4 6243000
+wait 5171 4 9829000
+left 7593 0
+allow 7661 1 false
+allow 7661 3 false
+allow 7661 4 false
+allow 8881 3 false
+left 10195 0
+wait 10195 2 6805000
+allow 10701 1 false
+allow 11075 3 false
+allow 13489 2 false
+wait 13681 1 4319000
+allow 13681 1 false
+wait 13681 4 8319000
+cancel 13681
+wait 13681 4 8319000
+cancel 13681
+left 16433 0
+allow 17148 1 false
+left 17148 0
+wait 17808 3 3192000
+cancel 17808
+allow 19608 2 false
+allow 19732 1 true
+allow 19732 3 false
+wait 19780 1 220000
+cancel 19780
+rate 19780 40
+allow 19820 1 true
+wait 19829 2 39800
+rate 19874 1
+allow 19878 1 true
+allow 19878 2 true
+wait 19878 2 870
+cancel 19878
+allow 19880 4 false
+wait 19882 4 0
+new 40 1
+allow 0 4 false
+allow 68 3 false
+allow 68 4 false
+allow 68 3 false
+allow 145 3 false
+allow 173 2 false
+allow 283 2 false
+rate 431 250
+allow 431 3 false
+allow 738 1 true
+wait 1544 1 0
+rate 1966 250
+wait 2068 1 0
+allow 3012 4 false
+allow 3012 1 true
+allow 3012 1 false
+wait 3012 2 -1
+allow 3302 3 false
+wait 3551 4 -1
+allow 3983 4 false
+wait 3983 3 -1
+wait 4425 2 -1
+allow 5087 3 false
+left 5153 1
+wait 5153 4 -1
+allow 5153 1 true
+wait 5313 1 90000
+cancel 5313
+allow 5536 4 false
+wait 5536 1 0
+wait 5800 4 -1
+allow 5985 4 false
+wait 6231 1 0
+wait 6290 2 -1
+allow 6290 2 false
+allow 7166 4 false
+allow 7333 3 false
+allow 7740 1 true
+allow 8316 1 true
+left 8419 0
+wait 8511 3 -1
+new 40 8
+allow 36 3 true
+rate 55 5
+left 69 8
+left 79 8
+rate 79 5
+left 79 8
+allow 85 2 true
+allow 89 4 true
+allow 97 3 true
+allow 103 3 false
+allow 103 2 true
+wait 103 2 7000
+cancel 103
+wait 119 2 0
+left 129 3
+allow 129 2 true
+rate 129 40
+wait 179 4 38000
+cancel 179
+wait 331 2 0
+rate 391 5
+wait 401 2 0
+allow 419 3 true
+allow 425 3 true
+wait 425 1 0
+rate 441 250
+rate 473 250
+left 473 5
+rate 1375 1
+left 1379 8
+wait 1379 4 0
+allow 1379 3 true
+allow 1381 3 true
+allow 1385 3 true
+allow 1387 4 false
+left 1389 5
+wait 1389 3 0
+allow 1391 2 true
+wait 1391 1 0
+allow 1391 3 false
+allow 1395 2 true
+wait 1395 3 0
+new 40 12
+allow 46 4 true
+rate 88 1
+left 88 9
+left 88 9
+wait 88 4 0
+allow 92 3 true
+left 93 7
+allow 94 3 true
+allow 95 2 true
+wait 95 3 0
+allow 97 2 true
+wait 97 2 950
+wait 99 3 1950
+allow 99 2 false
+allow 99 2 false
+allow 99 4 false
+allow 101 4 false
+wait 101 2 1950
+cancel 101
+wait 102 4 2950
+cancel 102
+wait 102 3 1950
+left 102 0
+wait 102 3 4950
+wait 104 2 4950
+cancel 104
+wait 108 1 0
+wait 108 1 950
+wait 108 2 2950
+allow 109 3 false
+allow 113 2 true
+allow 115 4 false
+rate 115 1000
+allow 3701 2 true
+rate 3701 250
+wait 3701 2 0
+wait 4461 2 0
+allow 4805 4 true
+allow 4906 2 false
+rate 4906 5
+wait 4918 1 0
+allow 4918 1 true
+allow 4922 1 true
+new 5 5
+wait 0 3 0
+wait 20 1 0
+allow 20 2 true
+allow 24 3 false
+allow 36 3 true
+wait 36 4 10000
+cancel 36
+allow 38 3 false
+allow 38 2 true
+allow 38 1 false
+wait 46 4 10000
+allow 50 1 false
+allow 64 3 false
+left 64 1
+allow 69 2 true
+wait 74 1 0
+left 77 1
+wait 77 4 14000
+cancel 77
+wait 78 2 3000
+cancel 78
+wait 78 3 8000
+left 96 2
+allow 96 4 false
+wait 96 2 0
+rate 106 250
+allow 291 3 false
+wait 631 1 0
+wait 1621 3 0
+wait 1621 3 250000
+wait 2099 2 272000
+allow 2165 4 false
+allow 2275 4 false
+left 2275 0
+left 2275 0
+wait 2275 3 846000
+allow 2405 2 false
+allow 3043 2 false
+left 3043 0
+allow 3665 4 false
+allow 3895 3 true
+rate 3895 5
+allow 3895 3 false
+new 1000 4
+allow 681 2 true
+allow 681 1 true
+allow 681 2 false
+allow 1369 2 false
+wait 2455 3 226000
+allow 2455 4 false
+rate 4263 40
+wait 4294 1 0
+allow 4364 2 true
+allow 4434 1 true
+allow 4434 1 true
+allow 4434 2 false
+allow 4434 1 false
+rate 4434 5
+allow 4435 4 false
+allow 4451 3 true
+wait 4452 4 14000
+cancel 4452
+allow 4464 1 true
+rate 4464 5
+rate 4468 250
+rate 4950 40
+left 4950 4
+wait 4950 1 0
+allow 5102 3 true
+wait 5102 2 40000
+allow 5102 2 false
+allow 5135 4 false
+left 5281 3
+allow 5290 4 false
+left 5290 3
+rate 5336 5
+wait 5352 2 0
+rate 5353 40
+allow 5369 4 false
+wait 5369 2 0
+allow 5369 3 false
+allow 5382 3 false
+allow 5454 4 false
+allow 5477 3 true
+wait 5477 1 28000
+cancel 5477
+new 1 4
+wait 0 4 0
+rate 2 1
+rate 2 5
+wait 12 2 0
+left 12 2
+allow 19 2 true
+allow 19 1 true
+left 21 0
+wait 21 1 1000
+allow 23 2 false
+wait 29 2 3000
+wait 31 2 11000
+allow 31 1 false
+wait 31 1 16000
+cancel 31
+allow 31 2 false
+allow 47 4 false
+rate 50 5
+rate 54 1000
+wait 54 1 0
+rate 1074 5
+wait 1090 2 0
+allow 1090 3 false
+wait 1093 4 7000
+left 1093 0
+wait 1100 1 5000
+rate 1107 40
+rate 1122 1000
+left 1818 1
+wait 4414 1 0
+rate 6232 5
+allow 6232 1 true
+allow 6232 1 true
+left 6239 3
+wait 6248 4 0
+allow 6249 1 false
+allow 6249 4 false
+allow 6249 2 false
+wait 6253 1 0
+allow 6265 3 false
+wait 6281 2 0
+new 40 5
+left 0 5
+allow 0 4 true
+wait 12 2 28000
+allow 32 2 false
+wait 32 2 88000
+cancel 32
+wait 76 4 124000
+wait 76 4 284000
+wait 76 3 404000
+cancel 76
+wait 76 2 364000
+left 142 0
+wait 209 1 271000
+allow 209 1 false
+allow 234 3 false
+wait 256 2 304000
+cancel 256
+allow 256 4 false
+allow 298 3 false
+wait 317 2 243000
+wait 392 3 288000
+cancel 392
+allow 392 3 false
+left 404 0
+wait 404 2 236000
+cancel 404
+allow 468 4 false
+wait 468 4 252000
+cancel 468
+left 505 0
+allow 569 1 false
+wait 574 3 106000
+cancel 574
+allow 574 1 false
+left 574 0
+allow 575 2 false
+left 596 0
+wait 626 3 54000
+allow 626 3 false
+left 626 0
+wait 627 3 173000
+cancel 627
+allow 627 1 false
+allow 627 3 false
+left 627 0
+wait 783 1 0
+rate 804 1000
+wait 2623 4 81000
+cancel 2623
+new 1000 4
+wait 0 4 0
+wait 3862 2 0
+left 3961 1
+rate 5766 1
+wait 5768 3 0
+wait 5768 2 1000
+cancel 5768
+wait 5768 4 3000
+cancel 5768
+allow 5768 2 false
+left 5768 1
+allow 5768 2 false
+allow 5770 3 true
+wait 5772 3 1000
+cancel 5772
+wait 5772 2 0
+allow 5772 4 false
+allow 5772 3 false
+left 5772 0
+wait 5772 1 1000
+wait 5772 1 2000
+cancel 5772
+wait 5773 3 3000
+wait 5775 3 4000
+allow 5775 3 false
+wait 5775 2 6000
+allow 5775 1 false
+left 5777 0
+allow 5778 3 false
+wait 5778 4 7000
+cancel 5778
+allow 5778 4 false
+left 5778 0
+allow 5782 1 true
+left 5782 0
+allow 5784 3 false
+wait 5784 4 2000
+allow 5784 4 false
+allow 5784 4 false
+allow 5784 3 false
+wait 5784 3 5000
+wait 5784 3 8000
+left 5784 0
+wait 5786 2 8000
+allow 5788 1 false
+new 250 2
+allow 320 3 false
+wait 320 3 -1
+left 490 2
+allow 1288 4 false
+allow 1432 4 false
+allow 2102 3 false
+allow 2191 4 false
+rate 2439 5
+allow 2439 2 true
+allow 2442 3 false
+wait 2447 1 0
+rate 2457 5
+allow 2457 3 false
+allow 2477 4 false
+allow 2477 3 false
+allow 2495 1 true
+allow 2497 3 false
+left 2502 2
+wait 2518 4 -1
+left 2523 2
+allow 2523 1 true
+wait 2533 3 -1
+allow 2542 1 true
+allow 2552 1 true
+left 2559 2
+allow 2560 4 false
+wait 2560 4 -1
+allow 2567 1 true
+rate 2567 250
+rate 2567 1000
+allow 3287 4 false
+allow 3287 1 true
+left 3521 0
+rate 5461 40
+rate 5461 40
+allow 5461 4 false
+allow 5531 1 true
+left 5613 2
+left 5693 2
+wait 5756 4 -1
+new 40 7
+wait 5 4 0
+allow 5 3 true
+allow 5 3 false
+allow 34 3 false
+allow 110 2 true
+allow 210 1 true
+allow 210 3 false
+allow 234 4 false
+wait 360 2 0
+allow 366 4 true
+rate 366 250
+wait 701 4 658750
+allow 1323 3 false
+allow 1323 3 false
+allow 1999 1 true
+wait 2268 2 0
+allow 3184 4 true
+left 3852 2
+left 3852 2
+rate 4200 5
+left 4208 5
+wait 4208 4 0
+allow 4215 4 false
+left 4215 3
+rate 4233 1
+rate 4234 250
+left 4718 7
+wait 4968 3 0
+allow 4968 2 true
+rate 5422 1000
+allow 5660 2 true
+allow 7235 1 true
+wait 7235 2 0
+wait 7235 2 1371000
+allow 8510 4 false
+left 8510 0
+allow 8510 1 false
+allow 8510 2 false
+allow 10455 2 false
+rate 10475 40
+new 250 12
+allow 0 1 true
+left 437 12
+wait 787 4 0
+wait 896 3 0
+left 903 5
+allow 903 1 true
+rate 1253 5
+wait 1263 4 0
+rate 1267 1
+wait 1267 4 0
+allow 1267 2 false
+allow 1267 2 false
+left 1269 2
+wait 1269 2 0
+allow 1270 4 false
+wait 1270 4 2336
+allow 1270 2 false
+allow 1271 4 false
+wait 1273 3 2336
+allow 1273 1 false
+left 1274 0
+allow 1274 1 false
+allow 1274 2 false
+left 1274 0
+left 1274 0
+wait 1275 1 1336
+cancel 1275
+left 1275 0
+allow 1275 4 false
+left 1275 0
+left 1275 0
+wait 1275 3 3336
+allow 1275 1 false
+allow 1277 4 false
+wait 1277 4 5336
+cancel 1277
+wait 1277 1 2336
+allow 1279 2 false
+wait 1281 1 0
+allow 1281 4 false
+allow 1285 4 true
+left 1287 2
+new 5 2
+wait 2 1 0
+wait 2 1 0
+wait 9 4 -1
+wait 25 4 -1
+rate 25 1000
+allow 25 3 false
+wait 1412 1 0
+left 1412 1
+allow 1429 1 true
+allow 4503 3 false
+allow 4503 3 false
+left 4793 2
+wait 4793 3 -1
+wait 5799 4 -1
+allow 6953 2 true
+wait 6953 2 2000000
+cancel 6953
+left 7659 0
+left 8179 1
+left 9711 2
+allow 12909 4 false
+allow 15101 2 true
+wait 15915 2 1186000
+cancel 15915
+allow 17002 3 false
+wait 17002 2 99000
+cancel 17002
+allow 18578 4 false
+rate 18578 40
+allow 18654 1 true
+allow 18654 1 true
+allow 18664 4 false
+allow 18664 1 false
+allow 18664 4 false
+wait 18715 4 -1
+allow 18770 2 true
+left 18805 0
+allow 18889 1 true
+wait 18889 3 -1
+left 18889 1
+allow 18939 1 true
+left 19035 2
+allow 19035 4 false
+new 250 3
+rate 658 40
+allow 658 4 false
+rate 688 250
+allow 688 3 true
+allow 958 2 false
+wait 958 2 230000
+wait 958 2 730000
+cancel 958
+wait 1218 4 -1
+allow 1367 4 false
+wait 1367 3 571000
+rate 2147 1000
+allow 3497 3 false
+left 4139 2
+wait 4343 4 -1
+allow 5103 2 true
+wait 6107 1 0
+rate 6107 5
+allow 6107 3 false
+allow 6111 1 true
+rate 6111 1
+allow 6111 4 false
+allow 6111 2 false
+left 6111 0
+allow 6113 1 true
+rate 6115 1000
+allow 7059 3 true
+allow 11009 3 true
+wait 11009 4 -1
+wait 11314 1 695000
+cancel 11314
+allow 14930 3 true
+wait 14930 4 -1
+allow 16448 4 false
+wait 16448 2 482000
+rate 17925 1000
+allow 19335 2 true
+allow 21097 3 false
+rate 22870 40
+allow 22889 2 true
+wait 22889 1 0
+allow 22889 1 false
+new 250 5
+allow 434 3 true
+allow 1406 4 true
+wait 2220 2 0
+rate 2338 1
+rate 2338 5
+allow 2338 4 false
+allow 2354 4 true
+left 2366 3
+wait 2366 4 3000
+allow 2366 3 false
+allow 2366 2 false
+left 2366 0
+left 2366 0
+allow 2366 1 false
+left 2366 0
+wait 2366 3 18000
+wait 2366 4 38000
+cancel 2366
+allow 2380 1 false
+left 2380 0
+rate 2396 1
+allow 2398 1 true
+left 2399 4
+wait 2399 4 0
+allow 2399 1 false
+wait 2403 2 0
+allow 2404 1 true
+rate 2405 40
+allow 2411 4 false
+left 2561 5
+allow 2561 4 true
+left 2713 4
+allow 2792 3 true
+allow 2866 4 false
+allow 2866 2 true
+wait 2868 3 44000
+left 2868 0
+allow 2956 4 false
+allow 2956 2 false
+rate 3048 5
+allow 3048 2 true
+new 40 6
+allow 43 1 true
+left 43 5
+allow 116 3 true
+allow 238 1 true
+allow 238 3 true
+allow 238 1 true
+allow 238 4 false
+rate 241 250
+left 715 2
+allow 1277 1 true
+allow 1481 1 true
+wait 1481 4 0
+wait 1481 1 241250
+cancel 1481
+allow 1481 1 false
+allow 1481 3 false
+left 1948 1
+allow 2296 2 true
+allow 2296 4 false
+rate 3196 1000
+allow 3196 1 true
+wait 4888 2 0
+wait 5723 1 0
+wait 6555 3 0
+allow 8653 4 false
+allow 9677 1 true
+rate 9677 5
+allow 9677 4 false
+left 9678 3
+wait 9682 3 0
+left 9682 1
+wait 9690 3 120
+wait 9690 2 10120
+cancel 9690
+allow 9698 2 false
+allow 9712 1 true
+allow 9720 2 true
+wait 9727 3 0
+rate 9739 1
+allow 9739 2 true
+allow 9739 1 true
+wait 9739 3 2224
+cancel 9739
+new 1000 1
+wait 1963 4 -1
+allow 2152 2 false
+allow 3405 4 false
+rate 4199 250
+left 4530 1
+allow 4642 1 true
+left 4722 0
+allow 4734 3 false
+wait 5456 1 0
+allow 5773 4 false
+allow 6519 3 false
+wait 6993 3 -1
+allow 6993 4 false
+allow 7117 4 false
+wait 7117 1 0
+allow 7117 3 false
+allow 7529 2 false
+allow 8329 1 true
+wait 8778 4 -1
+rate 9098 40
+allow 9098 1 true
+allow 9098 3 false
+left 9098 0
+allow 9232 2 false
+allow 9334 3 false
+rate 9334 5
+wait 9334 4 -1
+rate 9339 1000
+allow 9339 2 false
+allow 12931 2 false
+rate 14859 1000
+allow 15953 2 false
+left 16217 1
+allow 17545 2 false
+left 17545 1
+left 17545 1
+allow 17545 4 false
+allow 17545 3 false
+left 17545 1
+allow 17545 3 false
+new 250 2
+allow 209 4 false
+wait 602 4 -1
+rate 602 1
+allow 602 3 false
+wait 603 4 -1
+allow 605 1 true
+rate 605 40
+allow 670 2 true
+allow 818 3 false
+left 886 2
+allow 886 1 true
+allow 921 1 true
+wait 922 4 -1
+wait 924 2 42000
+cancel 924
+rate 924 5
+wait 932 4 -1
+allow 940 1 true
+wait 942 2 3000
+allow 954 3 false
+allow 960 4 false
+wait 961 3 -1
+wait 971 2 0
+allow 971 4 false
+allow 971 2 false
+allow 971 3 false
+wait 979 4 -1
+allow 979 4 false
+allow 979 3 false
+wait 979 3 -1
+wait 997 1 0
+allow 997 3 false
+rate 1009 250
+allow 1375 3 false
+allow 1442 3 false
+allow 1442 3 false
+wait 1680 1 0
+wait 2322 4 -1
+allow 2940 3 false
+allow 3345 4 false
+wait 3345 2 0
+new 1000 5
+left 0 5
+wait 1741 1 0
+allow 2674 4 true
+allow 2674 3 false
+wait 3452 2 289000
+cancel 3452
+allow 5146 1 true
+rate 5146 5
+allow 5155 2 true
+allow 5155 2 true
+rate 5171 1
+wait 5171 1 0
+allow 5173 3 true
+wait 5175 4 595
+allow 5175 3 false
+allow 5179 3 true
+allow 5179 1 false
+wait 5179 1 595
+cancel 5179
+rate 5183 1000
+left 5183 4
+allow 8203 2 true
+wait 10899 4 0
+allow 12669 2 true
+allow 13412 4 false
+rate 14336 5
+allow 14338 3 false
+allow 14341 3 true
+wait 14341 1 2815
+allow 14351 3 false
+wait 14361 3 0
+allow 14361 1 false
+wait 14377 4 1815
+cancel 14377
+wait 14378 2 0
+allow 14388 4 false
+allow 14388 3 true
+allow 14389 2 false
+wait 14395 1 0
+left 14405 3
+allow 14405 2 true
+allow 14405 1 true
+allow 14405 2 false
+new 1000 8
+rate 1322 250
+wait 1322 3 0
+wait 1326 2 0
+wait 1842 2 0
+wait 1842 4 230000
+allow 2118 1 false
+allow 2118 2 false
+allow 2518 2 false
+rate 2524 250
+allow 2524 3 false
+allow 2704 3 false
+allow 2704 2 true
+allow 3045 4 false
+allow 3867 4 true
+wait 4307 1 0
+allow 4307 3 false
+allow 4307 1 true
+allow 4387 4 false
+allow 4387 2 false
+allow 5239 1 true
+wait 5608 2 0
+rate 5608 40
+wait 5626 1 0
+allow 5700 4 true
+allow 5732 2 false
+allow 5778 1 true
+allow 5800 3 false
+allow 5849 2 true
+wait 5955 3 0
+allow 6026 4 false
+allow 6026 4 false
+rate 6122 1000
+wait 7846 1 0
+allow 9762 3 true
+wait 9762 4 0
+wait 10722 3 1406000
+allow 11226 1 false
+wait 11226 2 2902000
+allow 11226 4 false
+allow 11249 3 false

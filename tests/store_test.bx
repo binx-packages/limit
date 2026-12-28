@@ -1,0 +1,273 @@
+// Counting in a store: one in memory here, that can fail. bench/ and
+// examples/ have the real one, Redis.
+
+import limit
+import limiter.limiter
+import rules.booking
+import shared
+import time
+
+type Shelf {
+  text: String
+}
+
+// A store with its own clock. What it's told to do is in `orders`.
+type Memory implements limit.Store {
+  shelves: shared.Table[String, Shelf]
+  orders: shared.Table[String, Int]
+
+  fn read(self, key: String) -> limit.Kept! {
+    self.orders.update("reads", fn(n) => (n ?? 0) + 1)
+    if self.orders.has("no reads") {
+      return Unavailable("the store is down")
+    }
+    let kept = self.shelves.get(key) ?? Shelf("")
+    limit.Kept(kept.text, (time.now_ms() + (self.orders.get("ahead") ?? 5_000_000)) * 1_000)
+  }
+
+  fn write(self, key: String, was: String, text: String, ms: Int) -> Bool! {
+    if self.orders.has("no writes") {
+      return Unavailable("the store is full")
+    }
+    let old = self.shelves.look(key)
+    match old {
+      some(f) -> f.value.text == was and self.shelves.write(key, Shelf(text), shared.Life(ms: ms), f.version) > 0
+      none -> was == "" and self.shelves.write(key, Shelf(text), shared.Life(ms: ms), 0) > 0
+    }
+  }
+
+  fn forget(self, key: String) -> ! {
+    if self.orders.has("no writes") {
+      return Unavailable("the store is full")
+    }
+    self.shelves.forget(key)
+  }
+}
+
+fn memory() -> Memory {
+  Memory(shared.table(), shared.table())
+}
+
+fn passing(l: limit.Limiter, n: Int) -> Int {
+  var passed = 0
+  for _i in 0..n {
+    passed += l.allow("ana") ? 1 : 0
+  }
+  passed
+}
+
+fn test_two_servers_count_together() {
+  for kind in limit.Kind.all() {
+    let store = memory()
+    let here = limit.per_minute(6).kind(kind).on(store, "api")
+    let there = limit.per_minute(6).kind(kind).on(store, "api")
+    assert_eq(passing(here, 4), 4)
+    assert_eq(passing(there, 4), 2)
+    assert_eq(here.left("ana"), 0)
+
+    // Another name counts apart, and nothing is kept here.
+    assert_eq(passing(limit.per_minute(6).kind(kind).on(store, "web"), 9), 6)
+    assert_eq(here.len(), 0)
+
+    time.sleep(60_000)
+    assert_eq(passing(there, 9), 6)
+    here.forget("ana")
+    assert_eq(there.left("ana"), 6)
+  }
+}
+
+fn ask(l: limit.Limiter, done: Channel[Int]) {
+  done.send(passing(l, 30))
+}
+
+fn test_many_processes_in_one_store() {
+  let store = memory()
+  let done: Channel[Int] = channel()
+  for _p in 0..6 {
+    spawn ask(limit.per_day(50).on(store, "api"), done)
+  }
+  var passed = 0
+  for _p in 0..6 {
+    passed += done.receive() ?? 0
+  }
+  assert_eq(passed, 50)
+}
+
+fn test_giving_back_in_a_store() {
+  let store = memory()
+  let l = limit.per_minute(5).on(store, "api")
+  let a = l.ask_many("ana", 3)
+  assert_eq(a.left, 2)
+  assert(l.give_back(a))
+  assert_eq(l.left("ana"), 5)
+  assert(not l.give_back(a))
+
+  let b = l.ask_many("ana", 3)
+  assert(l.allow("ana"))
+  assert(l.give_back(b))
+  assert_eq(l.left("ana"), 4)
+
+  let c = l.ask("ana")
+  store.orders.put("no writes", 1)
+  assert(not l.give_back(c))
+  store.orders.put("no reads", 1)
+  assert(not l.give_back(c))
+}
+
+fn told(store: Memory) -> fn(Error) {
+  fn(e: Error) {
+    store.orders.update(e.message, fn(n) => (n ?? 0) + 1)
+  }
+}
+
+fn test_while_the_store_is_down_each_counts_alone() {
+  let store = memory()
+  let l = limit.per_minute(5).on(store, "api").on_failure(told(store))
+  assert_eq(passing(l, 3), 3)
+  store.orders.put("no reads", 1)
+  assert_eq(passing(l, 9), 5)
+  assert_eq(l.left("ana"), 0)
+
+  // It asked once, not nine times, and asks again after a second.
+  assert_eq(store.orders.get("the store is down"), 1)
+  time.sleep(1_000)
+  assert_eq(l.left("ana"), 0)
+  assert_eq(store.orders.get("the store is down"), 2)
+
+  // What was counted alone is given back alone.
+  l.forget("ana")
+  let a = l.ask("ana")
+  assert(l.give_back(a))
+  assert_eq(l.left("ana"), 5)
+
+  store.orders.forget("no reads")
+  time.sleep(1_000)
+  assert_eq(passing(l, 9), 5)
+}
+
+fn test_a_store_that_reads_and_does_not_write() {
+  let store = memory()
+  store.orders.put("no writes", 1)
+  let l = limit.per_minute(5).on(store, "api").on_failure(told(store))
+  assert_eq(passing(l, 9), 5)
+  l.forget("ana")
+  assert_eq(store.orders.get("the store is full"), 2)
+}
+
+fn test_the_other_ways_while_it_is_down() -> ! {
+  let store = memory()
+  store.orders.put("no reads", 1)
+  let open = limit.per_minute(5).on(store, "api").when_down("let-pass", 5_000)
+  assert_eq(passing(open, 9), 9)
+  assert(not open.give_back(open.ask("ana")))
+  let shut = limit.per_minute(5).on(store, "api").when_down("refuse-all", 5_000)
+  assert_eq(passing(shut, 9), 0)
+  assert_eq(shut.ask("ana").wait_ms, 5_000)
+
+  store.orders.forget("no reads")
+  time.sleep(4_999)
+  assert_eq(passing(shut, 9), 0)
+  time.sleep(1)
+  assert_eq(passing(shut, 9), 5)
+}
+
+// A store where others are always faster.
+type Busy implements limit.Store {
+  tries: shared.Table[Int, Int]
+
+  fn read(self, _key: String) -> limit.Kept! {
+    limit.Kept("1 1 1 10000000000 {self.tries.get(0) ?? 0}", 5_000_000)
+  }
+
+  fn write(self, _key: String, _was: String, _text: String, _ms: Int) -> Bool! {
+    self.tries.update(0, fn(n) => (n ?? 0) + 1)
+    false
+  }
+
+  fn forget(self, _key: String) -> ! {
+  }
+}
+
+fn test_a_store_where_others_are_always_first() {
+  let busy = Busy(shared.table())
+  let l = limit.per_minute(5).on(busy, "api").when_down("refuse-all", 1_000)
+  assert(not l.allow("ana"))
+  assert_eq(busy.tries.get(0), 100)
+
+  // Nor does it give anything back.
+  let a = limit.Answer("ana", 1, true, place: "api:ana", at: 5_000_000_000, after: [1])
+  assert(not l.give_back(a))
+  assert_eq(busy.tries.get(0), 200)
+}
+
+// The clock of a store can go back, when another server takes over.
+fn test_the_clock_of_the_store_goes_back() {
+  for kind in limit.Kind.all() {
+    let store = memory()
+    let l = limit.per_minute(6).kind(kind).on(store, "api")
+    assert_eq(passing(l, 9), 6)
+    store.orders.put("ahead", 1_000)
+    assert_eq(passing(l, 9), 0)
+    time.sleep(60_000)
+    assert_eq(passing(l, 9), 6)
+  }
+}
+
+// ================================================================ what others wrote
+
+fn test_a_text_that_no_limiter_wrote_starts_again() {
+  let store = memory()
+  let l = limit.per_minute(6).on(store, "api")
+  let odd = ["hello", "1", "1 2", "1 2 3", "1 2 3 4", "2 1 1 1 1 1", "1 1 1 0 5", "1 1 1 -7 5", "1 9223372036854775807 1 5 5", "1 1 1 5 5 5", "1 1 1 5 -9223372036854775808", " ", "1  1", "99999999999999999999"]
+  for text in odd {
+    store.shelves.put("api:ana", Shelf(text))
+    assert_eq(l.left("ana"), 6)
+    assert_eq(passing(l, 9), 6)
+  }
+  store.shelves.put("api:ana", Shelf("1 ".repeat(3_000_000)))
+  assert_eq(l.left("ana"), 6)
+}
+
+fn test_windows_that_no_limiter_wrote() {
+  let store = memory()
+  let sliding = limit.per_minute(6).kind("sliding-window").on(store, "api")
+  for text in ["2 1 1", "2 1 1 -1", "2 1 1 1", "2 1 1 1 5", "2 1 1 9000000000000 5 5", "2 1 1 1 5 -3", "2 1 1 1 5 9000000000000000", "2 1 1 1 5 5 5"] {
+    store.shelves.put("api:ana", Shelf(text))
+    assert_eq(passing(sliding, 9), 6)
+  }
+  let fixed = limit.per_minute(6).kind("fixed-window").on(store, "api")
+  for text in ["3 1 1 5", "3 1 1 5 -5", "3 1 1 5 9000000000000000"] {
+    store.shelves.put("api:ana", Shelf(text))
+    assert_eq(passing(fixed, 9), 6)
+  }
+  let both = limit.per_minute(6).kind("sliding-window").and(limit.per_minute(4)).on(store, "api")
+  store.shelves.put("api:ana", Shelf("9 1 1 1 5 5"))
+  assert_eq(passing(both, 9), 4)
+}
+
+// Numbers at the edge of what is taken don't overflow.
+fn test_large_numbers_from_a_store() {
+  let far = 4_500_000_000_000_000_000
+  let store = memory()
+  for l in [limit.per_minute(6), limit.per_minute(6).kind("fixed-window"), limit.per_minute(6).kind("sliding-window")] {
+    let here = l.on(store, "api")
+    let shape = l.rules.shape
+    for a in [far, -far, 0, 1] {
+      for b in [far, -far, 0, 1] {
+        for tail in ["{far} {far}", "1 {-far}", "{-far} 5", "1 {far}", "1 {-far} 5", "1 {far} 5"] {
+          store.shelves.put("api:ana", Shelf("{shape} {a} {b} {tail}"))
+          let _ = here.left("ana")
+          let _ = here.reserve("ana", 2, 9_000_000_000_000)
+          let _ = here.give_back(limit.Answer("ana", 1, true, place: "api:ana", at: 5, after: [1]))
+        }
+      }
+    }
+  }
+}
+
+fn test_the_text_of_a_state() {
+  let l = limit.per_minute(6)
+  assert_eq(booking.to_text([1, 2, -3]), "1 2 -3")
+  assert_eq(booking.from_text(l.rules, "1 20 30 40 50"), [1, 20, 30, 40, 50])
+  assert_eq(limiter.up_to_ms(1_000_001), 2)
+}

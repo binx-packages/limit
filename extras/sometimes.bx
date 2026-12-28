@@ -1,0 +1,73 @@
+/*
+  sometimes: a piece of code that runs now and then, such as a log line in a
+  busy loop.
+
+    let noise = limit.sometimes().first(3).each(100).after(60_000)
+    noise.run(fn() => print("still working"))
+
+  runs the first 3 times, then every 100th time, and when a minute has passed
+  since it last ran. With no setting it runs once.
+*/
+
+import shared
+import time
+
+type Sometimes {
+  many: Int = 0
+  step: Int = 0
+  ms: Int = 0
+  counts: shared.Table[Int, Turns]
+
+  // The first `n` times.
+  fn first(self, n: Int) -> Sometimes {
+    Sometimes(n, self.step, self.ms, shared.table())
+  }
+
+  // One time out of `n`, the first included.
+  fn each(self, n: Int) -> Sometimes {
+    Sometimes(self.many, n, self.ms, shared.table())
+  }
+
+  // When `ms` milliseconds have passed since it last ran, or it never did.
+  fn after(self, ms: Int) -> Sometimes {
+    Sometimes(self.many, self.step, ms, shared.table())
+  }
+
+  // Is it time? Each call counts. Of the processes that ask together, each is
+  // another time.
+  fn due(self) -> Bool {
+    while true {
+      let found = self.counts.look(0)
+      var turns = Turns()
+      var was = 0
+      match found {
+        some(f) -> {
+          turns = f.value
+          was = f.version
+        }
+        none -> {}
+      }
+      let now = time.now_ms()
+      let yes = turns.count == 0 or turns.count < self.many or (self.step > 0 and turns.count % self.step == 0) or (self.ms > 0 and now - turns.last >= self.ms)
+      if self.counts.write(0, Turns(turns.count + 1, yes ? now : turns.last), shared.Life(), was) > 0 {
+        return yes
+      }
+    }
+  }
+
+  // Runs `work` when it's time.
+  fn run(self, work: fn()) {
+    if self.due() {
+      work()
+    }
+  }
+}
+
+private type Turns {
+  count: Int = 0
+  last: Int = 0
+}
+
+fn make() -> Sometimes {
+  Sometimes(counts: shared.table())
+}

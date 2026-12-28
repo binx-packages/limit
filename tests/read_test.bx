@@ -1,0 +1,124 @@
+import limit
+
+fn refused(text: String) -> String {
+  match limit.read(text) {
+    ok(l) -> "it's {l.text()}"
+    err(e) -> match e.kind {
+      Invalid -> e.fields["limit"] ?? ""
+      _ -> "another kind"
+    }
+  }
+}
+
+fn test_reading_limits() -> ! {
+  let same = ["60/minute", "10/second burst 20", "5/15 minutes sliding-window", "3/500 ms", "0/day", "100/2 hours fixed-window", "10/second burst 20, 1000/day sliding-window"]
+  for text in same {
+    assert_eq(limit.read(text)?.text(), text)
+  }
+  assert_eq(limit.read(" 1_000 / D ")?.text(), "1000/day")
+  assert_eq(limit.read("1/s,2/min,3/h")?.text(), "1/second, 2/minute, 3/hour")
+  assert_eq(limit.read("60/minute burst 60 token-bucket")?.text(), "60/minute")
+  assert(limit.read("2/minute")?.allow_many("ana", 2))
+}
+
+fn test_what_is_no_limit() {
+  assert_eq(refused(""), "write how many, a slash, and in how long: 60/minute")
+  assert_eq(refused("60"), "write how many, a slash, and in how long: 60/minute")
+  assert_eq(refused("many/minute"), "\"many\" isn't a number of 0 or more")
+  assert_eq(refused("-5/minute"), "\"-5\" isn't a number of 0 or more")
+  for text in ["60/", "60/5", "60/fortnight", "60/0 minutes", "60/-1 day", "60/99999999999 days"] {
+    assert_eq(refused(text), "after the slash comes a time: second, minute, hour, day, 15 minutes, 500 ms")
+  }
+  assert_eq(refused("60/minute quick"), "\"quick\" is neither \"burst\" nor a kind: token-bucket, sliding-window, fixed-window")
+  assert_eq(refused("60/minute burst"), "a burst is 1 or more: with 0, nobody would ever pass")
+  assert_eq(refused("60/minute burst 5 fixed-window"), "a burst is for a token-bucket: a fixed-window lets its whole number pass at once")
+  assert_eq(refused("1/day burst 1000000"), "a burst of 1000000 would take more than thirty years to fill")
+  assert_eq(refused("1/999999999 days"), "the time of a limit is from 1 ms to ten years")
+  assert_eq(refused("1/4000 days"), "the time of a limit is from 1 ms to ten years")
+  assert_eq(refused("1/minute,".repeat(200)), "it's too long")
+  assert_eq(refused("1/minute, "), "write how many, a slash, and in how long: 60/minute")
+  assert_eq(refused("1/minute" + ",1/minute".repeat(40)), "a limiter has at most 30 limits, not 41")
+}
+
+// ================================================================ a mistake in the program stops it
+
+// test-panic: limit: a limit is 0 or more, not -1
+fn test_a_negative_limit() {
+  let _ = limit.per_minute(-1)
+}
+
+// test-panic: limit: the time of a limit is from 1 ms to ten years
+fn test_no_time() {
+  let _ = limit.per(5, 0)
+}
+
+// test-panic: limit: the time of a limit is from 1 ms to ten years
+fn test_too_long_a_time() {
+  let _ = limit.per(5, 9_000_000_000_000_000_000)
+}
+
+// test-panic: limit: a burst is 1 or more: with 0, nobody would ever pass
+fn test_no_burst() {
+  let _ = limit.per_minute(5).burst(0)
+}
+
+// test-panic: limit: a sliding window has from 1 to 10,000 slices, not 0
+fn test_no_slices() {
+  let _ = limit.per_minute(5).slices(0)
+}
+
+// test-panic: limit: a jitter is 0 ms or more, not -5
+fn test_a_negative_jitter() {
+  let _ = limit.per_minute(5).jitter(-5)
+}
+
+// test-panic: limit: memory is a size like "64 MB", not "lots"
+fn test_no_size() {
+  let _ = limit.per_minute(5).memory("lots")
+}
+
+// test-panic: limit: this limiter has no limit to set
+fn test_a_burst_of_nothing() {
+  let _ = limit.unlimited().burst(5)
+}
+
+// test-panic: limit: on_failure is for a limiter with a store
+fn test_a_store_that_is_not_there() {
+  let _ = limit.per_minute(5).on_failure(fn(_e) {
+  })
+}
+
+// test-panic: limit: a limiter has at most 30 limits, not 32
+fn test_too_many_limits() {
+  var l = limit.per_minute(5)
+  for _i in 0..5 {
+    l = l.and(l)
+  }
+}
+
+type Nothing implements limit.Store {
+  n: Int
+
+  fn read(self, _key: String) -> limit.Kept! {
+    limit.Kept("", self.n)
+  }
+
+  fn write(self, _key: String, _was: String, _text: String, _ms: Int) -> Bool! {
+    true
+  }
+
+  fn forget(self, _key: String) -> ! {
+  }
+}
+
+fn test_a_store_that_keeps_nothing() -> ! {
+  let l = limit.per_minute(1).on(Nothing(5), "api")
+  l.wait("ana")
+  l.wait("ana")
+  l.forget("ana")
+}
+
+// test-panic: limit: the store is asked again after 1 ms or more, not 0
+fn test_no_time_between_questions() {
+  let _ = limit.per_minute(5).on(Nothing(5), "api").when_down("let-pass", 0)
+}

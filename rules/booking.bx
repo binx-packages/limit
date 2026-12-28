@@ -1,0 +1,471 @@
+/*
+  booking: the arithmetic of a limit. Nothing here waits, asks or writes: it
+  gets what is known of a key and the time, and gives what is to be known next.
+
+  What is known of a key is a list of numbers, small to copy and easy to keep
+  in another place:
+
+    [shape, seen, last, then for each rule:
+      token-bucket     interval, full_at     when the bucket is full again
+      fixed-window     start, count          the window of the last who passed
+      sliding-window   k, then k times: moment, count]
+
+    shape   the kinds of the rules, so that nobody reads another list as his
+    seen    the time when it was written
+    last    when the last one passes: later than now when somebody waits
+
+  An empty list is a key nobody has used.
+
+  Those who wait have their place already (`last`), and nobody passes them:
+  who comes later goes at the same time or after.
+*/
+
+import rules.rule.{Change, LONGEST_FILL, Rule, Rules}
+
+let SHAPE = 0
+let SEEN = 1
+let LAST = 2
+let FIRST = 3 // where the first rule starts
+
+// Clocks of two processes differ a little: a time that goes back less than
+// this stands still instead. More than this, and the clock was changed.
+let SMALL_STEP_BACK = 1_000_000_000
+
+// What `book` found.
+type Step {
+  passes: Bool
+  never: Bool = false    // it asks for more than can ever pass at once
+  now: Int = 0           // the time it was asked
+  at: Int = 0            // when it passes, or when it could
+  state: List[Int] = []  // what is known of the key from now on
+}
+
+/*
+  May `n` pass within `most_wait` of now? `state` is the key's, settled. All
+  the rules agree on one moment, and only then is it written down for each.
+*/
+fn book(all: Rules, state: List[Int], clock: Int, n: Int, most_wait: Int) -> Step {
+  let known = state.len() > 0
+  let now = time_of(state, clock)
+  var at = now
+  if known and state[LAST] > at {
+    at = state[LAST]
+  }
+
+  // The first moment that suits every rule. Later ones suit them too.
+  var p = FIRST
+  for r in all.list {
+    if n > r.room() {
+      return Step(false, never: true, now: now, at: now, state: state)
+    }
+    if known {
+      match r.kind {
+        TokenBucket -> at = later(at, state[p + 1] - (r.room() - n) * r.interval())
+        FixedWindow -> at = window_for(r, state[p], state[p + 1], at, n)
+        SlidingWindow -> at = room_for(r, state, p, at, n)
+      }
+      p += size_at(r, state, p)
+    }
+  }
+  if at - now > most_wait {
+    return Step(false, now: now, at: at, state: state)
+  }
+
+  // It passes at `at`: written down for each rule.
+  var next = [all.shape, now, at]
+  p = FIRST
+  for r in all.list {
+    match r.kind {
+      TokenBucket -> {
+        next.push(r.interval())
+        next.push(later(known ? state[p + 1] : 0, at) + n * r.interval())
+      }
+      FixedWindow -> {
+        let open = known and at < state[p] + r.period and state[p + 1] > 0
+        next.push(open ? state[p] : at)
+        next.push(open ? state[p + 1] + n : n)
+      }
+      SlidingWindow -> next = with_moment(next, r, state, p, at, n)
+    }
+    if known {
+      p += size_at(r, state, p)
+    }
+  }
+  Step(true, now: now, at: at, state: next)
+}
+
+// Did the clock go back since `was` was written, so that `state` is it moved to
+// the new time? Then it must be written, also for who is refused: or no time
+// would pass until the clock is where it was.
+fn is_moved(was: List[Int], state: List[Int]) -> Bool {
+  state.len() > 0 and state[SEEN] < was[SEEN]
+}
+
+// The time to go by: never before what is written, so a clock that goes back
+// gives nobody a second turn.
+fn time_of(state: List[Int], clock: Int) -> Int {
+  state.len() > 0 ? later(clock, state[SEEN]) : clock
+}
+
+private fn later(a: Int, b: Int) -> Int {
+  a > b ? a : b
+}
+
+// How many numbers the rule at `p` has.
+private fn size_at(r: Rule, state: List[Int], p: Int) -> Int {
+  r.kind == "sliding-window" ? 1 + 2 * state[p] : 2
+}
+
+// ================================================================ windows
+
+// When `n` pass in a window that starts at `start`: in it, or at its end.
+private fn window_for(r: Rule, start: Int, count: Int, at: Int, n: Int) -> Int {
+  if count + n <= r.most or at >= start + r.period {
+    return at
+  }
+  start + r.period
+}
+
+// The first moment from `at` on with room for `n` in the stretch before it.
+private fn room_for(r: Rule, state: List[Int], p: Int, at: Int, n: Int) -> Int {
+  var used = used_at(r, state, p, at)
+  var t = at
+  for i in 0..state[p] {
+    if used + n <= r.most {
+      break
+    }
+    let gone = state[p + 1 + 2 * i] + r.period
+    if gone > at {
+      used -= state[p + 2 + 2 * i]
+      t = gone
+    }
+  }
+  t
+}
+
+// How many of a sliding window still count at `t`.
+private fn used_at(r: Rule, state: List[Int], p: Int, t: Int) -> Int {
+  var used = 0
+  for i in 0..state[p] {
+    if state[p + 1 + 2 * i] + r.period > t {
+      used += state[p + 2 + 2 * i]
+    }
+  }
+  used
+}
+
+// `next`, with the moments of a sliding window that still count, and one more.
+private fn with_moment(so_far: List[Int], r: Rule, state: List[Int], p: Int, at: Int, n: Int) -> List[Int] {
+  var next = so_far
+  let start = next.len()
+  let moment = r.stamp(at)
+  var count = n
+  next.push(0)
+  if state.len() > 0 {
+    for i in 0..state[p] {
+      let m = state[p + 1 + 2 * i]
+      let c = state[p + 2 + 2 * i]
+      if m == moment {
+        count += c
+      } else if m + r.period > at {
+        next.push(m)
+        next.push(c)
+      }
+    }
+  }
+  next.push(moment)
+  next.push(count)
+  next[start] = (next.len() - start) / 2
+  next
+}
+
+/*
+  The same with fewer numbers, for when memory is full: the two oldest moments
+  of each sliding window become one, the later. So they count for longer, and
+  never more pass than allowed.
+*/
+fn shorter(all: Rules, state: List[Int]) -> List[Int] {
+  var out = state.slice(0, FIRST)
+  var p = FIRST
+  for r in all.list {
+    let end = p + size_at(r, state, p)
+    if r.kind == "sliding-window" and state[p] > 1 {
+      out.push(state[p] - 1)
+      out.push(state[p + 3])
+      out.push(state[p + 2] + state[p + 4])
+      p += 5
+    }
+    for i in p..end {
+      out.push(state[i])
+    }
+    p = end
+  }
+  out
+}
+
+// ================================================================ what is read
+
+/*
+  What is written of a key, for these rules and this clock. Rules of other
+  kinds can't read it: the key starts again. A new rate counts from when it was
+  changed: what was used stays used, and fills again at the new rate.
+*/
+fn settled(all: Rules, was: List[Int], clock: Int) -> List[Int] {
+  if was.len() == 0 or was[SHAPE] != all.shape {
+    return []
+  }
+  let back = was[SEEN] - clock
+  if back <= SMALL_STEP_BACK and not other_rate(all, was) and not changed_since(all, was[SEEN]) {
+    return was
+  }
+
+  var state = was
+  if back > SMALL_STEP_BACK {
+    state[SEEN] = clock
+    state[LAST] = was[LAST] - back
+  }
+  var p = FIRST
+  for i in 0..all.list.len() {
+    let r = all.list[i]
+    let size = size_at(r, state, p)
+    if back > SMALL_STEP_BACK {
+      match r.kind {
+        TokenBucket -> state[p + 1] = state[p + 1] - back
+        FixedWindow -> state[p] = state[p] - back
+        SlidingWindow -> for j in 0..state[p] {
+          state[p + 1 + 2 * j] = state[p + 1 + 2 * j] - back
+        }
+      }
+    }
+    if r.kind == "token-bucket" {
+      state[p + 1] = through(all.changes, i, state[p + 1], state[SEEN], state[p], r.interval())
+      state[p] = r.interval()
+    }
+    p += size
+  }
+  state[SEEN] = later(clock, state[SEEN])
+  state
+}
+
+private fn changed_since(all: Rules, seen: Int) -> Bool {
+  all.changes.len() > 0 and all.changes[all.changes.len() - 1].at > seen
+}
+
+private fn other_rate(all: Rules, was: List[Int]) -> Bool {
+  var p = FIRST
+  for r in all.list {
+    if r.kind == "token-bucket" and was[p] != r.interval() {
+      return true
+    }
+    p += size_at(r, was, p)
+  }
+  false
+}
+
+// When bucket `i` is full now, if at `seen` it was going to be at `full_at`: it
+// went through each change since, and filled at each rate while that lasted.
+private fn through(changes: List[Change], i: Int, full_at: Int, seen: Int, old: Int, new: Int) -> Int {
+  var out = full_at
+  var rate = old
+  var from = seen
+  for k in 0..changes.len() {
+    // One in the same moment came after, if the bucket still has its old rate.
+    if changes[k].at > seen or (changes[k].at == seen and changes[k].list[i].interval() == rate) {
+      from = changes[k].at
+      let next = k + 1 < changes.len() ? changes[k + 1].list[i].interval() : new
+      out = at_rate(out, from, rate, next)
+      rate = next
+    }
+  }
+  at_rate(out, from, rate, new)
+}
+
+// A bucket that is full at `full_at` with one rate: when with another, from
+// `from` on.
+private fn at_rate(full_at: Int, from: Int, old: Int, new: Int) -> Int {
+  if full_at <= from {
+    return full_at
+  }
+  let whole = (full_at - from) / old
+  let rest = (full_at - from) % old
+  if whole >= LONGEST_FILL / new {
+    return from + LONGEST_FILL
+  }
+
+  // Part of one: exact, unless the two numbers are too long to multiply.
+  let part = if rest < 3_000_000_000 and new < 3_000_000_000 {
+    (rest * new + old - 1) / old
+  } else {
+    (rest.to_float() / old.to_float() * new.to_float()).ceil().to_int() ?? new
+  }
+  from + whole * new + part
+}
+
+// The time from `now` until nothing is used any more: then the key is as new,
+// and nothing has to be known of it.
+fn ends_in(all: Rules, state: List[Int], now: Int) -> Int {
+  var end = state[LAST]
+  var p = FIRST
+  for r in all.list {
+    let size = size_at(r, state, p)
+    end = later(end, match r.kind {
+      TokenBucket -> state[p + 1]
+      FixedWindow -> state[p] + r.period
+      SlidingWindow -> state[p] > 0 ? state[p + size - 2] + r.period : 0
+    })
+    p += size
+  }
+  later(end - now, 0)
+}
+
+// How things stand for a key: of all the rules, the one with the least left.
+type Standing {
+  limit: Int
+  left: Int
+  reset: Int // the time until all of `limit` is free again
+}
+
+fn standing(all: Rules, state: List[Int], clock: Int) -> Standing {
+  let now = time_of(state, clock)
+  var out = Standing(9_223_372_036_854_775_807, 9_223_372_036_854_775_807, 0)
+  var p = FIRST
+  for r in all.list {
+    var left = r.room()
+    var reset = 0
+    if state.len() > 0 {
+      match r.kind {
+        TokenBucket -> {
+          reset = later(state[p + 1] - now, 0)
+          left = r.most < 1 ? 0 : (r.fill() - reset) / r.interval()
+        }
+        FixedWindow -> if now < state[p] + r.period and state[p + 1] > 0 {
+          reset = state[p] + r.period - now
+          left = r.most - state[p + 1]
+        }
+        SlidingWindow -> {
+          let used = used_at(r, state, p, now)
+          left = r.most - used
+          reset = used == 0 ? 0 : state[p + 2 * state[p] - 1] + r.period - now
+        }
+      }
+      if state[LAST] > now or left < 0 {
+        left = 0
+      }
+      p += size_at(r, state, p)
+    }
+    if left < out.left or (left == out.left and reset > out.reset) {
+      out = Standing(r.room(), left, reset)
+    }
+  }
+  out
+}
+
+// ================================================================ giving back
+
+/*
+  `state` when the `n` that passed at `at` weren't used after all, and others
+  came meanwhile. Only what nobody could have used since is given back: a
+  bucket gets what hasn't filled again by itself up to now, or up to the last
+  one who waits.
+*/
+fn given_back(all: Rules, state: List[Int], clock: Int, n: Int, at: Int) -> List[Int] {
+  var out = state
+  let until = later(time_of(state, clock), state[LAST])
+  var p = FIRST
+  for r in all.list {
+    let size = size_at(r, state, p)
+    match r.kind {
+      TokenBucket -> {
+        let back = n * r.interval() - (until - at)
+        if back > 0 {
+          out[p + 1] = out[p + 1] - back
+        }
+      }
+      FixedWindow -> if at >= state[p] and at < state[p] + r.period {
+        out[p + 1] = later(state[p + 1] - n, 0)
+      }
+      SlidingWindow -> for i in 0..state[p] {
+        if state[p + 1 + 2 * i] == r.stamp(at) {
+          out[p + 2 + 2 * i] = later(state[p + 2 + 2 * i] - n, 0)
+        }
+      }
+    }
+    p += size
+  }
+  out
+}
+
+// ================================================================ as text
+
+// The numbers as text, for a store.
+fn to_text(state: List[Int]) -> String {
+  var parts: List[String] = []
+  for n in state {
+    parts.push("{n}")
+  }
+  parts.join(" ")
+}
+
+/*
+  What a store gave, or [] when it isn't what we write: another program's text,
+  or numbers that no limiter writes. The key then starts again.
+*/
+fn from_text(all: Rules, text: String) -> List[Int] {
+  var state: List[Int] = []
+  if text.len() > MOST_TEXT {
+    return []
+  }
+  for part in text.split(" ") {
+    match part.to_int() {
+      some(n) -> state.push(n)
+      none -> return []
+    }
+  }
+  if state.len() < FIRST or state[SHAPE] != all.shape {
+    return []
+  }
+  for i in SEEN..state.len() {
+    if state[i] < -MOST_NUMBER or state[i] > MOST_NUMBER {
+      return []
+    }
+  }
+
+  // As many numbers as the rules say, and none that can't be.
+  var p = FIRST
+  for r in all.list {
+    if p + 2 > state.len() and not (r.kind == "sliding-window" and p < state.len()) {
+      return []
+    }
+    match r.kind {
+      TokenBucket -> if state[p] < 1 {
+        return []
+      }
+      FixedWindow -> if state[p + 1] < 0 or state[p + 1] > MOST_COUNT {
+        return []
+      }
+      SlidingWindow -> if not sound_window(state, p) {
+        return []
+      }
+    }
+    p += size_at(r, state, p)
+  }
+  p == state.len() ? state : []
+}
+
+private fn sound_window(state: List[Int], p: Int) -> Bool {
+  let k = state[p]
+  if k < 0 or k > state.len() or p + 1 + 2 * k > state.len() {
+    return false
+  }
+  for i in 0..k {
+    let count = state[p + 2 + 2 * i]
+    if count < 0 or count > MOST_COUNT {
+      return false
+    }
+  }
+  true
+}
+
+let MOST_TEXT = 4_000_000
+let MOST_NUMBER = 4_500_000_000_000_000_000
+let MOST_COUNT = 1_000_000_000_000

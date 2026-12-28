@@ -1,0 +1,58 @@
+import limit
+
+let CALLS = 1000
+
+// One limiter, a key, always allowed.
+fn bench_allow_1000() -> Int {
+  let l = limit.per_second(1_000_000_000).burst(1_000_000_000)
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.allow("ana") ? 1 : 0
+  }
+  n
+}
+
+fn bench_refused_1000() -> Int {
+  let l = limit.per_day(1)
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.allow("ana") ? 1 : 0
+  }
+  n
+}
+
+fn bench_fixed_1000() -> Int {
+  let l = limit.per_day(1_000_000).kind("fixed-window")
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.allow("ana") ? 1 : 0
+  }
+  n
+}
+
+fn bench_sliding_1000() -> Int {
+  let l = limit.per_day(1_000_000).kind("sliding-window")
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.allow("ana") ? 1 : 0
+  }
+  n
+}
+
+fn bench_two_limits_1000() -> Int {
+  let l = limit.per_second(1_000_000).and(limit.per_day(100_000_000))
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.allow("ana") ? 1 : 0
+  }
+  n
+}
+
+fn bench_ask_1000() -> Int {
+  let l = limit.per_second(1_000_000)
+  var n = 0
+  for _i in 0..CALLS {
+    n += l.ask("ana").left > 0 ? 1 : 0
+  }
+  n
+}

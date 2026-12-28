@@ -1,0 +1,41 @@
+/*
+  store: what is known of the keys, kept somewhere else, so that several
+  programs or servers count together. Redis, a database, files: a type of yours
+  that implements `Store`. The README has one for Redis.
+*/
+
+// What a store has for a key, and what time it is there.
+type Kept {
+  text: String // "": nothing
+  now: Int     // microseconds since 1970, by the store's own clock when it has one
+}
+
+interface Store {
+  // What is there, and the time.
+  fn read(self, key: String) -> Kept!
+
+  // Writes `text` for `ms` milliseconds, but only if `was` is still there (""
+  // for nothing), and says if it did. The two in one step: two servers that
+  // write at once must not both get `true`.
+  fn write(self, key: String, was: String, text: String, ms: Int) -> Bool!
+
+  // Takes the key out.
+  fn forget(self, key: String) -> !
+}
+
+// What happens while the store can't be asked.
+enum WhenDown {
+  CountAlone = "count-alone" // each program counts by itself until it's back
+  LetPass = "let-pass"
+  RefuseAll = "refuse-all"
+}
+
+// A store, and how a limiter uses it.
+type Far {
+  store: Store
+  name: String
+  when_down: WhenDown = CountAlone
+  retry_ms: Int = 1_000              // after a failure it isn't asked for so long
+  tries: Int = 100                   // when others write the same key at the same moment
+  told: (fn(Error) -> Bool)? = none
+}

@@ -1,0 +1,109 @@
+/*
+  reading: limits written as text, from a setting or a file.
+
+    "60/minute"                              60 a minute
+    "10/second burst 20, 1000/day"           both at once
+    "5/15 minutes sliding-window"
+*/
+
+import rules.rule.{Kind, MOST_RULES, Rule}
+
+type Length {
+  name: String
+  ms: Int
+}
+
+let LENGTHS = [
+  Length("day", 86_400_000),
+  Length("hour", 3_600_000),
+  Length("minute", 60_000),
+  Length("second", 1_000),
+]
+
+// The limits of a text. `Invalid` says which part is wrong, and why.
+fn read(text: String) -> List[Rule]! {
+  var out: List[Rule] = []
+  if text.len() > 1_000 {
+    bad("a text of {text.len()} bytes", "it's too long")?
+  }
+  let parts = text.split(",")
+  if parts.len() > MOST_RULES {
+    bad(text.slice(0, 40), "a limiter has at most {MOST_RULES} limits, not {parts.len()}")?
+  }
+  for part in parts {
+    out.push(read_one(part.trim()))
+  }
+  out
+}
+
+private fn read_one(text: String) -> Rule! {
+  let slash = text.find("/") ?? text.len()
+  if slash == text.len() {
+    bad(text, "write how many, a slash, and in how long: 60/minute")?
+  }
+  let most = text.slice(0, slash).trim().replace("_", "").to_int() ?? -1
+  if most < 0 {
+    bad(text, "\"{text.slice(0, slash).trim()}\" isn't a number of 0 or more")?
+  }
+
+  var words: List[String] = []
+  for w in text.slice(slash + 1, text.len()).lower().split(" ") {
+    if w != "" {
+      words.push(w)
+    }
+  }
+  var i = 0
+  var count = 1
+  if words.len() > 0 {
+    match words[0].to_int() {
+      some(n) -> {
+        count = n
+        i = 1
+      }
+      none -> {}
+    }
+  }
+  let unit = i < words.len() ? length_of(words[i]) : 0
+  if unit == 0 or count < 1 or count > 1_000_000_000 {
+    bad(text, "after the slash comes a time: second, minute, hour, day, 15 minutes, 500 ms")?
+  }
+  i += 1
+
+  var r = Rule(most, 0)
+  while i < words.len() {
+    if words[i] == "burst" {
+      r.burst = i + 1 < words.len() ? words[i + 1].to_int() ?? 0 : 0
+      i += 2
+      continue
+    }
+    match Kind.from(words[i]) {
+      ok(k) -> r.kind = k
+      err(_) -> bad(text, "\"{words[i]}\" is neither \"burst\" nor a kind: token-bucket, sliding-window, fixed-window")?
+    }
+    i += 1
+  }
+
+  // Beyond ten years it says so: this only keeps the number small.
+  let ms = count * unit
+  r.period = ms > 1_000_000_000_000 ? 1_000_000_000_000_000_000 : ms * 1_000_000
+  let wrong = r.problem()
+  if wrong != "" {
+    bad(text, wrong)?
+  }
+  r
+}
+
+private fn length_of(word: String) -> Int {
+  match word {
+    "ms", "millisecond", "milliseconds" -> 1
+    "s", "sec", "second", "seconds" -> 1_000
+    "m", "min", "minute", "minutes" -> 60_000
+    "h", "hour", "hours" -> 3_600_000
+    "d", "day", "days" -> 86_400_000
+    _ -> 0
+  }
+}
+
+private fn bad(text: String, why: String) -> ! {
+  Invalid("limit: \"{text}\" isn't a limit: {why}", {"limit": why})
+}

@@ -1,0 +1,42 @@
+// tests/data/go.txt is what Go's x/time/rate answers to 8,000 random questions
+// (tools/compare makes it): a token bucket here answers the same.
+
+import fs
+import limit
+import shared
+
+fn whole(text: String) -> Int {
+  text.to_int() ?? panic("{text} isn't a number")
+}
+
+fn test_a_token_bucket_answers_as_go_does() -> ! {
+  let clock: shared.Table[Int, Int] = shared.table()
+  let follow = fn(l: limit.Limiter) => l.clock(fn() => clock.get(0) ?? 0)
+  var l = limit.every(1)
+  var burst = 1
+  var last = l.ask("x")
+  var asked = 0
+
+  for line in fs.read("tests/data/go.txt").trim().split("\n") {
+    let w = line.split(" ")
+    if w[0] == "new" {
+      burst = whole(w[2])
+      l = follow(limit.every(whole(w[1])).burst(burst))
+      continue
+    }
+    clock.put(0, 1_000_000 + whole(w[1]))
+    asked += 1
+    match w[0] {
+      "allow" -> assert_eq("{asked} {l.allow_many("ana", whole(w[2]))}", "{asked} {w[3]}")
+      "wait" -> {
+        last = l.reserve("ana", whole(w[2]), 1_000_000_000)
+        let us = whole(w[3])
+        assert_eq("{asked} {last.never ? -1 : last.wait_ms}", "{asked} {us < 0 ? -1 : (us + 999) / 1_000}")
+      }
+      "cancel" -> assert(l.give_back(last))
+      "rate" -> l.change(limit.every(whole(w[2])).burst(burst))?
+      _ -> assert_eq("{asked} {l.left("ana")}", "{asked} {w[2]}")
+    }
+  }
+  assert(asked > 7_000)
+}

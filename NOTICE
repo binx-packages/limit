@@ -1,0 +1,8 @@
+limit, a BinX package
+Copyright 2026 Israel Pereira and the BinX contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+tests/data/go.txt, used by the tests only, holds what the Go package
+golang.org/x/time/rate 0.16 answers to random questions (tools/compare makes it).
+No code of it is in this product.

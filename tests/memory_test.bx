@@ -1,0 +1,117 @@
+// Memory: many keys, long keys, and what happens when it's full.
+
+import limit
+import time
+
+fn passing(l: limit.Limiter, key: String, n: Int) -> Int {
+  var passed = 0
+  for _i in 0..n {
+    passed += l.allow(key) ? 1 : 0
+  }
+  passed
+}
+
+fn test_a_flood_of_keys_stays_in_its_memory() {
+  let l = limit.per_hour(3).memory("1 MB")
+  assert(l.allow("ana"))
+  for i in 0..20_000 {
+    let _ = l.allow("made up {i}")
+  }
+  assert(l.bytes() < 1_600_000, "{l.bytes()} bytes")
+
+  // Who was there before notices nothing.
+  assert_eq(passing(l, "ana", 5), 2)
+
+  // A new one shares its place: it may be refused, and never passes more often.
+  assert(passing(l, "rui", 10) <= 3)
+  assert_eq(passing(l, "rui", 10), 0)
+  assert_eq(l.left("rui"), 0)
+
+  // The others are over: there's room again.
+  time.sleep(3_600_000)
+  time.sleep(3_600_000)
+  assert_eq(passing(l, "zoe", 5), 3)
+  assert(l.len() < 5)
+}
+
+// Room again, but a key that shares a place doesn't start again before its time.
+fn test_a_shared_place_is_kept_until_it_is_over() {
+  let l = limit.per_minute(2).memory("1 KB")
+  for i in 0..20 {
+    let _ = l.allow_many("first {i}", 2)
+  }
+  time.sleep(30_000)
+  assert_eq(passing(l, "ana", 5), 2)
+  time.sleep(31_000)
+  assert_eq(passing(l, "new", 5), 2)
+  assert_eq(passing(l, "ana", 5), 2)
+  assert_eq(l.left("ana"), 0)
+  assert_eq(passing(l, "ana", 5), 0)
+}
+
+fn test_refusing_new_keys_when_full() {
+  let l = limit.per_hour(3).memory("2 KB").when_full("refuse")
+  for i in 0..100 {
+    let _ = l.allow("made up {i}")
+  }
+  assert(l.len() < 30)
+  let a = l.ask("ana")
+  assert(not a.allowed)
+  assert_eq(a.wait_ms, 1_000)
+  let done: ! = l.wait_within("ana", 60_000)
+  match done {
+    ok -> panic("it passed")
+    err(e) -> assert_eq(e.message, "limit: the memory for keys is full, and \"ana\" is a new one")
+  }
+  assert(l.allow("made up 1"))
+}
+
+// A sliding window that grows, with the memory full: it remembers fewer
+// moments, and still never lets more pass.
+fn test_a_window_stops_growing_when_memory_is_full() {
+  let l = limit.per_minute(100).kind("sliding-window").and(limit.per_hour(1_000)).memory("1 KB")
+  for i in 0..10 {
+    let _ = l.allow("made up {i}")
+  }
+  let before = l.bytes()
+  var passed = 0
+  for _i in 0..59 {
+    passed += passing(l, "made up 1", 2)
+    time.sleep(1_000)
+  }
+  assert(passed <= 99, "{passed} passed")
+  assert(passed >= 90, "{passed} passed")
+  assert(l.bytes() <= before + 200, "{l.bytes()} bytes, {before} before")
+}
+
+fn test_long_and_odd_keys() {
+  let l = limit.per_hour(2)
+  let long = "x".repeat(1_000_000)
+  assert_eq(passing(l, long, 5), 2)
+  assert_eq(passing(l, long + "y", 5), 2)
+  assert(l.bytes() < 2_000)
+  for key in ["", "é", "\0", "\0crowd 5", "\0sha256 ", "a b\nc"] {
+    assert_eq(passing(l, key, 5), 2)
+    assert_eq(l.left(key), 0)
+    l.forget(key)
+    assert_eq(l.left(key), 2)
+  }
+
+  // In a message there is only a piece of it, that moves no terminal.
+  assert(l.allow_many("\0\n{long}", 2))
+  let done: ! = l.wait_within("\0\n{long}", 0)
+  match done {
+    ok -> panic("it passed")
+    err(e) -> assert(e.message.starts_with("limit: \"{"x".repeat(40)}\" can pass"), e.message)
+  }
+}
+
+fn test_cleaning() {
+  let l = limit.per_second(5)
+  for i in 0..100 {
+    let _ = l.allow("visitor {i}")
+  }
+  time.sleep(5_000)
+  assert(l.clean() > 0)
+  assert_eq(l.bytes(), 0)
+}

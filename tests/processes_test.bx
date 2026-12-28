@@ -1,0 +1,151 @@
+/*
+  Many processes at once: together they never pass more often than one alone.
+  Run with `--seeds 200` for as many orders, and without a seed for real cores.
+*/
+
+import limit
+import shared
+import time
+
+// Asks `times` times, and tells how many passed.
+fn ask(l: limit.Limiter, key: String, times: Int, done: Channel[Int]) {
+  var passed = 0
+  for _i in 0..times {
+    if l.allow(key) {
+      passed += 1
+    }
+  }
+  done.send(passed)
+}
+
+fn together(l: limit.Limiter, processes: Int, times: Int) -> Int {
+  let done: Channel[Int] = channel()
+  for _p in 0..processes {
+    spawn ask(l, "ana", times, done)
+  }
+  var passed = 0
+  for _p in 0..processes {
+    passed += done.receive() ?? 0
+  }
+  passed
+}
+
+fn test_eight_processes_pass_as_often_as_one() {
+  for kind in limit.Kind.all() {
+    let l = limit.per_day(500).kind(kind)
+    assert_eq(together(l, 8, 200), 500)
+    assert_eq(l.left("ana"), 0)
+  }
+  let two = limit.per_day(500).and(limit.per_day(300).kind("sliding-window"))
+  assert_eq(together(two, 8, 100), 300)
+}
+
+fn turn(l: limit.Limiter, id: Int, got: Channel[Int]) {
+  got.send(l.reserve("ana", 1, 1_000_000).at)
+}
+
+// Each gets a turn of its own, evenly apart.
+fn test_reservations_never_share_a_turn() {
+  let l = limit.per_second(100).burst(1)
+  let got: Channel[Int] = channel()
+  for id in 0..50 {
+    spawn turn(l, id, got)
+  }
+  var turns: List[Int] = []
+  for _i in 0..50 {
+    turns.push(got.receive() ?? 0)
+  }
+  turns.sort()
+  for i in 1..50 {
+    assert(turns[i] - turns[i - 1] >= 10_000_000, "{turns[i] - turns[i - 1]} ns")
+  }
+}
+
+fn borrower(l: limit.Limiter, inside: shared.Table[Int, Int], done: Channel[Int]) {
+  var most = 0
+  for _i in 0..50 {
+    let a = l.ask("ana")
+    if a.allowed {
+      let now = inside.update(0, fn(n) => (n ?? 0) + 1) ?? 0
+      most = now > most ? now : most
+      inside.update(0, fn(n) => (n ?? 0) - 1)
+      l.give_back(a)
+    }
+  }
+  done.send(most)
+}
+
+// What everybody gives back is all there again, and was never more.
+fn test_taking_and_giving_back_together() {
+  let l = limit.per_day(3).kind("sliding-window")
+  let inside: shared.Table[Int, Int] = shared.table()
+  let done: Channel[Int] = channel()
+  for _p in 0..8 {
+    spawn borrower(l, inside, done)
+  }
+  for _p in 0..8 {
+    assert((done.receive() ?? 99) <= 3)
+  }
+  assert_eq(l.left("ana"), 3)
+}
+
+fn waiter(l: limit.Limiter, done: Channel[Int]) -> ! {
+  l.wait("ana")
+  done.send(time.now_ms())
+}
+
+fn test_those_who_wait_go_one_by_one() {
+  let l = limit.every(5)
+  let done: Channel[Int] = channel()
+  let start = time.now_ms()
+  for _i in 0..20 {
+    spawn waiter(l, done)
+  }
+  var last = 0
+  for _i in 0..20 {
+    last = done.receive() ?? 0
+  }
+  assert(last - start >= 95, "{last - start} ms")
+}
+
+fn changer(l: limit.Limiter, done: Channel[Int]) -> ! {
+  for n in 1..20 {
+    l.change(limit.per_day(n))
+  }
+  done.send(0)
+}
+
+fn test_changing_while_others_ask() {
+  let l = limit.per_day(1)
+  let done: Channel[Int] = channel()
+  spawn changer(l, done)
+  for _p in 0..4 {
+    spawn ask(l, "ana", 50, done)
+  }
+  var passed = 0
+  for _p in 0..5 {
+    passed += done.receive() ?? 0
+  }
+  assert(passed <= 19, "{passed} passed")
+}
+
+fn seen(s: limit.Sometimes, done: Channel[Int]) {
+  var ran = 0
+  for _i in 0..100 {
+    ran += s.due() ? 1 : 0
+  }
+  done.send(ran)
+}
+
+fn test_sometimes_from_many_processes() {
+  let s = limit.sometimes().each(10)
+  let done: Channel[Int] = channel()
+  for _p in 0..8 {
+    spawn seen(s, done)
+  }
+  var ran = 0
+  for _p in 0..8 {
+    ran += done.receive() ?? 0
+  }
+  assert_eq(ran, 80)
+}

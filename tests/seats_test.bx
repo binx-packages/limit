@@ -1,0 +1,232 @@
+import limit
+import process
+import shared
+import time
+
+fn sleepy(seats: limit.Seats, inside: shared.Table[Int, Int], done: Channel[Int]) -> ! {
+  let most = seats.run_within("ana", 60_000, fn() -> Int {
+    let now = inside.update(0, fn(n) => (n ?? 0) + 1) ?? 0
+    time.sleep(10)
+    inside.update(0, fn(n) => (n ?? 0) - 1)
+    now
+  })
+  done.send(most)
+}
+
+fn test_three_at_the_same_time() {
+  let seats = limit.at_once(3)
+  let inside: shared.Table[Int, Int] = shared.table()
+  let done: Channel[Int] = channel()
+  let start = time.now_ms()
+  for _i in 0..12 {
+    spawn sleepy(seats, inside, done)
+  }
+  var most = 0
+  for _i in 0..12 {
+    let n = done.receive() ?? 0
+    most = n > most ? n : most
+  }
+  assert_eq(most, 3)
+  assert(time.now_ms() - start >= 40)
+  assert_eq(seats.inside("ana"), 0)
+}
+
+fn message(got: limit.Seat!) -> String {
+  match got {
+    ok(_) -> "a seat"
+    err(e) -> match e.kind {
+      Unavailable -> e.message
+      _ -> "another kind"
+    }
+  }
+}
+
+fn test_entering_and_leaving() -> ! {
+  let seats = limit.at_once(2)
+  let a = seats.enter("ana")
+  let b = seats.wait("ana")
+  assert_eq(message(seats.enter("ana")), "limit: every seat is taken")
+  assert_eq(message(seats.wait_within("ana", 0)), "limit: every seat is taken")
+  assert_eq(message(seats.enter("rui")), "a seat")
+  assert_eq(seats.inside("ana"), 2)
+  a.leave()
+  a.leave()
+  assert_eq(seats.inside("ana"), 1)
+  assert_eq(message(seats.enter("ana")), "a seat")
+  b.leave()
+}
+
+fn test_waiting_for_a_seat_and_giving_up() -> ! {
+  let seats = limit.at_once(1)
+  let a = seats.enter("ana")
+  let start = time.now_ms()
+  assert_eq(message(seats.wait_within("ana", 200)), "limit: no seat came free in 200 ms")
+  assert(time.now_ms() - start >= 200)
+  assert_eq(seats.waiting("ana"), 0)
+  a.leave()
+  assert_eq(message(seats.enter("ana")), "a seat")
+}
+
+fn in_line(seats: limit.Seats, id: Int, order: Channel[Int]) -> ! {
+  let seat = seats.wait("ana")
+  order.send(id)
+  seat.leave()
+}
+
+fn test_who_waits_first_gets_it_first() -> ! {
+  let seats = limit.at_once(1)
+  let a = seats.enter("ana")
+  let order: Channel[Int] = channel()
+  for id in 0..200 {
+    spawn in_line(seats, id, order)
+    while seats.waiting("ana") <= id {
+      time.sleep(1)
+    }
+  }
+  a.leave()
+  for id in 0..200 {
+    assert_eq(order.receive(), id)
+  }
+}
+
+fn crash(seats: limit.Seats, got: Channel[Bool], how: Int) -> ! {
+  let _seat = seats.enter("ana")
+  got.send(true)
+  if how == 0 {
+    panic("the oven is on fire")
+  }
+  if how == 1 {
+    time.sleep(1_000_000)
+  }
+}
+
+fn test_a_process_that_ends_gives_its_seat_back() {
+  let seats = limit.at_once(1)
+  let got: Channel[Bool] = channel()
+  for how in 0..3 {
+    let p = spawn crash(seats, got, how)
+    let _ = got.receive()
+    if how == 1 {
+      p.stop()
+    }
+    p.wait()
+    let again = seats.wait_within("ana", 1_000) catch _ {
+      panic("the seat didn't come back")
+    }
+    again.leave()
+  }
+}
+
+fn stay(seats: limit.Seats) -> ! {
+  let _seat = seats.wait("ana")
+}
+
+// Those who are stopped while they wait leave the line.
+fn test_a_long_line_of_people_who_leave() -> ! {
+  let seats = limit.at_once(1)
+  let a = seats.enter("ana")
+  let patient = spawn stay(seats)
+  while seats.waiting("ana") < 1 {
+    time.sleep(1)
+  }
+  for _round in 0..3 {
+    var line: List[Process] = []
+    for _i in 0..60 {
+      line.push(spawn stay(seats))
+    }
+    while seats.waiting("ana") < 61 {
+      time.sleep(1)
+    }
+    for p in line {
+      p.stop()
+    }
+    while seats.waiting("ana") > 1 {
+      time.sleep(1)
+    }
+  }
+  a.leave()
+  patient.wait()
+  assert_eq(message(seats.wait_within("ana", 5_000)), "a seat")
+}
+
+fn test_a_line_that_is_too_long() -> ! {
+  let seats = limit.at_once(1).most_waiting(1)
+  let a = seats.enter("ana")
+  let p = spawn stay(seats)
+  while seats.waiting("ana") < 1 {
+    time.sleep(1)
+  }
+  assert_eq(message(seats.wait("ana")), "limit: every seat is taken, and too many wait already")
+  a.leave()
+  p.wait()
+}
+
+fn test_work_that_fails_gives_its_seat_back() {
+  let seats = limit.at_once(1)
+  let done: Int! = seats.run("ana", fn() -> Int! {
+    NotFound("no such report")
+  })
+  match done {
+    ok(_) -> panic("it worked")
+    err(e) -> assert_eq(e.message, "no such report")
+  }
+  assert_eq(seats.run("ana", fn() => 5) ?? 0, 5)
+}
+
+fn test_more_seats_and_fewer() -> ! {
+  let seats = limit.at_once(0)
+  assert_eq(message(seats.enter("ana")), "limit: every seat is taken")
+  let p = spawn stay(seats)
+  while seats.waiting("ana") < 1 {
+    time.sleep(1)
+  }
+  seats.change(2)
+  p.wait()
+  let a = seats.wait("ana")
+  let b = seats.wait("ana")
+  seats.change(1)
+  a.leave()
+  assert_eq(message(seats.enter("ana")), "limit: every seat is taken")
+  b.leave()
+  assert_eq(message(seats.enter("ana")), "a seat")
+}
+
+fn hear(seats: limit.Seats, heard: Channel[String]) {
+  heard.send(message(seats.wait("ana")))
+}
+
+fn test_closing() -> ! {
+  let seats = limit.at_once(1)
+  let a = seats.enter("ana")
+  let heard: Channel[String] = channel()
+  spawn hear(seats, heard)
+  while seats.waiting("ana") < 1 {
+    time.sleep(1)
+  }
+  seats.close()
+  assert_eq(heard.receive(), "limit: these seats are closed")
+  assert_eq(message(seats.enter("ana")), "limit: these seats are closed")
+  assert_eq(seats.inside("ana"), 0)
+  a.leave()
+}
+
+// test-panic: limit: at_once needs 0 seats or more, not -1
+fn test_fewer_seats_than_none() {
+  let _ = limit.at_once(-1)
+}
+
+// test-panic: limit: 0 or more may wait, not -1
+fn test_a_line_shorter_than_nothing() {
+  let _ = limit.at_once(1).most_waiting(-1)
+}
+
+fn test_a_process_can_have_many_seats() -> ! {
+  let seats = limit.at_once(100)
+  let before = process.stats().processes
+  for _i in 0..500 {
+    seats.enter("ana")?.leave()
+  }
+  assert_eq(seats.inside("ana"), 0)
+  time.sleep(100)
+  assert(process.stats().processes <= before + 2, "{process.stats().processes} processes, {before} before")
+}

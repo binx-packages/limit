@@ -1,0 +1,116 @@
+/*
+  rule: how many may pass, in how long, and how that is counted.
+
+  Times are nanoseconds here; everywhere people write one, it's milliseconds.
+*/
+
+// How the ones who passed are counted.
+enum Kind {
+  // A bucket with room for `burst`, that fills evenly: 60 a minute is one each
+  // second. Whoever was away for a while may take a full bucket at once.
+  TokenBucket = "token-bucket"
+
+  // At most so many in any stretch of that length, wherever it starts.
+  SlidingWindow = "sliding-window"
+
+  // The first one opens a window; at its end everybody starts again. At the
+  // border of two windows, twice as many can pass close together.
+  FixedWindow = "fixed-window"
+}
+
+let MILLISECOND = 1_000_000
+
+// The longest time for a rule: ten years.
+let LONGEST_MS = 315_360_000_000
+
+// The most a full bucket may take to fill, in ns (about 31 years): what is
+// calculated with it fits in an Int until the year 2100.
+let LONGEST_FILL = 1_000_000_000_000_000_000
+
+// So many limits in one, at most: each kind is two bits of Rules.shape.
+let MOST_RULES = 30
+
+// `most` in `period`.
+type Rule {
+  most: Int
+  period: Int
+  kind: Kind = TokenBucket
+  burst: Int = -1  // -1: as many as `most`
+  slices: Int = 60 // a sliding window remembers so many moments
+
+  // The time that one takes in a bucket. Rounded up: never more than allowed.
+  fn interval(self) -> Int {
+    self.most < 1 ? self.period : (self.period - 1) / self.most + 1
+  }
+
+  // How many can pass at once, at most.
+  fn room(self) -> Int {
+    self.kind == TokenBucket and self.burst >= 0 and self.most > 0 ? self.burst : self.most
+  }
+
+  // The time until what was used is free again.
+  fn fill(self) -> Int {
+    self.kind == TokenBucket ? self.room() * self.interval() : self.period
+  }
+
+  // The moment a sliding window writes down for `at`: the end of its slice, so
+  // that nobody is forgotten too early. A small window keeps exact moments.
+  fn stamp(self, at: Int) -> Int {
+    if self.most <= self.slices {
+      return at
+    }
+    let slice = (self.period - 1) / self.slices + 1
+    ((at - 1) / slice + 1) * slice
+  }
+
+  // What is wrong with it, or "".
+  fn problem(self) -> String {
+    if self.most < 0 {
+      return "a limit is 0 or more, not {self.most}"
+    }
+    if self.period < MILLISECOND or self.period / MILLISECOND > LONGEST_MS {
+      return "the time of a limit is from 1 ms to ten years"
+    }
+    if self.slices < 1 or self.slices > 10_000 {
+      return "a sliding window has from 1 to 10,000 slices, not {self.slices}"
+    }
+    if self.burst < -1 or self.burst == 0 {
+      return "a burst is 1 or more: with 0, nobody would ever pass"
+    }
+    if self.burst > 0 and self.kind != TokenBucket {
+      return "a burst is for a token-bucket: a {self.kind} lets its whole number pass at once"
+    }
+    if self.burst > LONGEST_FILL / self.interval() {
+      return "a burst of {self.burst} would take more than thirty years to fill"
+    }
+    ""
+  }
+}
+
+// Every rule of a limiter: who passes, passes all of them.
+type Rules {
+  list: List[Rule]
+  shape: Int                 // which kinds, in order: a number for each list of kinds
+  changes: List[Change] = [] // when `change` changed them, the last ones
+}
+
+// The rules became others at `at`. Before that, `list` were the rules.
+type Change {
+  at: Int
+  list: List[Rule]
+}
+
+// So many changes are remembered, for keys that didn't pass since.
+let MOST_CHANGES = 16
+
+fn rules(list: List[Rule]) -> Rules {
+  var shape = 0
+  for r in list {
+    shape = shape * 4 + match r.kind {
+      TokenBucket -> 1
+      SlidingWindow -> 2
+      FixedWindow -> 3
+    }
+  }
+  Rules(list, shape)
+}

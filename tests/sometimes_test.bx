@@ -1,0 +1,40 @@
+import limit
+import shared
+import time
+
+fn due(s: limit.Sometimes, times: Int) -> List[Int] {
+  var out: List[Int] = []
+  for i in 0..times {
+    if s.due() {
+      out.push(i)
+    }
+  }
+  out
+}
+
+fn test_the_first_and_each() {
+  assert_eq(due(limit.sometimes(), 5), [0])
+  assert_eq(due(limit.sometimes().first(3), 9), [0, 1, 2])
+  assert_eq(due(limit.sometimes().each(4), 10), [0, 4, 8])
+  assert_eq(due(limit.sometimes().first(2).each(5), 11), [0, 1, 5, 10])
+}
+
+fn test_after_a_time() {
+  let s = limit.sometimes().after(1_000)
+  assert_eq(due(s, 5), [0])
+  time.sleep(500)
+  assert_eq(due(s, 5), [])
+  time.sleep(500)
+  assert_eq(due(s, 5), [0])
+}
+
+fn test_running() {
+  let ran: shared.Table[Int, Int] = shared.table()
+  let s = limit.sometimes().each(3)
+  for _i in 0..7 {
+    s.run(fn() {
+      ran.update(0, fn(n) => (n ?? 0) + 1)
+    })
+  }
+  assert_eq(ran.get(0), 3)
+}
