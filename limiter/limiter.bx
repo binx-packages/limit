@@ -61,7 +61,7 @@ let DEAD = 9_223_372_036_854_775_807
 // The bytes that the table counts for a key with a cell, at least, and those
 // that it doesn't see, as the system's memory shows them: a shared.Number.
 let ENTRY = 224
-let CELL = 640
+let CELL = 192
 
 // The notes that a limiter's processes leave for each other.
 let CLEANED = 1 // the table was cleaned a moment ago

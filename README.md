@@ -192,7 +192,7 @@ It reaches every process that has the limiter, at once. What was used stays used
 ## Keys and memory
 
 - **A key goes away by itself** when all of its limit is free again: it's then the same as a new one. It may stay for twice as long as that, and for up to two minutes. Nothing has to be cleaned. `len()` and `bytes()` say how many there are and what they take, and `clean()` frees now what is over. When the memory is full, that happens by itself, once a second.
-- **A key takes about 900 bytes** with one bucket or one fixed window, which is the fast way to keep it. With a sliding window or several limits it takes 300, and a sliding window up to 1.2 KB. The default, 64 MB, holds about 70,000 keys in use at the same time: raise it for more.
+- **A key takes about 450 bytes** with one bucket or one fixed window, which is the fast way to keep it. With a sliding window or several limits it takes 300, and a sliding window up to 1.2 KB. The default, 64 MB, holds about 150,000 keys in use at the same time: raise it for more.
 - **When that is full**, by a visitor who makes up names, for example, those who are already there notice nothing. New keys share 1,024 places, which take up to 1 MB more: they are counted together, so one can be refused for what another did, and never does a key pass more often than allowed. `when_full("refuse")` refuses new keys instead.
 - **A long key** (more than 128 bytes) is kept as its SHA-256.
 
@@ -405,7 +405,7 @@ Buckets count in nanoseconds, with whole numbers. When a rate doesn't divide eve
 ## Limits
 
 - **After `change`, a question takes about 1 µs** instead of 0.02 to 0.08, because the rates are then looked up each time. For customers with other rates, make a limiter for each rate instead.
-- **A key takes about 900 bytes**, of which more than half is the number that processes share.
+- **A key takes about 450 bytes**, of which 128 are the number that processes share.
 - **`single` can lose a few in a crowd**: when more than 500 processes ask in the very same moment, one that comes too late may be counted and refused at once. Never does one too many pass.
 - **A process that is stopped while it waits** leaves its turn unused. Those behind it don't move up.
 - **Very fast buckets**: the time for one is a whole number of nanoseconds, so of 30 million a second (33.3 ns) 29.4 million pass. Under a million a second the difference is less than one in a thousand.
