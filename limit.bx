@@ -6,7 +6,7 @@
     let logins = limit.per_minute(5)
     if not logins.allow("ana") { ... }                 // one key: a user, an address
 
-    let mail = limit.per_second(10).by("mail")         // one limit for the whole program
+    let mail = limit.per_second(10).single()           // one limit for the whole program
     mail.wait()?                                       // sleeps until its turn
 
     let api = limit.per_second(10).and(limit.per_day(1_000))

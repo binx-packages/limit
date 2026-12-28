@@ -1,0 +1,111 @@
+/*
+  packing: what is known of a key in one Int, for the limiters where it fits.
+  An Int can be in a shared.Number, which processes change in one step: that is
+  what makes the question most programs ask cheap.
+
+    token-bucket    gap * 2^62 + generation * 2^59 + full_at
+      full_at       when the bucket is full again, in ns
+      generation    how many times the rates had changed, the last 3 bits of it
+      gap           1: another table says when the last one in line passes
+
+    fixed-window    start * 2^24 + count
+      start         in ms: the window starts with the ms of its first visitor
+
+  0 is a key nobody has used. The rest of the package goes on with the longer
+  list of booking.bx: `unpacked` makes one, `packed` gives the Int back.
+
+  Times count from when the limiter was made, so there is room for eight years.
+*/
+
+import rules.booking
+import rules.rule.{Rule, Rules}
+
+// One more than the largest `full_at`.
+let GENERATION = 576_460_752_303_423_488
+
+// Generations that can be told apart.
+let GENERATIONS = 8
+
+// The mark of a gap.
+let GAP = 4_611_686_018_427_387_904
+
+// One more than the largest count of a window, and as bits.
+let COUNTS = 16_777_216
+let COUNT_BITS = 24
+
+// A bucket that takes longer to fill (4.5 years), and a longer wait, wouldn't
+// leave room for the time.
+let LONGEST_PACKED = 144_115_188_075_855_872
+
+let MS = 1_000_000
+
+// Does what is known of a key fit in an Int, with these rules?
+fn fits(list: List[Rule]) -> Bool {
+  if list.len() != 1 {
+    return false
+  }
+  let r = list[0]
+  match r.kind {
+    TokenBucket -> r.fill() <= LONGEST_PACKED and r.period <= LONGEST_PACKED
+    FixedWindow -> r.most < COUNTS and r.period <= LONGEST_PACKED
+    SlidingWindow -> false
+  }
+}
+
+// The Int for `state`.
+fn packed(all: Rules, state: List[Int]) -> Int {
+  if all.list[0].kind == "fixed-window" {
+    return ((state[booking.FIRST] / MS) << COUNT_BITS) + state[booking.FIRST + 1]
+  }
+  let mark = has_gap(all, state) ? GAP : 0
+
+  // Only a much slower rate makes it so late: 18 years.
+  let full_at = state[booking.FIRST + 1]
+  mark + (all.generation % GENERATIONS) * GENERATION + (full_at < GENERATION ? full_at : GENERATION - 1)
+}
+
+// Does the last one in line pass later than the Int alone would say? So it is
+// when somebody who waited gave the turn back, or a rate changed meanwhile.
+fn has_gap(all: Rules, state: List[Int]) -> Bool {
+  let r = all.list[0]
+  let last = state[booking.LAST]
+  r.kind == "token-bucket" and last > state[booking.SEEN] and last > state[booking.FIRST + 1] - r.fill()
+}
+
+/*
+  The list for `value`. `line` is when the last one passes, for a value with a
+  gap. Else it's what those who wait have in common: the bucket is empty then,
+  so it's full a whole filling later.
+*/
+fn unpacked(all: Rules, value: Int, line: Int, now: Int) -> List[Int] {
+  if value == 0 {
+    return []
+  }
+  if all.list[0].kind == "fixed-window" {
+    let start = (value >> COUNT_BITS) * MS
+    return [all.shape, now, start > now ? start : now, start, value % COUNTS]
+  }
+
+  // The rates it was written with, and since when they were.
+  let full_at = value % GENERATION
+  let changes = all.changes.len()
+  let ago = age(all, value)
+  var r = all.list[0]
+  var since = now
+  if ago > 0 {
+    r = all.changes[changes - ago].list[0]
+    since = changes > ago ? all.changes[changes - ago - 1].at : 0
+  }
+  var last = line > now ? line : now
+  if full_at - r.fill() > last {
+    last = full_at - r.fill()
+  }
+  [all.shape, since, last, r.interval(), full_at]
+}
+
+// How many changes ago a bucket was written.
+private fn age(all: Rules, value: Int) -> Int {
+  let ago = all.generation % GENERATIONS - value / GENERATION % GENERATIONS
+  let past = ago < 0 ? ago + GENERATIONS : ago
+  past > all.changes.len() ? all.changes.len() : past
+}

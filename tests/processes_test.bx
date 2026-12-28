@@ -40,6 +40,62 @@ fn test_eight_processes_pass_as_often_as_one() {
   assert_eq(together(two, 8, 100), 300)
 }
 
+fn ask_one(l: limit.One, n: Int, times: Int, done: Channel[Int]) {
+  var passed = 0
+  for _i in 0..times {
+    if l.allow_many(n) {
+      passed += n
+    }
+  }
+  done.send(passed)
+}
+
+fn one_together(l: limit.One, n: Int, times: Int) -> Int {
+  let done: Channel[Int] = channel()
+  for _p in 0..8 {
+    spawn ask_one(l, n, times, done)
+  }
+  var passed = 0
+  for _p in 0..8 {
+    passed += done.receive() ?? 0
+  }
+  passed
+}
+
+// Without keys, with the first half and the second (limiter.bx, take_sole).
+fn test_eight_processes_without_keys() {
+  let l = limit.per_day(1_000).single()
+  assert_eq(one_together(l, 1, 200), 1_000)
+  assert_eq(l.left(), 0)
+}
+
+// Eight who want half of it each.
+fn test_eight_large_ones_without_keys() {
+  for _i in 0..50 {
+    let l = limit.per_day(1_000).single()
+    assert(l.allow())
+    assert_eq(one_together(l, 450, 2), 900)
+    assert_eq(l.left(), 99)
+  }
+}
+
+// So many at once that more find it half empty than there is room for. A few may
+// be lost then, and never does one too many pass (limiter.bx, take_sole).
+fn test_a_crowd_without_keys() {
+  let l = limit.per_day(1_000).single()
+  assert(l.allow())
+  let done: Channel[Int] = channel()
+  for _p in 0..1_500 {
+    spawn ask_one(l, 1, 2, done)
+  }
+  var passed = 1
+  for _p in 0..1_500 {
+    passed += done.receive() ?? 0
+  }
+  assert(passed <= 1_000 and passed > 400, "{passed} passed")
+  assert_eq(l.left(), 0)
+}
+
 fn turn(l: limit.Limiter, id: Int, got: Channel[Int]) {
   got.send(l.reserve("ana", 1, 1_000_000).at)
 }
@@ -77,16 +133,41 @@ fn borrower(l: limit.Limiter, inside: shared.Table[Int, Int], done: Channel[Int]
 
 // What everybody gives back is all there again, and was never more.
 fn test_taking_and_giving_back_together() {
-  let l = limit.per_day(3).kind("sliding-window")
-  let inside: shared.Table[Int, Int] = shared.table()
+  for kind in limit.Kind.all() {
+    let l = limit.per_day(3).kind(kind)
+    let inside: shared.Table[Int, Int] = shared.table()
+    let done: Channel[Int] = channel()
+    for _p in 0..8 {
+      spawn borrower(l, inside, done)
+    }
+    for _p in 0..8 {
+      assert((done.receive() ?? 99) <= 3)
+    }
+
+    // A bucket gives back all but what it filled by itself meanwhile.
+    time.sleep(1_000)
+    assert(l.left("ana") >= 2)
+  }
+}
+
+// Keys that come and go, while somebody frees the memory of those that are over.
+fn test_cleaning_while_others_ask() {
+  let l = limit.per(5, 2).kind("fixed-window")
+  let b = limit.per_second(1_000).burst(2)
   let done: Channel[Int] = channel()
-  for _p in 0..8 {
-    spawn borrower(l, inside, done)
+  for _p in 0..4 {
+    spawn ask(l, "ana", 300, done)
+    spawn ask(b, "ana", 300, done)
   }
-  for _p in 0..8 {
-    assert((done.receive() ?? 99) <= 3)
+  for _i in 0..100 {
+    l.clean()
+    b.clean()
   }
-  assert_eq(l.left("ana"), 3)
+  var passed = 0
+  for _p in 0..8 {
+    passed += done.receive() ?? 0
+  }
+  assert(passed >= 7)
 }
 
 fn waiter(l: limit.Limiter, done: Channel[Int]) -> ! {

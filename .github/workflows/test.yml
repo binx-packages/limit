@@ -39,6 +39,3 @@ jobs:
       - run: binx test tests/processes_test.bx tests/seats_test.bx tests/store_test.bx tests/memory_test.bx --seeds 200
       - run: binx test tests/processes_test.bx tests/seats_test.bx --sanitize owner --seed 1
       - run: binx test tests/processes_test.bx tests/seats_test.bx
-
-      # The filter for routes, a package of its own.
-      - run: ./throttle/test.sh

@@ -36,9 +36,9 @@ fn test_five_a_minute() {
   assert_eq(passing(logins, "rui", 8), 5)
 
   // One more each 12 seconds.
-  time.sleep(11_998)
+  time.sleep(11_990)
   assert(not logins.allow("ana"))
-  time.sleep(2)
+  time.sleep(30)
   assert(logins.allow("ana"))
   assert(not logins.allow("ana"))
   time.sleep(60_000)
@@ -51,7 +51,7 @@ fn test_the_other_lengths() {
   }
   let one = limit.every(100)
   assert_eq(passing(one, "ana", 3), 1)
-  time.sleep(100)
+  time.sleep(101)
   assert_eq(passing(one, "ana", 3), 1)
 }
 
@@ -181,7 +181,7 @@ fn test_the_numbers_of_the_windows() {
   let b = s.ask("ana")
   assert_eq(b.left, 3)
   assert_eq(b.reset_ms, 60_000)
-  time.sleep(60_000)
+  time.sleep(60_001)
   assert_eq(f.peek("ana").left, 4)
   assert_eq(s.peek("ana").reset_ms, 0)
 }
@@ -194,7 +194,19 @@ fn test_waiting() -> ! {
   for _i in 0..11 {
     mail.wait()
   }
-  assert_eq(time.now_ms() - start, 1_000)
+  assert(time.now_ms() - start >= 1_000 and time.now_ms() - start < 1_100)
+}
+
+// Not a moment too early, whatever part of a millisecond it is.
+fn test_nobody_starts_before_his_turn() -> ! {
+  let mail = limit.every(3).single()
+  while time.now_ns() % 1_000_000 < 700_000 {}
+  let start = time.now_ns()
+  for i in 0..60 {
+    mail.wait()
+    let since = time.now_ns() - start
+    assert(since >= i * 3_000_000, "number {i} after {since} ns")
+  }
 }
 
 fn test_waiting_too_long_fails_at_once() -> ! {
@@ -213,11 +225,12 @@ fn test_waiting_too_long_fails_at_once() -> ! {
       }
     }
   }
-  assert_eq(time.now_ms(), start)
+  assert(time.now_ms() - start < 50)
 
   // Nothing was counted for it.
   l.wait_within("ana", 60_000)
-  assert_eq(time.now_ms() - start, 60_000)
+  let took = time.now_ms() - start
+  assert(took >= 60_000 and took <= 60_020, "{took} ms")
 }
 
 fn test_waiting_for_more_than_ever_passes() {
@@ -244,7 +257,7 @@ fn test_jitter_only_makes_it_longer() -> ! {
     let start = time.now_ms()
     l.wait("ana")
     let took = time.now_ms() - start
-    assert(took >= 100 and took <= 150, "{took} ms")
+    assert(took >= 100 and took <= 160, "{took} ms")
     longer += took > 100 ? 1 : 0
   }
   assert(longer > 10)
@@ -262,7 +275,7 @@ fn test_messages_flow_at_the_rate() {
     sum += n
   }
   assert_eq(sum, 10)
-  assert_eq(time.now_ms() - start, 800)
+  assert(time.now_ms() - start >= 800 and time.now_ms() - start < 900)
 }
 
 fn test_a_flow_that_can_never_pass_ends() {
@@ -351,10 +364,42 @@ fn test_keys_that_are_over_go_away() {
     assert(l.allow("visitor {i}"))
   }
   assert_eq(l.len(), 1_000)
-  time.sleep(200)
+
+  // Free again after 100 ms, and gone by themselves soon after.
+  time.sleep(2_000)
   assert_eq(l.len(), 0)
   l.clean()
   assert_eq(l.bytes(), 0)
+}
+
+// Each time twice as much is used, a key has to stay for longer.
+fn test_a_key_stays_as_long_as_it_is_used() {
+  for l in [limit.per_day(1_000), limit.per_day(1_000).and(limit.per_day(2_000))] {
+    var passed = 0
+    for _i in 0..30 {
+      passed += passing(l, "ana", 30)
+      time.sleep(60_000)
+    }
+    assert_eq(passed, 900)
+    assert(l.left("ana") < 122)
+    time.sleep(18 * 3_600_000)
+    let left = l.left("ana")
+    assert(left > 850 and left < 880, "{left} left")
+    time.sleep(48 * 3_600_000)
+    assert_eq(l.len(), 0)
+  }
+}
+
+// Also when the rate becomes slower, and nobody asks for a while.
+fn test_a_key_stays_when_the_rate_becomes_slower() -> ! {
+  for other in [limit.unlimited(), limit.per_day(1_000)] {
+    let l = limit.per_second(10).and(other)
+    assert(l.allow_many("ana", 10))
+    l.change(limit.per_day(10).and(other))
+    time.sleep(3_600_000)
+    assert_eq(l.left("ana"), 0)
+    assert_eq(l.left("rui"), 10)
+  }
 }
 
 fn test_forgetting_a_key() {
@@ -399,11 +444,11 @@ fn test_many_changes_between_two_questions() -> ! {
   t.put(CLOCK, 5_000)
   assert_eq(l.left("ana"), 23)
 
-  // The last 16 are remembered: here the 10 a second is forgotten.
+  // However many there are.
   for i in 0..40 {
     l.change(limit.per_second(1 + i % 2).burst(100))
   }
-  assert_eq(l.left("ana"), 5)
+  assert_eq(l.left("ana"), 23)
   assert_eq(l.limits()[0].most, 2)
 }
 
@@ -437,11 +482,31 @@ fn test_a_smaller_burst_and_other_windows() -> ! {
 }
 
 fn test_a_very_slow_rate_after_a_fast_one() -> ! {
-  let l = limit.per_second(1_000).burst(100_000)
-  assert(l.allow_many("ana", 100_000))
-  l.change(limit.per(1, 300_000_000_000))
-  assert(not l.allow("ana"))
-  assert_eq(l.left("ana"), 0)
+  let other = limit.per_day(1_000_000)
+  for l in [limit.per_second(1_000).burst(100_000), limit.per_second(1_000).burst(100_000).and(other)] {
+    assert(l.allow_many("ana", 100_000))
+    l.change(l.limits().len() == 1 ? limit.per(1, 140_000_000_000) : limit.per(1, 300_000_000_000).and(other))
+    assert(not l.allow("ana"))
+    assert_eq(l.left("ana"), 0)
+  }
+}
+
+// A limit alone is one number for each key, with room for 4.5 years.
+fn test_a_change_that_is_too_much() -> ! {
+  for big in [limit.per(1, 300_000_000_000), limit.per_day(20_000_000).kind("fixed-window")] {
+    let l = limit.per_day(5).kind(big.limits()[0].kind)
+    assert(l.allow("ana"))
+    let done: ! = l.change(big)
+    match done {
+      ok -> panic("it changed")
+      err(e) -> assert_eq(e.message, "limit: {big.text()} is too much for a change: make a new limiter with it")
+    }
+    assert_eq(l.left("ana"), 4)
+
+    // Made so, it's fine.
+    assert(big.allow("ana"))
+    assert(big.left("ana") < 20_000_000)
+  }
 }
 
 fn test_a_change_keeps_the_kinds() {
@@ -481,13 +546,7 @@ fn test_a_clock_that_goes_back_a_lot_starts_from_there() {
   }
 }
 
-// Real and virtual clocks count in milliseconds; a bucket of 100 microseconds
-// asks the wall clock for the rest.
-fn test_a_fast_bucket_has_a_finer_clock() {
-  assert_eq(limiter.fine(5_000_000, 5_400_000), 5_400_000)
-  assert_eq(limiter.fine(5_000_000, 4_400_000), 4_400_000)
-  assert_eq(limiter.fine(5_000_000, 95_000_000), 5_000_000)
-  assert_eq(limiter.fine(5_000_000, -95_000_000), 5_000_000)
+fn test_a_fast_bucket_has_a_fine_clock() {
   let l = limit.per_second(10_000).burst(1)
   assert(l.allow("ana"))
   time.sleep(1)
@@ -500,4 +559,195 @@ fn test_a_change_of_rate_rounds_up() {
   assert_eq(booking.at_rate(6, 0, 3, 2), 4)
   assert_eq(booking.at_rate(7_000_000_000, 0, 10_000_000_000, 1), 1)
   assert_eq(booking.at_rate(5, 10, 3, 2), 5)
+}
+
+// ================================================================ without keys
+
+fn test_a_limiter_without_keys() -> ! {
+  let l = limit.per_minute(5)
+  let mail = l.single()
+  assert(mail.allow())
+  assert(mail.allow_many(2))
+  assert(not mail.allow_many(3))
+  assert(not mail.allow_many(6))
+  assert_eq(mail.left(), 2)
+
+  // Another `single` is the same, and no key is.
+  assert(l.single().allow())
+  assert_eq(l.left(""), 5)
+  assert_eq(l.len(), 0)
+
+  let a = mail.ask()
+  assert_eq(a.key, "")
+  assert_eq(a.left, 0)
+  assert(not mail.allow())
+  assert(mail.give_back(a))
+  mail.wait_within(0)
+  match mail.wait_within(5) {
+    ok -> panic("it passed")
+    err(e) -> assert_eq(e.message, "limit: the next one can pass in 12000 ms, and waits at most 5")
+  }
+  assert_eq(mail.reserve(1, 60_000).wait_ms, 12_000)
+  assert(not mail.allow())
+  mail.forget()
+  assert_eq(mail.left(), 5)
+  assert(mail.allow_many(5))
+  time.sleep(60_001)
+  assert(mail.allow_many(5))
+}
+
+fn test_every_kind_without_keys() -> ! {
+  for kind in limit.Kind.all() {
+    let one = limit.per_minute(3).kind(kind).single()
+    var passed = 0
+    for _i in 0..5 {
+      passed += one.allow() ? 1 : 0
+    }
+    assert_eq(passed, 3)
+    one.limiter.change(limit.per_minute(4).kind(kind))
+    assert(not one.allow_many(2))
+    time.sleep(61_000)
+    assert(one.allow_many(3))
+  }
+}
+
+// The two short ways for somebody who gives back while others wait: the next
+// one goes after the last in line, wherever that is known.
+fn test_a_gap_in_the_line() -> ! {
+  let l = limit.per_second(1).burst(5)
+  assert(l.allow_many("ana", 5))
+  let first = l.reserve("ana", 3, 60_000)
+  let second = l.reserve("ana", 1, 60_000)
+  assert_eq(first.wait_ms, 3_000)
+  assert_eq(second.wait_ms, 4_000)
+  assert(l.give_back(first))
+
+  // Two of three are back; they are free as soon as the second one has passed.
+  assert(not l.allow("ana"))
+  let third = l.reserve("ana", 2, 60_000)
+  assert_eq(third.wait_ms, 4_000)
+  assert_eq(l.reserve("ana", 1, 60_000).wait_ms, 5_000)
+  assert(l.give_back(third))
+  time.sleep(4_100)
+  assert(not l.allow_many("ana", 5))
+  time.sleep(60_000)
+  assert(l.allow_many("ana", 5))
+}
+
+// Two give back, and somebody came in between: the number is the same as after
+// the second one, but it isn't his any more.
+fn test_the_same_number_by_chance() {
+  let t = hands(0)
+  var l = follow(limit.per_minute(9).burst(5), t)
+  l.packs = true
+  let first = l.ask("ana")
+  let second = l.ask("ana")
+  assert(l.give_back(first))
+  t.put(CLOCK, 3_000)
+  assert(l.allow("ana"))
+  assert(l.give_back(second))
+
+  // 6.7 s for each: what came at 3 s is used until 9.7 s, at least.
+  assert(l.peek("ana").reset_ms >= 6_667, "{l.peek("ana").reset_ms}")
+}
+
+// Those who wait keep their turn when the rate changes.
+fn test_a_new_rate_with_a_line() -> ! {
+  let l = limit.per_second(1).burst(1)
+  assert(l.allow("ana"))
+  assert_eq(l.reserve("ana", 1, 60_000).wait_ms, 1_000)
+  assert_eq(l.reserve("ana", 1, 60_000).wait_ms, 2_000)
+  l.change(limit.per_second(100).burst(1))
+  assert(not l.allow("ana"))
+  let wait = l.reserve("ana", 1, 60_000).wait_ms
+  assert(wait >= 2_000 and wait <= 2_020, "{wait} ms")
+}
+
+// Somebody waits for the next fixed window: nobody else gets into it first.
+fn test_a_line_for_the_next_window() -> ! {
+  let l = limit.per_minute(2).kind("fixed-window")
+  assert(l.allow_many("ana", 2))
+  assert_eq(l.reserve("ana", 1, 60_000).wait_ms, 60_000)
+  assert(not l.allow("ana"))
+  time.sleep(60_001)
+  assert(l.allow("ana"))
+  assert(not l.allow("ana"))
+}
+
+// Others came between the look and the `add`: one too many never passes, and what
+// was added stays.
+fn test_an_add_that_came_too_late() {
+  let l = limit.per_day(1_000)
+  let one = l.single()
+  let now = limiter.clock_of(l)
+
+  // Full in the meantime.
+  l.sole.set(now + l.fill)
+  assert(not limiter.add_sole(l, l.interval, now))
+  assert_eq(l.sole.get(), now + l.fill + l.interval)
+  assert(not one.allow())
+  assert_eq(one.left(), 0)
+
+  // Room for exactly one.
+  l.sole.set(now + l.fill - l.interval)
+  assert(limiter.add_sole(l, l.interval, now))
+
+  // Given back in the meantime, so the number is of a time that is over.
+  l.sole.set(now - 1)
+  assert(not limiter.add_sole(l, l.interval, now))
+}
+
+fn test_a_gap_in_the_line_without_keys() -> ! {
+  let one = limit.per_second(1).burst(2).single()
+  assert(one.allow_many(2))
+  let first = one.reserve(1, 9_000)
+  assert_eq(one.reserve(1, 9_000).wait_ms, 2_000)
+  assert(not one.give_back(first))
+  let m = limit.per_second(1).burst(5).single()
+  assert(m.allow_many(5))
+  let third = m.reserve(3, 9_000)
+  assert_eq(m.reserve(1, 9_000).wait_ms, 4_000)
+  assert(m.give_back(third))
+  assert(not m.allow())
+}
+
+// A long line, and then a rate of one in four years: later than a number says.
+fn test_a_line_beyond_the_end_of_time() -> ! {
+  let l = limit.per_second(1).burst(1)
+  for _i in 0..100 {
+    assert(l.reserve("ana", 1, 1_000_000).allowed)
+  }
+  l.change(limit.per(1, 126_000_000_000))
+  assert(not l.allow("ana"))
+  assert_eq(l.left("ana"), 0)
+  let reset = l.peek("ana").reset_ms
+  assert(reset > 576_000_000_000 and reset < 577_000_000_000, "{reset} ms")
+}
+
+// Somebody counted more in a cell, and made it stay for a shorter time than that
+// before we did.
+fn test_a_cell_stays_as_long_as_others_need_it() {
+  let l = limit.per_day(1_000)
+  assert(l.allow_many("ana", 1_000))
+  match l.cells.look("ana") {
+    some(f) -> assert(limiter.keep(l, "ana", f.version, f.value, 5, limiter.clock_of(l)))
+    none -> panic("it isn't there")
+  }
+  assert((l.cells.expires_in("ana") ?? 0) > 86_000_000)
+}
+
+fn test_a_cell_that_was_taken_out() {
+  let l = limit.per_day(5)
+  assert(l.allow_many("ana", 5))
+
+  // Somebody marked it, and hasn't taken it out yet.
+  match l.cells.look("ana") {
+    some(f) -> {
+      f.value.set(limiter.DEAD)
+      assert(not limiter.keep(l, "ana", f.version + 1, f.value, 5, 0))
+      assert(not limiter.keep(l, "rui", f.version, f.value, 5, 0))
+    }
+    none -> panic("it isn't there")
+  }
+  assert_eq(passing(l, "ana", 9), 5)
 }

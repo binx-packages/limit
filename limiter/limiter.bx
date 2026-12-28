@@ -6,6 +6,10 @@
   wrote in between; else it starts over. So nobody waits for another process,
   and never do more pass than allowed. Who is refused writes nothing.
 
+  For one token bucket, or one fixed window, that is a single Int
+  (rules/packing.bx). Each key then has a shared.Number, its cell, and the table
+  only says where it is: `allow` finds the cell, and changes it in one step.
+
   In this file:
     Answer      what a limiter says, with its numbers
     Limiter     settings, then what programs call
@@ -16,6 +20,7 @@ import crypto
 import limiter.store.{Far, Store, WhenDown}
 import math
 import rules.booking
+import rules.packing.{COUNTS, COUNT_BITS, GAP, GENERATION, LONGEST_PACKED, MS}
 import rules.reading.{LENGTHS}
 import rules.rule.{Change, Kind, MOST_CHANGES, MOST_RULES, Rule, Rules, rules}
 import shared
@@ -35,19 +40,32 @@ let SHARED_PLACES = 1024
 // A longer key is kept as its SHA-256: a visitor can't fill the memory with it.
 let LONGEST_KEY = 128
 
-// The longest that somebody can wait, in ns (31 years).
-let FOREVER = 1_000_000_000_000_000_000
+// The longest that somebody can wait, in ns (4.5 years).
+let FOREVER = LONGEST_PACKED
+
+// A moment that never comes.
+let NEVER = 9_223_372_036_854_775_807
 
 // A full table is cleaned at most this often, in ns.
 let CLEAN_EVERY = 1_000_000_000
 
-// A bucket that empties faster than this needs a finer clock than one of ms.
-let FAST_BUCKET = 10_000_000
+// A bucket is large for who takes less than this part of it: see `take_sole`.
+let LARGE = 1_000
+
+// What is used for a shorter time than this, in ns, never makes a cell stay longer.
+let CALM = 60_000_000_000
+
+// What a cell holds when it was taken out of the table: too large for any other.
+let DEAD = 9_223_372_036_854_775_807
+
+// The bytes that the table counts for a key with a cell, at least, and those
+// that it doesn't see, as the system's memory shows them: a shared.Number.
+let ENTRY = 224
+let CELL = 640
 
 // The notes that a limiter's processes leave for each other.
-let CROWDED = 1 // some new keys share a place
-let CLEANED = 2 // the table was cleaned a moment ago
-let DOWN = 3    // the store failed a moment ago
+let CLEANED = 1 // the table was cleaned a moment ago
+let DOWN = 2    // the store failed a moment ago
 
 // What the places of new keys that share start with, and those a program
 // counted alone while its store was down (only in an Answer).
@@ -86,7 +104,28 @@ type Answer {
 
 type Limiter {
   rules: Rules
-  table: shared.Table[String, List[Int]]
+
+  // What is known of the keys: in `cells` when it fits in an Int, else in
+  // `lists`. A limiter without keys has one cell, `sole` (see `single`), whose
+  // name nobody can choose as a key.
+  packs: Bool
+  cells: shared.Table[String, shared.Number]
+  lists: shared.Table[String, List[Int]]
+  sole: shared.Number
+  sole_name: String
+
+  // When the last one in a line passes, for a cell with a gap (packing.bx).
+  lines: shared.Table[String, Int]
+
+  // 1 when the rates aren't the first ones any more: `take` stands aside.
+  changed: shared.Number
+
+  // How often a cell became less than it was, but for the last one undone. An
+  // equal number then doesn't say that nobody came: see `give_back`.
+  returns: shared.Number
+
+  // Until this moment some new keys share a place.
+  crowd: shared.Number
   changes: shared.Table[Int, Rules]
   notes: shared.Table[Int, Int]
   most_bytes: Int = 67_108_864
@@ -95,8 +134,14 @@ type Limiter {
   time_from: (fn() -> Int)? = none
   jitter_ms: Int = 0
   salt: String
-  quick: Bool // one bucket in this program's memory: see turn_quick
-  ahead: Int  // fast buckets: the wall clock minus the steady one, in ns
+  zero: Int // times count from here
+
+  // For `take`: which one, and the numbers of the one rule.
+  short_way: Way
+  most: Int
+  interval: Int // or the length of the window
+  fill: Int
+  calm: Int
 
   // ------------------------------------------------ settings
   // Each gives a new limiter, where nobody has passed yet.
@@ -173,8 +218,7 @@ type Limiter {
   fn clock(self, now_ms: fn() -> Int) -> Limiter {
     var out = self.with_rules(self.rules.list)
     out.time_from = now_ms
-    out.quick = false
-    out
+    out.plain()
   }
 
   // Counts in `store`, together with every program that uses it. `name` goes
@@ -182,8 +226,7 @@ type Limiter {
   fn on(self, store: Store, name: String) -> Limiter {
     var out = self.with_rules(self.rules.list)
     out.far = Far(store, name)
-    out.quick = false
-    out
+    out.plain()
   }
 
   // What to do while the store can't be asked: "count-alone" (the default),
@@ -235,12 +278,21 @@ type Limiter {
     out.far = self.far
     out.time_from = self.time_from
     out.jitter_ms = self.jitter_ms
-    match self.far {
-      some(_) -> out.quick = false
+    out.plain()
+  }
+
+  // Another clock may go back, and only a list says so. A store has its own way.
+  private fn plain(self) -> Limiter {
+    var out = self
+    match self.time_from {
+      some(_) -> {
+        out.packs = false
+        out.short_way = NoWay
+      }
       none -> {}
     }
-    match self.time_from {
-      some(_) -> out.quick = false
+    match self.far {
+      some(_) -> out.short_way = NoWay
       none -> {}
     }
     out
@@ -255,13 +307,11 @@ type Limiter {
 
   // May `n` pass, all of them or none? 0 always may; less than 0 never.
   fn allow_many(self, key: String, n: Int) -> Bool {
-    if self.quick and n > 0 {
-      match self.turn_quick(key, n) {
-        some(passes) -> return passes
-        none -> {}
-      }
+    match self.take(key, n) {
+      Passes -> true
+      Refused -> false
+      Unsure -> self.turn(key, n, 0).step.passes
     }
-    self.turn(key, n, 0).step.passes
   }
 
   // `allow`, with the numbers: what is left, and when to come back.
@@ -306,19 +356,28 @@ type Limiter {
   }
 
   private fn wait_for(self, key: String, n: Int, most: Int) -> ! {
+    if self.take(key, n) == Passes {
+      return
+    }
     let t = self.turn(key, n, most)
     let ms = up_to_ms(t.step.at - t.step.now)
     if t.step.never {
       return Invalid("limit: {n} at once never pass here: at most {self.at_once()} do", {"n": "at most {self.at_once()}"})
     }
     if t.no_room {
-      return Unavailable("limit: the memory for keys is full, and {shown(key)} is a new one", {"retry_ms": "{ms}"})
+      return Unavailable("limit: the memory for keys is full, and {self.named(key)} is a new one", {"retry_ms": "{ms}"})
     }
     if not t.step.passes {
-      return Unavailable("limit: {shown(key)} can pass in {ms} ms, and waits at most {most / 1_000_000}", {"retry_ms": "{ms}"})
+      return Unavailable("limit: {self.named(key)} can pass in {ms} ms, and waits at most {most / 1_000_000}", {"retry_ms": "{ms}"})
     }
     if ms > 0 {
+      let start = time.now_ns() + t.step.at - t.step.now
       time.sleep(ms + (self.jitter_ms > 0 ? math.random_int(0, self.jitter_ms) : 0))
+
+      // A sleep goes by whole milliseconds, and can end a part of one too early.
+      while time.now_ns() < start {
+        time.sleep(1)
+      }
     }
   }
 
@@ -346,22 +405,36 @@ type Limiter {
     }
     let place = a.place.starts_with(ALONE) ? a.place.slice(ALONE.len(), a.place.len()) : a.place
     while true {
-      match self.table.look(place) {
-        some(f) -> {
-          let next = without(all, f.value, self.now(), a)
-          if next == f.value {
-            return false
-          }
-          let done = if next.len() == 0 {
-            self.table.drop(place, f.version)
-          } else {
-            self.table.write(place, next, self.life(all, next, self.now()), f.version) > 0
-          }
-          if done {
-            return true
-          }
+      let held = self.held(place)
+      if not held.here {
+        return false
+      }
+
+      // Nobody came since: as it was before.
+      let same = if self.packs {
+        held.number == a.after[0] and self.returns.get() == a.after[1]
+      } else {
+        held.list == a.after
+      }
+      if same {
+        if self.put_back(place, a.before, held) {
+          return true
         }
-        none -> return false
+        continue
+      }
+      let now = self.now()
+      let all = self.current()
+      let state = booking.settled(all, self.state_of(all, place, held, now), now)
+      if state.len() == 0 {
+        return false
+      }
+      let next = booking.given_back(all, state, a.n, a.at)
+      if next == state {
+        return false
+      }
+      self.returns.add(1)
+      if self.save(all, place, next, now, held) {
+        return true
       }
     }
   }
@@ -371,36 +444,76 @@ type Limiter {
   // `key` starts again, as if it had never passed.
   fn forget(self, key: String) {
     match self.far {
-      some(f) -> f.store.forget(place_in(f, key)) catch e {
+      some(f) -> f.store.forget(self.place_in(f, key)) catch e {
         self.failed(f, e)
       }
       none -> {}
     }
-    self.table.forget(short(key))
+    let place = self.short(key)
+    self.lists.forget(place)
+    self.returns.add(1)
+    while true {
+      let held = self.held(place)
+      match held.cell {
+        some(c) -> if c.swap(held.number, 0) {
+          return
+        }
+        none -> return
+      }
+    }
   }
 
   // This limiter for one key: `let mail = limit.per_second(10).by("mail")`,
   // then `mail.allow()`.
   fn by(self, key: String) -> One {
-    One(self, key)
+    One(self, key, false)
   }
 
-  // The keys in this program's memory. One that hasn't passed for so long that
-  // all is free again isn't there any more.
+  /*
+    This limiter without keys, for what the whole program shares: the quickest
+    there is.
+
+      let mail = limit.per_second(10).single()
+      mail.wait()?
+
+    Every `single` of a limiter is the same one.
+  */
+  fn single(self) -> One {
+    One(self, self.sole_name, true)
+  }
+
+  // The keys in this program's memory. One that nobody asked about for so long
+  // that all is free again isn't there any more, or soon won't be.
   fn len(self) -> Int {
-    self.table.len()
+    self.cells.len() + self.lists.len()
   }
 
   // The memory they take, in bytes.
   fn bytes(self) -> Int {
-    self.table.bytes()
+    self.packs ? self.cells.bytes() / ENTRY * (ENTRY + CELL) : self.lists.bytes()
   }
 
   // Frees the memory of the keys that are over, and says how many. Each new
   // key frees a few by itself: this frees the rest now.
   @ignorable
   fn clean(self) -> Int {
-    self.table.clean()
+    var freed = self.cells.clean() + self.lists.clean()
+    let now = self.packs ? self.now() : 0
+    for place in self.cells.keys() {
+      match self.cells.look(place) {
+        some(f) -> {
+          let v = f.value.get()
+
+          // Marked first: nobody counts in a cell that is taken out.
+          if v < GAP and lasts(self, v, now) <= 0 and f.value.swap(v, DEAD) {
+            self.cells.drop(place, f.version)
+            freed += 1
+          }
+        }
+        none -> {}
+      }
+    }
+    freed
   }
 
   // ------------------------------------------------ changing
@@ -414,16 +527,43 @@ type Limiter {
     if other.rules.shape != self.rules.shape {
       return Invalid("limit: a change keeps the kinds of the limits: {self.text()} can't become {other.text()}")
     }
-    let at = self.now()
+    let to = other.current().list
+    if self.packs and not packing.fits(to) {
+      return Invalid("limit: {other.text()} is too much for a change: make a new limiter with it")
+    }
     self.changes.update(0, fn(old) {
       let was = old ?? self.rules
-      var next = Rules(other.current().list, was.shape, was.changes)
-      next.changes.push(Change(at, was.list))
+      var next = Rules(to, was.shape, was.changes, was.generation + 1)
+      next.changes.push(Change(self.now(), was.list))
       if next.changes.len() > MOST_CHANGES {
         next.changes.remove_at(0)
       }
       next
     })
+
+    // `take` goes by the first rates.
+    self.changed.set(1)
+    self.convert()
+  }
+
+  // Writes each key with the rates of now. A slower one is used for longer, and
+  // has to stay for longer. (And packing.bx only tells 8 changes apart.)
+  private fn convert(self) {
+    var places = self.packs ? self.cells.keys() : self.lists.keys()
+    if self.packs {
+      places.push(self.sole_name)
+    }
+    for place in places {
+      while true {
+        let held = self.held(place)
+        let all = self.current()
+        let now = self.now()
+        let state = booking.settled(all, self.state_of(all, place, held, now), now)
+        if state.len() == 0 or self.save(all, place, state, now, held) {
+          break
+        }
+      }
+    }
   }
 
   // The limits it has now, as `limit.read` reads them.
@@ -450,16 +590,7 @@ type Limiter {
   }
 
   private fn now(self) -> Int {
-    match self.time_from {
-      some(f) -> f() * 1_000_000
-      none -> {
-        let steady = time.now_ms() * 1_000_000
-        if self.ahead == 0 {
-          return steady
-        }
-        fine(steady, time.now().ns - self.ahead)
-      }
-    }
+    clock_of(self)
   }
 
   // The most that can pass at once.
@@ -483,94 +614,253 @@ type Limiter {
       some(f) -> return self.turn_far(f, all, key, n, most)
       none -> {}
     }
-    self.turn_here(all, key, n, most)
+    self.turn_here(key, n, most)
   }
+
+  // ------------------------------------------------ the short way
 
   /*
-    What most programs ask, most of the time, in half the time of `turn`: one
-    bucket at its first rate, nobody waiting, and room for a new key. `none`
-    when it's anything else, or another process was faster.
-  */
-  private fn turn_quick(self, key: String, n: Int) -> Bool? {
-    if key.len() > LONGEST_KEY or key.starts_with("\0") or self.changes.version_of(0) != 0 {
-      return none
-    }
-    let r = self.rules.list[0]
-    let interval = r.interval()
-    let room = r.room()
-    if n > room {
-      return none
-    }
+    What most programs ask, most of the time: one rule at its first rate, in
+    this program's memory, and room for a new key. `Unsure` for anything else:
+    `turn` knows.
 
-    var full_at = 0
-    var version = 0
-    var now = 0
-    match self.table.look(key) {
-      some(f) -> {
-        now = self.now()
-        if now < f.value[booking.SEEN] or now < f.value[booking.LAST] {
-          return none
-        }
-        full_at = f.value[booking.FIRST + 1]
-        version = f.version
-      }
-      none -> {
-        if self.table.bytes() >= self.most_bytes or self.notes.has(CROWDED) {
-          return none
-        }
-        now = self.now()
-      }
+    The clock is read before the cell. So it's never later than it should be, and
+    when somebody changes the cell meanwhile there's less to do again.
+  */
+  private fn take(self, key: String, n: Int) -> Short {
+    if n < 1 or n > self.most {
+      return Unsure
     }
-    let next = (full_at > now ? full_at : now) + n * interval
-    if next - now > room * interval {
-      return false
+    match self.short_way {
+      Bucket -> self.take_bucket(key, n)
+      Window -> self.take_window(key, n)
+      NoWay -> Unsure
     }
-    self.table.write(key, [1, now, now, interval, next], shared.Life(ms: up_to_ms(next - now) + 1), version) > 0 ? true : none
   }
 
-  private fn turn_here(self, all: Rules, key: String, n: Int, most: Int) -> Turn {
-    var place = short(key)
+  private fn take_bucket(self, key: String, n: Int) -> Short {
+    if key.len() > LONGEST_KEY or (key.len() > 0 and key.byte(0) == 0) {
+      return key == self.sole_name ? take_sole(self, n) : Unsure
+    }
+    if self.changed.get() > 0 {
+      return Unsure
+    }
+    let now = time.now_ns() - self.zero
     while true {
-      match self.table.look(place) {
-        some(f) -> {
-          let now = self.now()
-          let state = booking.settled(all, f.value, now)
-          var step = booking.book(all, state, now, n, most)
-          if step.passes {
-            if step.state.len() > f.value.len() and self.is_full() {
-              step.state = booking.shorter(all, step.state)
-            }
-            if self.table.write(place, step.state, self.life(all, step.state, step.now), f.version) == 0 {
-              continue
-            }
-          } else if booking.is_moved(f.value, state) {
-            let _ = self.table.write(place, state, self.life(all, state, now), f.version)
+      match self.cells.get(key) {
+        some(cell) -> while true {
+          let full_at = cell.get()
+          if full_at >= GENERATION {
+            return Unsure
           }
-          return Turn(step, place, state, all)
+          let before = full_at > now ? full_at - now : 0
+          let after = before + n * self.interval
+          if after > self.fill {
+            return Refused
+          }
+
+          // Now and then, when twice as much is used as ever before, the cell
+          // has to stay for longer: see `keep`.
+          if after > self.calm and (before ^ after) > before {
+            return Unsure
+          }
+          if cell.swap(full_at, now + after) {
+            return Passes
+          }
         }
         none -> {
-          let step = booking.book(all, [], self.now(), n, most)
-          if not step.passes {
-            return Turn(step, place, [], all)
+          if self.no_place(now) {
+            return Unsure
           }
-          let life = self.life(all, step.state, step.now)
-          let shares = place.starts_with(CROWD)
-          if not shares and (self.is_crowded(key) or self.is_full()) {
-            if self.full == "refuse" {
-              return Turn(booking.Step(false, now: step.now, at: step.now + CLEAN_EVERY), place, [], all, no_room: true)
-            }
-            place = self.crowd_of(key)
-            continue
-          }
-          if self.table.write(place, step.state, life, 0) > 0 {
-            if shares {
-              self.crowd_for(life.ms)
-            }
-            return Turn(step, place, [], all)
+          let after = n * self.interval
+          if self.cells.write(key, shared.number(now + after), idle_for(self, after), 0) > 0 {
+            return Passes
           }
         }
       }
     }
+  }
+
+  private fn take_window(self, key: String, n: Int) -> Short {
+    if key.len() > LONGEST_KEY or (key.len() > 0 and key.byte(0) == 0) {
+      return Unsure
+    }
+    if self.changed.get() > 0 {
+      return Unsure
+    }
+    let now = (time.now_ns() - self.zero) / MS
+    let length = self.interval / MS
+    while true {
+      match self.cells.get(key) {
+        some(cell) -> while true {
+          let v = cell.get()
+          var start = v >> COUNT_BITS
+          var count = v % COUNTS
+
+          // Somebody waits for the next window.
+          if start > now {
+            return Unsure
+          }
+          if now >= start + length {
+            start = now
+            count = 0
+          }
+          if count + n > self.most {
+            return Refused
+          }
+          if cell.swap(v, (start << COUNT_BITS) + count + n) {
+            return Passes
+          }
+        }
+        none -> {
+          if self.no_place(now * MS) {
+            return Unsure
+          }
+          if self.cells.write(key, shared.number((now << COUNT_BITS) + n), idle_for(self, self.fill), 0) > 0 {
+            return Passes
+          }
+        }
+      }
+    }
+  }
+
+  // No room for a new key, or it may share a place?
+  private fn no_place(self, now: Int) -> Bool {
+    self.crowd.get() > now or self.bytes() >= self.most_bytes
+  }
+
+  // ------------------------------------------------ the whole way
+
+  private fn turn_here(self, key: String, n: Int, most: Int) -> Turn {
+    var place = self.short(key)
+    while true {
+      // The rules after the key: then they know the rates it was written with.
+      let returns = self.returns.get()
+      let held = self.held(place)
+      let all = self.current()
+      let now = self.now()
+      let was = self.state_of(all, place, held, now)
+      let state = booking.settled(all, was, now)
+      var step = booking.book(all, state, now, n, most)
+      var t = Turn(step, place, state, all, old: self.raw(held))
+      if not step.passes {
+        if booking.is_moved(was, state) {
+          let _ = self.save(all, place, state, now, held)
+        }
+        return t
+      }
+      let shares = place.starts_with(CROWD)
+      if held.here {
+        if not self.packs and step.state.len() > was.len() and self.is_full() {
+          step.state = booking.shorter(all, step.state)
+          t.step = step
+        }
+      } else if not shares and key != self.sole_name and (self.is_crowded(key) or self.is_full()) {
+        if self.full == "refuse" {
+          t.step = booking.Step(false, now: step.now, at: step.now + CLEAN_EVERY)
+          t.no_room = true
+          return t
+        }
+        place = self.crowd_of(key)
+        continue
+      }
+      if self.save(all, place, step.state, step.now, held) {
+        if shares {
+          self.crowd_for(all, step.state, step.now)
+        }
+        t.new = self.packs ? [packing.packed(all, step.state), returns] : step.state
+        return t
+      }
+    }
+  }
+
+  // What is there for a place.
+  private fn held(self, place: String) -> Held {
+    if not self.packs {
+      return match self.lists.look(place) {
+        some(f) -> Held(true, version: f.version, list: f.value)
+        none -> Held(false)
+      }
+    }
+    if place == self.sole_name {
+      return Held(true, number: self.sole.get(), cell: self.sole)
+    }
+    while true {
+      match self.cells.find(place) {
+        some(f) -> {
+          let v = f.value.get()
+          if v != DEAD {
+            return Held(true, version: f.version, number: v, cell: f.value)
+          }
+          self.cells.drop(place, f.version)
+        }
+        none -> return Held(false)
+      }
+    }
+  }
+
+  // The same as an Answer keeps it.
+  private fn raw(self, held: Held) -> List[Int] {
+    self.packs and held.number != 0 ? [held.number] : held.list
+  }
+
+  // The same as the list that booking.bx reads.
+  private fn state_of(self, all: Rules, place: String, held: Held, now: Int) -> List[Int] {
+    if not self.packs {
+      return held.list
+    }
+    let line = held.number >= GAP ? self.lines.peek(place) ?? 0 : 0
+    packing.unpacked(all, held.number, line, now)
+  }
+
+  // Writes a state, if nobody wrote since `held`. Did it?
+  private fn save(self, all: Rules, place: String, state: List[Int], now: Int, held: Held) -> Bool {
+    if not self.packs {
+      return self.lists.write(place, state, self.life(all, state, now), held.version) > 0
+    }
+
+    // The last in line passes later than the Int says: that goes first.
+    if packing.has_gap(all, state) {
+      let last = state[booking.LAST]
+      self.lines.update(place, fn(was) => (was ?? 0) > last ? was : last)
+      self.lines.touch(place, shared.Life(ms: up_to_ms(last - now) + 1))
+    }
+    let value = packing.packed(all, state)
+    let used = booking.ends_in(all, state, now)
+    match held.cell {
+      some(c) -> c.swap(held.number, value) and (place == self.sole_name or keep(self, place, held.version, c, used, now))
+      none -> self.cells.write(place, shared.number(value), idle_for(self, used), 0) > 0
+    }
+  }
+
+  // What was there before a turn, over the turn.
+  private fn put_back(self, place: String, before: List[Int], held: Held) -> Bool {
+    match held.cell {
+      some(c) -> return c.swap(held.number, before.first() ?? 0)
+      none -> {}
+    }
+    if before.len() == 0 {
+      return self.lists.drop(place, held.version)
+    }
+    let now = self.now()
+    self.lists.write(place, before, self.life(self.current(), before, now), held.version) > 0
+  }
+
+  // A key as it's kept.
+  private fn short(self, key: String) -> String {
+    if (key.len() <= LONGEST_KEY and not key.starts_with("\0")) or key == self.sole_name {
+      return key
+    }
+    "\0sha256 " + crypto.sha256(key.to_bytes()).hex()
+  }
+
+  private fn place_in(self, f: Far, key: String) -> String {
+    key == self.sole_name ? f.name : "{f.name}:{self.short(key)}"
+  }
+
+  // A key in a message.
+  private fn named(self, key: String) -> String {
+    key == self.sole_name ? "the next one" : shown(key)
   }
 
   // The place that a new key shares when the memory is full. Nobody can choose
@@ -583,25 +873,29 @@ type Limiter {
   // Does this new key share a place already? It goes on there, or it would
   // start again as soon as there's memory.
   private fn is_crowded(self, key: String) -> Bool {
-    self.notes.has(CROWDED) and self.table.has(self.crowd_of(key))
+    self.crowd.get() > self.now() and self.has(self.crowd_of(key))
   }
 
-  private fn crowd_for(self, ms: Int) {
-    let left = self.notes.expires_in(CROWDED) ?? 0
-    if ms == 0 or (left >= 0 and ms > left) {
-      self.notes.put_with(CROWDED, 1, shared.Life(ms: ms))
-    }
+  private fn has(self, place: String) -> Bool {
+    self.packs ? self.cells.has(place) : self.lists.has(place)
+  }
+
+  private fn crowd_for(self, all: Rules, state: List[Int], now: Int) {
+    raise(self.crowd, match self.time_from {
+      some(_) -> NEVER
+      none -> now + booking.ends_in(all, state, now) + 2 * MS
+    })
   }
 
   // Is the memory used up? Keys that are over go first, once a second.
   private fn is_full(self) -> Bool {
-    if self.table.bytes() < self.most_bytes {
+    if self.bytes() < self.most_bytes {
       return false
     }
     if self.notes.write(CLEANED, 1, shared.Life(ms: CLEAN_EVERY / 1_000_000), 0) > 0 {
-      self.table.clean()
+      self.clean()
     }
-    self.table.bytes() >= self.most_bytes
+    self.bytes() >= self.most_bytes
   }
 
   // The table drops a key when all of it is free again.
@@ -619,32 +913,34 @@ type Limiter {
     }
     match self.far {
       some(f) -> if not self.is_down() {
-        let kept = f.store.read(place_in(f, key)) catch e {
+        let kept = f.store.read(self.place_in(f, key)) catch e {
           self.failed(f, e)
-          return self.look_here(all, key, n)
+          return self.look_here(key, n)
         }
         let state = booking.settled(all, booking.from_text(all, kept.text), kept.now * 1_000)
-        return Turn(booking.book(all, state, kept.now * 1_000, n, 0), place_in(f, key), state, all, takes: false)
+        return Turn(booking.book(all, state, kept.now * 1_000, n, 0), self.place_in(f, key), state, all, takes: false)
       }
       none -> {}
     }
-    self.look_here(all, key, n)
+    self.look_here(key, n)
   }
 
-  private fn look_here(self, all: Rules, key: String, n: Int) -> Turn {
-    let place = self.is_crowded(key) and not self.table.has(short(key)) ? self.crowd_of(key) : short(key)
+  private fn look_here(self, key: String, n: Int) -> Turn {
+    let place = self.is_crowded(key) and not self.has(self.short(key)) ? self.crowd_of(key) : self.short(key)
+    let held = self.held(place)
+    let all = self.current()
     let now = self.now()
-    let state = booking.settled(all, self.table.peek(place) ?? [], now)
+    let state = booking.settled(all, self.state_of(all, place, held, now), now)
     Turn(booking.book(all, state, now, n, 0), place, state, all, takes: false)
   }
 
   private fn answer(self, key: String, n: Int, t: Turn) -> Answer {
     if t.all.list.len() == 0 or n < 1 {
-      return Answer(key, n, t.step.passes, 0, n < 0, MOST, MOST)
+      return Answer(key == self.sole_name ? "" : key, n, t.step.passes, 0, n < 0, MOST, MOST)
     }
     let s = booking.standing(t.all, t.takes and t.step.passes ? t.step.state : t.before, t.step.now)
     Answer(
-      key: key,
+      key: key == self.sole_name ? "" : key,
       n: n,
       allowed: t.step.passes,
       wait_ms: up_to_ms(t.step.at - t.step.now),
@@ -654,8 +950,8 @@ type Limiter {
       reset_ms: up_to_ms(s.reset),
       place: t.place,
       at: t.step.at,
-      before: t.before,
-      after: t.step.passes ? t.step.state : []
+      before: t.old,
+      after: t.step.passes ? t.new : []
     )
   }
 
@@ -667,7 +963,7 @@ type Limiter {
     if self.is_down() {
       return self.turn_alone(f, all, key, n, most)
     }
-    let place = place_in(f, key)
+    let place = self.place_in(f, key)
     for _i in 0..f.tries {
       let kept = f.store.read(place) catch e {
         self.failed(f, e)
@@ -687,10 +983,10 @@ type Limiter {
         return self.turn_alone(f, all, key, n, most)
       }
       if wrote {
-        return Turn(step, place, state, all)
+        return Turn(step, place, state, all, old: state, new: step.state)
       }
     }
-    let e: ! = Unavailable("limit: others wrote {shown(key)} in the store {f.tries} times first")
+    let e: ! = Unavailable("limit: others wrote {self.named(key)} in the store {f.tries} times first")
     e catch problem {
       self.failed(f, problem)
     }
@@ -701,7 +997,7 @@ type Limiter {
   private fn turn_alone(self, f: Far, all: Rules, key: String, n: Int, most: Int) -> Turn {
     match f.when_down {
       CountAlone -> {
-        var t = self.turn_here(all, key, n, most)
+        var t = self.turn_here(key, n, most)
         t.place = ALONE + t.place
         t
       }
@@ -751,6 +1047,45 @@ type Limiter {
 
 let MOST = 9_223_372_036_854_775_807
 
+/*
+  The short way without a key. While less than half of a large bucket is used
+  it's counted with an `add`, that never has to start over however many ask at
+  once. What was there may have become another number between the look and the
+  `add`; what it answers says so. Then the `add` stays, as if somebody had
+  passed, and this one asks again the whole way: one of a thousand is lost, and
+  never does one too many pass.
+*/
+private fn take_sole(l: Limiter, n: Int) -> Short {
+  if n < 1 or n > l.most or l.short_way != Bucket or l.changed.get() > 0 {
+    return Unsure
+  }
+  let now = time.now_ns() - l.zero
+  let cost = n * l.interval
+  while true {
+    let full_at = l.sole.get()
+    if full_at >= GENERATION {
+      return Unsure
+    }
+    if cost <= l.fill / LARGE and full_at > now and full_at + cost - now <= l.fill / 2 {
+      return add_sole(l, cost, now) ? Passes : Unsure
+    }
+    let next = (full_at > now ? full_at : now) + cost
+    if next - now > l.fill {
+      return Refused
+    }
+    if l.sole.swap(full_at, next) {
+      return Passes
+    }
+  }
+}
+
+// Counts one with an `add`. False when others changed the number so much since
+// the look that this one may not pass by it.
+private fn add_sole(l: Limiter, cost: Int, now: Int) -> Bool {
+  let next = l.sole.add(cost)
+  next - cost >= now and next - now <= l.fill
+}
+
 // What a turn found: where, what was there before, and the limits it went by.
 type Turn {
   step: booking.Step
@@ -759,41 +1094,95 @@ type Turn {
   all: Rules
   takes: Bool = true    // false: it only looked
   no_room: Bool = false // refused because the memory is full
+
+  // For give_back: what was written there, before and after, as it's kept.
+  old: List[Int] = []
+  new: List[Int] = []
+}
+
+// What the memory holds for a place: a list, or a number when it fits.
+private type Held {
+  here: Bool
+  version: Int = 0
+  cell: shared.Number? = none
+  number: Int = 0
+  list: List[Int] = []
+}
+
+// What the short way says.
+private enum Short {
+  Passes
+  Refused
+  Unsure
+}
+
+// Which short way a limiter has.
+enum Way {
+  Bucket
+  Window
+  NoWay
 }
 
 // A limiter with these rules, where nobody has passed yet. A rule that can't
 // be stops the program: it's in its code. `limit.read` is for texts that arrive.
 fn make(list: List[Rule]) -> Limiter {
-  var ahead = 0
   for r in list {
     let wrong = r.problem()
     if wrong != "" {
       panic("limit: {wrong}")
-    }
-    if r.kind == "token-bucket" and r.fill() < FAST_BUCKET {
-      ahead = time.now().ns - time.now_ms() * 1_000_000
     }
   }
   if list.len() > MOST_RULES {
     panic("limit: a limiter has at most {MOST_RULES} limits, not {list.len()}")
   }
   let all = rules(list)
-  Limiter(rules: all, table: shared.table(), changes: shared.table(), notes: shared.table(), quick: all.shape == 1, ahead: ahead, salt: crypto.random_bytes(16).hex())
+  let packs = packing.fits(list)
+  let salt = crypto.random_bytes(16).hex()
+  let r = packs ? list[0] : Rule(0, MS)
+  Limiter(
+    rules: all,
+    packs: packs,
+    cells: shared.table(),
+    lists: shared.table(),
+    sole: shared.number(0),
+    changed: shared.number(0),
+    returns: shared.number(0),
+    crowd: shared.number(0),
+    lines: shared.table(),
+    changes: shared.table(),
+    notes: shared.table(),
+    salt: salt,
+    sole_name: "\0one {salt}",
+    zero: time.now_ns() - 1_000_000_000,
+    short_way: not packs ? NoWay : r.kind == "token-bucket" ? Bucket : Window,
+    most: r.room(),
+    interval: r.kind == "token-bucket" ? r.interval() : r.period,
+    fill: r.fill(),
+    calm: r.fill() < 2 * CALM ? r.fill() : CALM
+  )
 }
 
 // ================================================================ One
 
-// A limiter and one key, for what the whole program shares: a mail server, a
-// service that counts your questions.
+// A limiter and one key, or none at all (`single`): for what the whole program
+// shares, as a mail server or a service that counts your questions.
 type One {
   limiter: Limiter
   key: String
+  alone: Bool
 
   fn allow(self) -> Bool {
-    self.limiter.allow(self.key)
+    self.allow_many(1)
   }
 
   fn allow_many(self, n: Int) -> Bool {
+    if self.alone {
+      match take_sole(self.limiter, n) {
+        Passes -> return true
+        Refused -> return false
+        Unsure -> {}
+      }
+    }
     self.limiter.allow_many(self.key, n)
   }
 
@@ -872,13 +1261,6 @@ private fn without(all: Rules, written: List[Int], clock: Int, a: Answer) -> Lis
   state.len() == 0 ? written : booking.given_back(all, state, a.n, a.at)
 }
 
-// The wall clock is finer, and can be set to another time: then the steady one
-// counts.
-private fn fine(steady: Int, wall: Int) -> Int {
-  let off = wall - steady
-  off > -2_000_000 and off < 2_000_000 ? wall : steady
-}
-
 private fn up_to_ms(ns: Int) -> Int {
   ns < 1 ? 0 : (ns - 1) / 1_000_000 + 1
 }
@@ -890,13 +1272,61 @@ private fn in_ns(ms: Int) -> Int {
   ms > FOREVER / 1_000_000 ? FOREVER : ms * 1_000_000
 }
 
-// A key as it's kept.
-private fn short(key: String) -> String {
-  key.len() > LONGEST_KEY or key.starts_with("\0") ? "\0sha256 " + crypto.sha256(key.to_bytes()).hex() : key
+/*
+  Makes a cell stay for as long as something of it is used. Nobody says when
+  an entry of the table ends but by how long nobody asked for it (`idle`), so
+  twice what is needed now is enough until twice as much is used.
+  `take` leaves that moment to `turn`, which comes here each time.
+
+  False when it was gone already, and what was counted in it with it.
+*/
+private fn keep(l: Limiter, place: String, version: Int, cell: shared.Number, least: Int, now: Int) -> Bool {
+  var need = least
+  while true {
+    if not l.cells.touch(place, idle_for(l, need)) or l.cells.version_of(place) != version {
+      return false
+    }
+
+    // Somebody else may have counted more, and touched it before us.
+    let more = lasts(l, cell.get(), now)
+    if more <= need {
+      return true
+    }
+    need = more
+  }
 }
 
-private fn place_in(f: Far, key: String) -> String {
-  "{f.name}:{short(key)}"
+// How long a cell stays that somebody uses for `ns` more. Most limits are full
+// again within two minutes: then the first time is enough for ever.
+private fn idle_for(l: Limiter, ns: Int) -> shared.Life {
+  let least = l.fill < 2 * CALM ? l.fill : 2 * CALM
+  shared.Life(idle: up_to_ms(2 * ns > least ? 2 * ns : least) + 1)
+}
+
+// For how long something of a cell is used, in ns.
+private fn lasts(l: Limiter, value: Int, now: Int) -> Int {
+  let r = l.limits()[0]
+  if r.kind == "token-bucket" {
+    return value % GENERATION - now
+  }
+  (value >> COUNT_BITS) * MS + r.period - now
+}
+
+private fn clock_of(l: Limiter) -> Int {
+  match l.time_from {
+    some(f) -> f() * 1_000_000
+    none -> time.now_ns() - l.zero
+  }
+}
+
+// Makes a moment later, unless it's later already.
+private fn raise(n: shared.Number, to: Int) {
+  while true {
+    let was = n.get()
+    if was >= to or n.swap(was, to) {
+      return
+    }
+  }
 }
 
 // A key in a message: its start, without the bytes that move a terminal.

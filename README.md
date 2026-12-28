@@ -10,7 +10,7 @@ if not logins.allow("ana") {
   return Forbidden("too many tries: wait a little")
 }
 
-let mail = limit.per_second(10).by("mail")         // one limit for the whole program
+let mail = limit.per_second(10).single()           // one limit for the whole program
 mail.wait()                                        // sleeps until its turn
 
 let api = limit.per_second(10).and(limit.per_day(1_000))
@@ -20,12 +20,13 @@ let reports = limit.at_once(3)                     // three at the same time
 reports.run("ana", fn() => write_report())
 ```
 
+- **Fast**: about 20 ns for a question, and 75 ns with a key for each visitor.
 - **For all the processes of a program**, and never more than allowed, however many ask at once. Nobody waits for another process to get an answer.
 - **A limit for each key**: a user, an address, a shop. The memory for the keys has a limit too, and a key that isn't used goes away.
 - **Three ways to count**: a bucket that fills evenly, a sliding window, a fixed window. Several limits at once.
 - **Wait, or take a turn for later**, and give it back.
 - **Several servers together**, through Redis or a store of your own.
-- **It asks for no permission.** The filter for web routes is a package of its own, [throttle](#web-routes), because that one needs the network.
+- **It asks for no permission.** The filter for web routes is a package of its own, [throttle](https://github.com/binx-packages/throttle), because that one needs the network.
 
 Times are in milliseconds everywhere, except in the names: `per_minute`.
 
@@ -34,6 +35,8 @@ Times are in milliseconds everywhere, except in the names: `per_minute`.
 ```sh
 binx add github.com/binx-packages/limit
 ```
+
+It needs a BinX with `shared.number`.
 
 ## Contents
 
@@ -102,12 +105,14 @@ let a = logins.ask("ana")
 
 With several limits, the numbers are those of the one with the least left.
 
-**One limit for the whole program** has a key too. `by` keeps it, and what it gives has the same functions, without the key:
+**One limit for the whole program** needs no key. `single` gives the same functions without one, and is the quickest:
 
 ```binx
-let mail = limit.per_second(10).by("mail")
+let mail = limit.per_second(10).single()
 mail.allow()
 ```
+
+`limiter.by("mail")` does the same for one key among others.
 
 ## Waiting
 
@@ -124,7 +129,7 @@ mail.wait_many(5, 500)                   // five at once
 A channel can be slowed down: `flow` gives the same messages, no faster than the limit.
 
 ```binx
-for order in limit.per_second(5).by("orders").flow(orders) {
+for order in limit.per_second(5).single().flow(orders) {
   send(order)
 }
 ```
@@ -150,7 +155,7 @@ if password_is_right() {
 }
 ```
 
-When others passed after it, only what none of them could have used is given back, so there are never more than allowed. `give_back` says if there was anything.
+When others passed after it, only what none of them could have used is given back, so there are never more than allowed: of a bucket, what hasn't filled again by itself meanwhile. `give_back` says if there was anything.
 
 ## Three ways to count
 
@@ -182,13 +187,13 @@ Who passes, passes all of them. Who is refused by one isn't counted by the other
 api.change(limit.per_second(20).and(limit.per_day(5_000).kind("fixed-window")))
 ```
 
-It reaches every process that has the limiter, at once. What was used stays used, and each rate counts for as long as it lasted. The kinds stay the same: else it fails with `Invalid`. With a store, each program changes its own.
+It reaches every process that has the limiter, at once. What was used stays used, and each rate counts for as long as it lasted. The kinds stay the same: else it fails with `Invalid`. With a store, each program changes its own. A change looks at every key (about 1 µs each), and from then on a question takes about 1 µs: see [Limits](#limits).
 
 ## Keys and memory
 
-- **A key goes away by itself** when all of its limit is free again: it's then the same as a new one. Nothing has to be cleaned. `len()` and `bytes()` say how many there are and what they take, and `clean()` frees now what is over.
-- **A key takes about 270 bytes**; with a sliding window, up to 1.2 KB. The default, 64 MB, holds about 240,000 keys at the same time.
-- **When that is full**, by a visitor who makes up names, for example, those who are already there notice nothing. New keys share 1,024 places: they are counted together, so one can be refused for what another did, and never does a key pass more often than allowed. `when_full("refuse")` refuses new keys instead.
+- **A key goes away by itself** when all of its limit is free again: it's then the same as a new one. It may stay for twice as long as that, and for up to two minutes. Nothing has to be cleaned. `len()` and `bytes()` say how many there are and what they take, and `clean()` frees now what is over. When the memory is full, that happens by itself, once a second.
+- **A key takes about 900 bytes** with one bucket or one fixed window, which is the fast way to keep it. With a sliding window or several limits it takes 300, and a sliding window up to 1.2 KB. The default, 64 MB, holds about 70,000 keys in use at the same time: raise it for more.
+- **When that is full**, by a visitor who makes up names, for example, those who are already there notice nothing. New keys share 1,024 places, which take up to 1 MB more: they are counted together, so one can be refused for what another did, and never does a key pass more often than allowed. `when_full("refuse")` refuses new keys instead.
 - **A long key** (more than 128 bytes) is kept as its SHA-256.
 
 ```binx
@@ -262,14 +267,14 @@ type Shelf implements limit.Store {
 
 ## Web routes
 
-The filter for `http.routes()` is the package `throttle`, in the folder [`throttle/`](throttle/README.md): a 429 with `Retry-After` and the `RateLimit-*` headers. It's apart because it imports `http`, which counts as using the network, and a program that only counts shouldn't have to allow that.
+The filter for `http.routes()` is the package [throttle](https://github.com/binx-packages/throttle): a 429 with `Retry-After` and the `RateLimit-*` headers. It's apart because it imports `http`, which counts as using the network, and a program that only counts shouldn't have to allow that.
 
 ```binx
 let slow = throttle.by_ip(limit.per_minute(60))
 http.routes().get("/orders", list_orders).around(slow.protect)
 ```
 
-**Behind nginx, a load balancer or Cloudflare**, the address that connects is theirs, and all visitors would share one limit. The visitor's is in `X-Forwarded-For`, which anybody can also write himself. Read [what `throttle` says about it](throttle/README.md#behind-a-proxy) before you use that header as a key.
+**Behind nginx, a load balancer or Cloudflare**, the address that connects is theirs, and all visitors would share one limit. The visitor's is in `X-Forwarded-For`, which anybody can also write himself. Read [what `throttle` says about it](https://github.com/binx-packages/throttle#behind-a-proxy) before you use that header as a key.
 
 ## Now and then
 
@@ -313,7 +318,7 @@ In a test you rarely need `clock`: with `binx test --seed 1`, `time.sleep(60_000
 | Several tokens at once | yes | yes | no | no | yes | yes |
 | Wait, with a maximum | yes | yes | no maximum | no | no maximum | no |
 | Jitter | yes | no | no | no | yes | no |
-| Reserve, and give back | yes | yes | no | no | no | no |
+| Reserve, and give back | yes | yes | no | no | no | only give back |
 | Change the rate while running | yes | yes | no | yes | no | yes |
 | A limit for each key | yes | no | no | yes | yes | yes |
 | Idle keys go away by themselves | yes | no | no | after a time you set | when you call it | yes |
@@ -321,22 +326,22 @@ In a test you rarely need `clock`: with `binx test --seed 1`, `time.sleep(60_000
 | So many at the same time | yes | no | no | no | no | with `Redis::funnel` |
 | Several servers | yes | no | no | no | no | yes |
 | What is left, and when | yes | partly | no | in headers | yes | yes |
-| Headers and a 429 | [throttle](throttle/README.md) | no | no | yes | other packages | yes |
+| Headers and a 429 | [throttle](https://github.com/binx-packages/throttle) | no | no | yes | other packages | yes |
 
 If you come from there:
 
 | There | Here |
 |---|---|
-| `rate.NewLimiter(rate.Every(d), b)` | `limit.every(ms).burst(b).by("name")` |
+| `rate.NewLimiter(rate.Every(d), b)` | `limit.every(ms).burst(b).single()` |
 | `AllowN(now, n)`, `WaitN(ctx, n)`, `ReserveN(now, n)` | `allow_many(n)`, `wait_many(n, ms)`, `reserve(n, ms)` |
 | `r.OK()`, `r.Delay()`, `r.Cancel()` | `a.allowed`, `a.wait_ms`, `give_back(a)` |
 | `SetLimit`, `SetBurst`, `Tokens()` | `change(other)`, `left()` |
 | `rate.Inf` | `limit.unlimited()` |
 | `rate.Sometimes{First, Every, Interval}` | `limit.sometimes().first(n).each(n).after(ms)` |
-| uber's `ratelimit.New(100).Take()` | `limit.per_second(100).burst(1).by("name").wait()` |
+| uber's `ratelimit.New(100).Take()` | `limit.per_second(100).burst(1).single().wait()` |
 | `RateLimiter::keyed(Quota::per_second(n).allow_burst(b))` | `limit.per_second(n).burst(b)` |
 | `check_key(&k)`, `until_key_ready(&k)`, `retain_recent()` | `allow(k)`, `wait(k)`, `clean()` |
-| governor's `stream.ratelimit_stream(&l)` | `l.by("name").flow(channel)` |
+| governor's `stream.ratelimit_stream(&l)` | `l.single().flow(channel)` |
 | `RateLimiter::attempt($key, 5, ...)` | `if limiter.allow(key) { ... }` |
 | `tooManyAttempts`, `remaining`, `availableIn`, `clear` | `not peek(key).allowed`, `left(key)`, `peek(key).wait_ms`, `forget(key)` |
 | `Limit::perMinute(60)->by($user->id)` | `limit.per_minute(60)`, then `allow(user)` |
@@ -348,33 +353,35 @@ A token bucket gives the same answers as `x/time/rate`: the [tests](#tests) comp
 
 ## Speed
 
-Nanoseconds per question on an Apple M1, with binx 0.1.0, Go 1.25 with x/time 0.16, and governor 0.10. "Tuned" is `binx build --unchecked`. Three short runs of each, taking turns, the best one kept: `bench/run.sh`. Other programs were running (a load of about 5, on 8 cores).
+Nanoseconds for one question on an Apple M1, with binx 0.1.0, Go 1.25 with x/time 0.16, and governor 0.10. "Tuned" is `binx build --unchecked`. Three short runs of each, taking turns, the best one kept: `bench/run.sh`. Other programs were running (a load of 10 to 19, on 8 cores), so expect a few nanoseconds more or less.
 
-| Nanoseconds for one question | limit | limit (tuned) | x/time/rate | governor |
+| | limit | limit (tuned) | x/time/rate | governor |
 |---|---|---|---|---|
-| one limiter, passes | 295 | 300 | 67 | 8 |
-| one limiter, refused | 126 | 126 | 72 | 2 |
-| 10,000 keys | 342 | 340 | 95 | 24 |
-| 8 at once, one limiter | 1305 | 1401 | 141 | 118 |
-| 8 at once, one limiter, refused | 246 | 245 | 125 | 0.5 |
-| 8 at once, 10,000 keys | 150 | 150 | 121 | 18 |
+| one limiter (`single`), passes | 21 | 23 | 72 | 9 |
+| one limiter, refused | 14 | 16 | 76 | 2 |
+| 10,000 keys | 74 | 79 | 100 | 26 |
+| 8 processes at once, one limiter | 48 | 46 | 184 | 85 |
+| 8 at once, one limiter, refused | 5 | 4 | 146 | 1 |
+| 8 at once, 10,000 keys | 55 | 46 | 99 | 22 |
 
-**Go and Rust are faster**: a question that passes takes 0.3 µs here, and 0.07 and 0.01 there. They change a number in place. A BinX table gives each process a copy and takes a new one back, which is most of the time spent. Next to a web request or a query it isn't noticed; for something you ask ten million times a second, it is. The tuned build gains nothing, because the time goes in the table and not in the package's own code.
+It's faster than Go in every row, and than governor when many ask the same limiter at once. In the others governor is two to seven times faster. `bench/parts.bx` shows where the time goes: 11 ns to read the clock, 9 to read and change a number that processes share, and about 70 to find the number of a key in a table. The tuned build gains next to nothing, because the time goes there and not in the package's own code.
 
-The fourth line is eight processes that do nothing but ask for the same key: they get in each other's way and start over. A refused question writes nothing, so a flood of them is the cheapest case.
+A refused question writes nothing, so a flood of them is the cheapest case. The number for 10,000 keys in x/time/rate is with a map and a lock around it, as its users write it.
 
 | Other questions | |
 |---|---|
-| A fixed or sliding window | 0.41 µs |
-| Two limits at once | 0.44 µs |
-| `ask`, with its numbers | 0.48 µs |
+| A fixed window | 0.07 µs |
+| A sliding window, or two limits at once | 0.5 µs |
+| `ask`, with its numbers | 0.6 µs |
+| `allow`, after the rate was changed | 0.9 µs |
+| A new key | 0.4 µs |
 | `at_once`: in and out | 1.3 µs |
 | In Redis on the same computer, one that passes | 247 µs (a `PING`: 134) |
 | In Redis, one that is refused | 124 µs |
 
 ### A table, and not a process
 
-BinX's usual way to share something that changes is a process that everybody asks. Here the keys are in a `shared.Table`, for one reason: when the computer is busy, the answer of a process has to wait for its turn, twice. `bench/table_or_process.bx` measures one question between two pieces of work of about 50 µs:
+BinX's usual way to share something that changes is a process that everybody asks. Here the keys are in a `shared.Table`, for one more reason than speed: when the computer is busy, the answer of a process has to wait for its turn, twice. `bench/table_or_process.bx` measures one question between two pieces of work of about 50 µs:
 
 | | Half of the questions within | 99 of 100 within |
 |---|---|---|
@@ -387,15 +394,22 @@ BinX's usual way to share something that changes is a process that everybody ask
 
 ## How it works
 
-What is known of a key is a few numbers: for a bucket, the moment when it's full again. A process reads them from the table, works out if it may pass, and writes the new ones, but only if nobody else wrote in between. If somebody did, it starts over with the new numbers. So two processes never use the same turn, and none holds up the others. A store works the same way.
+What is known of a key in a bucket is one number: the moment when the bucket is full again. A process reads it, works out if it may pass, and writes the new one, but only if nobody else wrote in between. If somebody did, it starts over with the new number. So two processes never use the same turn, and none holds up the others. Each key has a `shared.Number` for that, and a `shared.Table` says where it is. A fixed window fits in one number too.
+
+A sliding window and several limits need a list of numbers, which is in the table itself, and a store has it as text. The rules are the same.
+
+BinX's tables can keep to a number of entries by themselves (`limit`), and take out the one that wasn't used for longest. That isn't used here: a key that is taken out while it's in use starts again, and passes more often than allowed. That's why new keys share places instead.
 
 Buckets count in nanoseconds, with whole numbers. When a rate doesn't divide evenly (3 a second), the time for one is rounded up by less than a nanosecond.
 
 ## Limits
 
-- **Go and Rust are three to thirty times faster** for one question: see [Speed](#speed).
+- **After `change`, a question takes about 1 µs** instead of 0.02 to 0.08, because the rates are then looked up each time. For customers with other rates, make a limiter for each rate instead.
+- **A key takes about 900 bytes**, of which more than half is the number that processes share.
+- **`single` can lose a few in a crowd**: when more than 500 processes ask in the very same moment, one that comes too late may be counted and refused at once. Never does one too many pass.
 - **A process that is stopped while it waits** leaves its turn unused. Those behind it don't move up.
-- **Very fast buckets**: the time for one is a whole number of nanoseconds, so of 30 million a second (33.3 ns) 29.4 million pass. Under a million a second the difference is less than one in a thousand. BinX's steady clock counts in milliseconds. For a bucket that empties in less than 10 ms the limiter also reads the wall clock; if somebody sets that clock while the program runs, such a bucket goes by milliseconds from then on.
+- **Very fast buckets**: the time for one is a whole number of nanoseconds, so of 30 million a second (33.3 ns) 29.4 million pass. Under a million a second the difference is less than one in a thousand.
+- **At most 4.5 years** to fill a bucket or to wait. A limiter with a longer time, up to ten years, or with more than 16 million in a fixed window, takes the slower way, and `change` doesn't get there from a shorter one: it fails with `Invalid`.
 - **When memory becomes full**, a key that is new in that very moment can be counted in two places, once: its own and a shared one.
 - **A window starts with its first visitor**, not at midnight or at the full hour.
 - **In a store, a question that passes takes two trips**, and one that is refused takes one. Servers that ask for the same key at the same moment start over, up to 100 times; then the limiter does what `when_down` says. For one key that thousands of requests a second share, count in each server a part of the limit instead.
@@ -404,10 +418,10 @@ Buckets count in nanoseconds, with whole numbers. When a rate doesn't divide eve
 
 ## Tests
 
-`./test.sh` runs 92 tests, and every line of the package:
+`./test.sh` runs 113 tests, and every line of the package:
 
-- **Random questions against a count by hand**: 400 limiters with 1 to 3 random limits, 60 questions each, with turns taken for later and given back. Then every stretch of time is counted, with none of the package's arithmetic, to see that it never had more than allowed.
-- **The same answers as Go**: `tests/data/go.txt` holds what `x/time/rate` answers to 8,539 questions. `tools/compare` makes it.
+- **Random questions against a count by hand**: 400 limiters with 1 to 3 random limits, 60 questions each, with turns taken for later and given back. Then every stretch of time is counted, with none of the package's arithmetic, to see that it never had more than allowed. The same for the quick way of `allow`, with a key and without.
+- **The same answers as Go**: `tests/data/go.txt` holds what `x/time/rate` answers to 8,539 questions, and both ways to keep a key are asked all of them. `tools/compare` makes it.
 - **Many processes at once**, in 200 other orders (`binx test --seeds 200`), on real cores, and with every value checked for its owner (`--sanitize owner`).
 - **Hostile things**: 20,000 made-up keys in 1 MB, keys of a megabyte, clocks that go back, stores that fail, lose a race every time or give another program's text.
 

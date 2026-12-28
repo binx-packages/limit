@@ -1,6 +1,6 @@
 # Contributing to limit
 
-Thanks for helping! limit is BinX's package for "at most so many in a time": token buckets, sliding and fixed windows, places taken at the same time, and `throttle/`, the filter for web routes.
+Thanks for helping! limit is BinX's package for "at most so many in a time": token buckets, sliding and fixed windows and places taken at the same time. The filter for web routes is [throttle](https://github.com/binx-packages/throttle).
 
 ## Reporting a problem or an idea
 
@@ -8,11 +8,11 @@ Questions and open-ended ideas go to the [discussions board](https://github.com/
 
 ## Pull requests
 
-Every change comes with a test, and `./test.sh` passes: it runs the tests and requires every line of the package to run. `throttle/test.sh` does the same for the filter. Format with `binx fmt`, and say what changed in the README.
+Every change comes with a test, and `./test.sh` passes: it runs the tests and requires every line of the package to run. Format with `binx fmt`, and say what changed in the README.
 
 One rule comes before all others: **never more than allowed**. When something can't be known exactly (memory is full, a clock went back, a turn is given back late), the package refuses one too many, and doesn't let one too many pass.
 
-- A change to the counting (`rules/booking.bx`) also runs `binx test tests/model_test.bx --seeds 50`: random limits against a count by hand.
+- A change to the counting (`rules/`, and `take` in `limiter/limiter.bx`) also runs `binx test tests/model_test.bx --seeds 100`: random limits against a count by hand.
 - A change to how processes share a key also runs `binx test tests/processes_test.bx tests/seats_test.bx --seeds 200`, and once without a seed, on real cores.
 - A change to the store also runs `examples/redis/test.sh`, which needs Docker.
 - A change that touches speed comes with the numbers of `bench/run.sh` before and after.

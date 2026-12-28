@@ -4,7 +4,7 @@
 import limit
 import time
 
-let CALLS = 400_000
+let CALLS = 4_000_000
 
 fn wide() -> limit.Limiter {
   limit.per_day(10_000_000)
@@ -26,17 +26,33 @@ fn ask(l: limit.Limiter, keys: List[String], calls: Int, done: Channel[Int]) {
   done.send(passed)
 }
 
+// One limiter without keys.
+fn ask_one(l: limit.One, calls: Int, done: Channel[Int]) {
+  var passed = 0
+  for _i in 0..calls {
+    if l.allow() {
+      passed += 1
+    }
+  }
+  done.send(passed)
+}
+
+// No keys: `single`.
 fn measure(what: String, l: limit.Limiter, keys: List[String], processes: Int) {
   let done: Channel[Int] = channel()
-  let start = time.now().ns
+  let start = time.now_ns()
   for _p in 0..processes {
-    spawn ask(l, keys, CALLS / processes, done)
+    if keys.len() == 0 {
+      spawn ask_one(l.single(), CALLS / processes, done)
+    } else {
+      spawn ask(l, keys, CALLS / processes, done)
+    }
   }
   var passed = 0
   for _p in 0..processes {
     passed += done.receive() ?? 0
   }
-  let ns = (time.now().ns - start).to_float() / CALLS.to_float()
+  let ns = (time.now_ns() - start).to_float() / CALLS.to_float()
   print("{what}|limit|{ns.fixed(1)}|{passed}")
 }
 
@@ -45,10 +61,10 @@ fn main() {
   for i in 0..10_000 {
     keys.push("visitor {i}")
   }
-  measure("one limiter, passes", wide(), ["ana"], 1)
-  measure("one limiter, refused", limit.per_day(1), ["ana"], 1)
+  measure("one limiter, passes", wide(), [], 1)
+  measure("one limiter, refused", limit.per_day(1), [], 1)
   measure("10,000 keys", wide(), keys, 1)
-  measure("8 at once, one limiter", wide(), ["ana"], 8)
-  measure("8 at once, one limiter, refused", limit.per_day(1), ["ana"], 8)
+  measure("8 at once, one limiter", wide(), [], 8)
+  measure("8 at once, one limiter, refused", limit.per_day(1), [], 8)
   measure("8 at once, 10,000 keys", wide(), keys, 8)
 }

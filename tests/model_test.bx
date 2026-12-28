@@ -7,11 +7,13 @@
 import limit
 import math
 import shared
+import time
 
 // Somebody who passed: when, how many.
 type Passed {
   at: Int // ns
   n: Int
+  end: Int = 0 // when it isn't known exactly: between `at` and this
 }
 
 type Clock {
@@ -38,7 +40,7 @@ fn too_many(r: limit.Rule, all: List[Passed]) -> String {
     var sum = 0
     for j in i..all.len() {
       sum += all[j].n
-      let long = all[j].at - all[i].at
+      let long = i == j ? 0 : (all[j].end > all[j].at ? all[j].end : all[j].at) - all[i].at
       let most = match r.kind {
         TokenBucket -> r.room() + long / r.interval()
         SlidingWindow -> long < r.period ? r.most : 1_000_000_000
@@ -79,7 +81,13 @@ fn try_one(turns: Int) {
   for _i in 0..math.random_int(0, 2) {
     l = l.and(random_limiter())
   }
+  let ours = l
   l = l.clock(clock.now)
+
+  // As without a clock of ours: one number for each key, where that fits.
+  if math.random_int(0, 1) == 0 {
+    l.packs = ours.packs
+  }
 
   var passed: List[Passed] = []
   var kept: List[limit.Answer] = []
@@ -124,6 +132,38 @@ fn try_one(turns: Int) {
 fn test_never_more_than_allowed() {
   for _i in 0..400 {
     try_one(60)
+  }
+}
+
+/*
+  The short way: `allow` with the program's clock (which jumps, with a seed).
+  For a key, and without. Now and then somebody takes a turn for later, or
+  gives one back, so that the short way has to stand aside.
+*/
+fn test_never_more_than_allowed_the_short_way() {
+  for i in 0..80 {
+    let l = random_limiter()
+    let one = i % 2 == 0 ? l.by("ana") : l.single()
+    var passed: List[Passed] = []
+    for _j in 0..80 {
+      time.sleep([0, 0, 1, 7, 90, 2_000][math.random_int(0, 5)])
+      let n = math.random_int(1, 3)
+      let at = time.now_ns()
+      if one.allow_many(n) {
+        passed.push(Passed(at, n, time.now_ns()))
+      }
+      if math.random_int(0, 9) == 0 {
+        let a = one.reserve(1, 500)
+        if a.allowed and (a.wait_ms > 0 or not one.give_back(a)) {
+          passed.push(Passed(a.at + l.zero, 1))
+        }
+      }
+    }
+    let all = by_time(passed)
+    for r in l.limits() {
+      let wrong = too_many(r, all)
+      assert(wrong == "", "{l.text()}: {wrong}")
+    }
   }
 }
 

@@ -92,6 +92,7 @@ type Rules {
   list: List[Rule]
   shape: Int                 // which kinds, in order: a number for each list of kinds
   changes: List[Change] = [] // when `change` changed them, the last ones
+  generation: Int = 0        // how many times it did
 }
 
 // The rules became others at `at`. Before that, `list` were the rules.

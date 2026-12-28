@@ -1,0 +1,50 @@
+/*
+  What a question is made of: the clock, a number that processes share, and a
+  table that knows where the number of a key is. Nothing here is this package's.
+
+    cd bench && binx run parts.bx
+*/
+
+import shared
+import time
+
+let N = 2_000_000
+
+fn show(what: String, start: Int) {
+  print("{what}: {((time.now_ns() - start).to_float() / N.to_float()).fixed(1)} ns")
+}
+
+fn main() {
+  var sum = 0
+  var start = time.now_ns()
+  for i in 0..N {
+    sum = time.now_ns() - i
+  }
+  show("the clock", start)
+
+  let number = shared.number(0)
+  start = time.now_ns()
+  for i in 0..N {
+    sum += number.get()
+    number.add(1 - i % 2 * 2)
+  }
+  show("a number, read and changed", start)
+
+  let table: shared.Table[String, shared.Number] = shared.table()
+  var keys: List[String] = []
+  for i in 0..10_000 {
+    keys.push("visitor {i}")
+    table.put("visitor {i}", shared.number(0))
+  }
+  var k = 0
+  start = time.now_ns()
+  for _i in 0..N {
+    match table.get(keys[k]) {
+      some(n) -> sum += n.get()
+      none -> {}
+    }
+    k = k == 9_999 ? 0 : k + 1
+  }
+  show("the number of one of 10,000 keys", start)
+  print("({sum % 2})")
+}

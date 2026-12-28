@@ -9,9 +9,20 @@ fn whole(text: String) -> Int {
   text.to_int() ?? panic("{text} isn't a number")
 }
 
+// Its keys are lists with a clock of ours, and one number each without: both
+// answer the same.
 fn test_a_token_bucket_answers_as_go_does() -> ! {
+  compare(false)
+  compare(true)
+}
+
+fn compare(packs: Bool) -> ! {
   let clock: shared.Table[Int, Int] = shared.table()
-  let follow = fn(l: limit.Limiter) => l.clock(fn() => clock.get(0) ?? 0)
+  let follow = fn(l: limit.Limiter) -> limit.Limiter {
+    var out = l.clock(fn() => clock.get(0) ?? 0)
+    out.packs = packs
+    out
+  }
   var l = limit.every(1)
   var burst = 1
   var last = l.ask("x")

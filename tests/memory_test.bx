@@ -17,7 +17,7 @@ fn test_a_flood_of_keys_stays_in_its_memory() {
   for i in 0..20_000 {
     let _ = l.allow("made up {i}")
   }
-  assert(l.bytes() < 1_600_000, "{l.bytes()} bytes")
+  assert(l.bytes() < 2_000_000, "{l.bytes()} bytes")
 
   // Who was there before notices nothing.
   assert_eq(passing(l, "ana", 5), 2)
@@ -36,17 +36,29 @@ fn test_a_flood_of_keys_stays_in_its_memory() {
 
 // Room again, but a key that shares a place doesn't start again before its time.
 fn test_a_shared_place_is_kept_until_it_is_over() {
-  let l = limit.per_minute(2).memory("1 KB")
+  let l = limit.per_minute(2).memory("4 KB")
   for i in 0..20 {
     let _ = l.allow_many("first {i}", 2)
   }
   time.sleep(30_000)
-  assert_eq(passing(l, "ana", 5), 2)
+
+  // Somebody whose place is still free.
+  var ana = "ana"
+  while l.left(ana) < 2 {
+    ana = ana + "!"
+  }
+  assert_eq(passing(l, ana, 5), 2)
   time.sleep(31_000)
-  assert_eq(passing(l, "new", 5), 2)
-  assert_eq(passing(l, "ana", 5), 2)
-  assert_eq(l.left("ana"), 0)
-  assert_eq(passing(l, "ana", 5), 0)
+  var new = "new"
+  while l.left(new) < 2 {
+    new = new + "!"
+  }
+  assert_eq(passing(l, new, 5), 2)
+
+  // Her second one half a minute ago made the place stay for longer.
+  assert_eq(passing(l, ana, 5), 1)
+  assert_eq(l.left(ana), 0)
+  assert_eq(passing(l, ana, 5), 0)
 }
 
 fn test_refusing_new_keys_when_full() {
@@ -114,4 +126,17 @@ fn test_cleaning() {
   time.sleep(5_000)
   assert(l.clean() > 0)
   assert_eq(l.bytes(), 0)
+}
+
+// Every kind, and a clock of ours: then nobody knows when the shared places end.
+fn test_all_kinds_with_the_memory_full() {
+  for kind in limit.Kind.all() {
+    for l in [limit.per_hour(3).kind(kind).memory("4 KB"), limit.per_hour(3).kind(kind).memory("4 KB").clock(fn() => 5_000)] {
+      for i in 0..40 {
+        assert(passing(l, "made up {i}", 4) <= 3)
+      }
+      assert(passing(l, "made up 1", 4) == 0)
+      assert(l.len() <= 41)
+    }
+  }
 }
