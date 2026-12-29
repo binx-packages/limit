@@ -1,6 +1,6 @@
 # limit
 
-At most so many in a time, for [BinX](https://binx-lang.org): logins, requests, mails, questions to a service that counts them. If you know Laravel's `RateLimiter`, you know this package.
+At most so many in a time, for [BinX](https://binx-lang.org): logins, requests, mails, questions to a service that counts them. It says who may go on, and how long the others have to wait.
 
 ```binx
 import limit
@@ -53,7 +53,7 @@ It needs a BinX with `shared.number`.
 - [Web routes](#web-routes)
 - [Now and then](#now-and-then)
 - [Every setting](#every-setting)
-- [Compared with Go, Rust and Laravel](#compared-with-go-rust-and-laravel)
+- [Compared with other libraries](#compared-with-other-libraries)
 - [Speed](#speed)
 - [How it works](#how-it-works)
 - [Limits](#limits)
@@ -307,7 +307,7 @@ Each gives a new limiter where nobody has passed yet, so set it before you use i
 
 In a test you rarely need `clock`: with `binx test --seed 1`, `time.sleep(60_000)` takes no time.
 
-## Compared with Go, Rust and Laravel
+## Compared with other libraries
 
 | | limit | x/time/rate | uber ratelimit | tollbooth | governor | Laravel |
 |---|---|---|---|---|---|---|
