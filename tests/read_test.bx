@@ -122,3 +122,9 @@ fn test_a_store_that_keeps_nothing() -> ! {
 fn test_no_time_between_questions() {
   let _ = limit.per_minute(5).on(Nothing(5), "api").when_down("let-pass", 0)
 }
+
+fn test_too_many_limits_with_accents() {
+  for before in ["", "a"] {
+    assert(refused(before + "é".repeat(30) + ",".repeat(40)).contains("limits, not 41"))
+  }
+}

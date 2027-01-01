@@ -20,6 +20,15 @@ let LENGTHS = [
   Length("second", 1_000),
 ]
 
+// The first 40 bytes of a text or so, with no letter cut in half.
+private fn beginning(text: String) -> String {
+  var end = text.len() > 40 ? 40 : text.len()
+  while end < text.len() and text.byte(end) & 0xC0 == 0x80 {
+    end -= 1
+  }
+  text.slice(0, end)
+}
+
 // The limits of a text. `Invalid` says which part is wrong, and why.
 fn read(text: String) -> List[Rule]! {
   var out: List[Rule] = []
@@ -28,7 +37,7 @@ fn read(text: String) -> List[Rule]! {
   }
   let parts = text.split(",")
   if parts.len() > MOST_RULES {
-    bad(text.slice(0, 40), "a limiter has at most {MOST_RULES} limits, not {parts.len()}")?
+    bad(beginning(text), "a limiter has at most {MOST_RULES} limits, not {parts.len()}")?
   }
   for part in parts {
     out.push(read_one(part.trim()))
