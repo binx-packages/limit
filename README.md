@@ -218,7 +218,7 @@ seat.leave()
 
 - **A process that ends gives its places back**: finished, crashed or stopped, a moment later.
 - Who waits first gets the next place. At most 10,000 wait for each key: `most_waiting(n)`.
-- `inside("ana")` and `waiting("ana")` count them, `change(5)` sets another number, `close()` ends it.
+- `inside("ana")` and `waiting("ana")` count them, `change(5)` sets another number, `close()` ends it. After that, who waits or comes gets `Unavailable`.
 
 ## Several servers
 

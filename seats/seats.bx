@@ -14,6 +14,7 @@ import process
 
 type Seats {
   inbox: Channel[Ask]
+  keeper: Process
 
   // A seat, if one is free. `Unavailable` when all are taken.
   fn enter(self, key: String) -> Seat! {
@@ -59,7 +60,7 @@ type Seats {
   // they leave.
   fn change(self, n: Int) {
     check(n)
-    self.inbox.send(Change(n))
+    self.say(Change(n))
   }
 
   // At most `n` may wait for each key (10,000): the next one is refused.
@@ -67,29 +68,36 @@ type Seats {
     if n < 0 {
       panic("limit: 0 or more may wait, not {n}")
     }
-    self.inbox.send(Line(n))
+    self.say(Line(n))
     self
   }
 
   // Ends the keeper, for a program that makes many of these. Those who wait,
   // or come later, get `Unavailable`; those inside stay.
   fn close(self) {
-    self.inbox.send(Stop)
+    self.say(Stop)
+  }
+
+  // To a keeper that has ended, nothing: nobody would take it out again.
+  private fn say(self, ask: Ask) {
+    if not self.keeper.ended() {
+      self.inbox.send(ask)
+    }
   }
 
   private fn sit(self, key: String, ms: Int) -> Seat! {
     // Its own number, so that nobody leaves for somebody else.
     let id = math.random_int(1, 9_000_000_000_000_000_000)
     let answer: Channel[Answered] = channel()
-    self.inbox.send(Enter(key, id, process.current(), ms >= 0, answer))
-    let got = ms > 0 ? answer.receive_within(ms).value() ?? Late : answer.receive() ?? Closed
+    self.say(Enter(key, id, process.current(), ms >= 0, answer))
+    let got = heard(answer, self.keeper, ms > 0 ? ms : FOREVER) ?? (self.keeper.ended() ? Closed : Late)
     match got {
       Inside -> Seat(self.inbox, id)
       Taken -> Unavailable("limit: every seat is taken")
       TooMany -> Unavailable("limit: every seat is taken, and too many wait already")
       Closed -> Unavailable("limit: these seats are closed")
       Late -> {
-        self.inbox.send(Leave(id)) // no longer in the line, nor in a seat that came just now
+        self.say(Leave(id)) // no longer in the line, nor in a seat that came just now
         Unavailable("limit: no seat came free in {ms} ms")
       }
     }
@@ -97,9 +105,26 @@ type Seats {
 
   private fn count(self, key: String) -> Count {
     let answer: Channel[Count] = channel()
-    self.inbox.send(Tell(key, answer))
-    answer.receive() ?? Count(0, 0)
+    self.say(Tell(key, answer))
+    heard(answer, self.keeper, FOREVER) ?? Count(0, 0)
   }
+}
+
+// Longer than anybody waits.
+let FOREVER = 1_000_000_000_000
+
+// The keeper's answer, if it comes within `ms`. Looked at again now and then: the keeper
+// may have ended just before it was asked.
+private fn heard[T](answer: Channel[T], keeper: Process, ms: Int) -> T? {
+  var left = ms
+  while left > 0 and not keeper.ended() {
+    let now = left < 5_000 ? left : 5_000
+    match answer.receive_within(now) {
+      Message(got) -> return got
+      _ -> left -= now
+    }
+  }
+  answer.receive_within(0).value()
 }
 
 // A place inside. It belongs to the process that got it, whose end gives it back.
@@ -153,8 +178,7 @@ private type Room {
 fn make(n: Int) -> Seats {
   check(n)
   let inbox: Channel[Ask] = channel()
-  spawn keep(n, inbox)
-  Seats(inbox)
+  Seats(inbox, spawn keep(n, inbox))
 }
 
 private fn check(n: Int) {
@@ -182,12 +206,16 @@ private fn keep(seats: Int, inbox: Channel[Ask]) {
     }
   }
 
-  // Closed: whoever still has the limiter hears it.
-  for ask in inbox {
-    match ask {
-      Enter(_, _, _, _, answer) -> answer.send(Closed)
-      Tell(_, count) -> count.send(Count(0, 0))
-      _ -> {}
+  // Closed: who asked in the same moment hears it, and the keeper ends. Who comes later
+  // sees that it has.
+  while true {
+    match inbox.receive_within(20) {
+      Message(ask) -> match ask {
+        Enter(_, _, _, _, answer) -> answer.send(Closed)
+        Tell(_, count) -> count.send(Count(0, 0))
+        _ -> {}
+      }
+      _ -> break
     }
   }
 }

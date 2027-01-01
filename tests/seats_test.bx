@@ -230,3 +230,44 @@ fn test_a_process_can_have_many_seats() -> ! {
   time.sleep(100)
   assert(process.stats().processes <= before + 2, "{process.stats().processes} processes, {before} before")
 }
+
+// How many processes there are once the count rests, or at most `most` after two seconds.
+private fn processes(most: Int) -> Int {
+  for _ in 0..200 {
+    if process.stats().processes <= most {
+      break
+    }
+    time.sleep(10)
+  }
+  process.stats().processes
+}
+
+// "`close()` ends it": a program that makes many of these keeps none of them.
+fn test_closed_seats_leave_no_process() -> ! {
+  let before = process.stats().processes
+  for _ in 0..200 {
+    let seats = limit.at_once(2)
+    seats.enter("ana")?.leave()
+    let _ = seats.enter("bruno")
+    seats.close()
+  }
+  assert_eq(processes(before), before)
+}
+
+// Long after it closed, the answers are the same, and nobody waits for them.
+fn test_seats_that_closed_long_ago() -> ! {
+  let seats = limit.at_once(1)
+  let a = seats.enter("ana")
+  seats.close()
+  time.sleep(100)
+  let from = time.now_ms()
+  assert_eq(message(seats.enter("ana")), "limit: these seats are closed")
+  assert_eq(message(seats.wait("ana")), "limit: these seats are closed")
+  assert_eq(message(seats.wait_within("ana", 30_000)), "limit: these seats are closed")
+  assert_eq(seats.inside("ana"), 0)
+  assert_eq(seats.waiting("ana"), 0)
+  seats.change(5)
+  seats.close()
+  a.leave()
+  assert(time.now_ms() - from < 2_000, "it waited")
+}
